@@ -1,0 +1,32 @@
+MI PROGRESO — GEMINI LIGERO (GRATUITO)
+======================================
+
+Esta versión conserva tu página y su pestaña IA. El servidor intenta, en este orden, modelos ligeros de Gemini:
+1. gemini-3.1-flash-lite
+2. gemini-2.5-flash-lite
+3. gemini-3.8-flash
+
+Si un modelo está saturado, no disponible o alcanza su límite, prueba el siguiente. El nivel gratuito tiene cuotas y puede estar temporalmente saturado; no se garantiza disponibilidad continua.
+
+ARRANCAR EN WINDOWS
+1. Descomprime todos los archivos en una carpeta.
+2. Abre CMD dentro de esa carpeta (barra de dirección del Explorador: escribe cmd y pulsa Enter).
+3. Configura tu clave de Google (no la compartas):
+   set "GEMINI_API_KEY=PEGA_AQUI_TU_CLAVE"
+4. Arranca el servidor:
+   node server.js
+5. Abre Chrome en http://localhost:3000
+
+Si ya tienes una ventana CMD abierta con la clave configurada, puedes detener el servidor con Ctrl+C y ejecutar de nuevo node server.js en esa misma ventana. Si cierras CMD, tendrás que volver a configurar la variable de entorno.
+
+SEGURIDAD Y PRIVACIDAD
+- La clave se queda en el servidor y no está escrita en el HTML.
+- El servidor de esta versión escucha en tu ordenador. Todavía NO está publicado en Internet y no se puede acceder desde el móvil fuera de tu PC/red local.
+- Los datos de contexto y el historial reciente se envían a Google para responder. En el nivel gratuito, Google puede usar los datos para mejorar sus productos; no envíes información sensible.
+- El nivel gratuito tiene límites variables por modelo y cuenta. Si se agotan, el chat mostrará un aviso y habrá que esperar al restablecimiento de la cuota.
+- Los cambios de calorías y peso se presentan como propuestas que debes confirmar.
+
+MODELOS
+Puedes cambiar el orden usando, por ejemplo:
+   set "GEMINI_MODELS=gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-3.8-flash"
+No escribas nunca la clave dentro del HTML ni la compartas.

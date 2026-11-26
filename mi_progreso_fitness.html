@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Panel personal de entrenamiento, alimentación y evolución física.">
+<title>MI PROGRESO — Gold Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#162338;--line:#25344a;--text:#edf3fb;--muted:#91a2b9;--green:#9be15d;--green2:#5ac77a;--blue:#6bb7ff;--orange:#ffb86b;--red:#ff7c85;--radius:20px;--shadow:0 18px 55px #02081766}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3550 0,transparent 36%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1220px;margin:auto;padding:0 24px 60px}.topbar{position:sticky;top:0;z-index:20;margin:0 -24px;padding:14px 24px;background:#0b1220eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{max-width:1172px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope;font-weight:800;letter-spacing:-.5px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--green),#58c68b);display:grid;place-items:center;color:#102018}.navlinks{display:flex;gap:7px;background:#111c2e;padding:5px;border:1px solid var(--line);border-radius:14px}.navlinks button{border:0;color:var(--muted);background:transparent;padding:10px 16px;border-radius:10px;font-weight:700}.navlinks button.active{background:#263a4b;color:var(--green)}.navlinks i{margin-right:8px}.chatlayout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.chatbox{display:flex;flex-direction:column;min-height:560px}.chatmessages{flex:1;min-height:330px;max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:6px 2px 18px}.chatmsg{max-width:88%;padding:13px 15px;border-radius:15px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.chatmsg.bot{align-self:flex-start;background:#1a2b40;border:1px solid #30445e}.chatmsg.user{align-self:flex-end;background:#294637;border:1px solid #3b684d}.chatcomposer{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:14px}.chatcomposer textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;background:#0c1626;border:1px solid #30415a;color:var(--text);border-radius:12px;padding:13px;outline:none;font:inherit}.chatcomposer textarea:focus{border-color:var(--green)}.chatstatus{font-size:11px;color:var(--muted);margin-top:9px}.suggested{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.suggested button{background:#1b3044;color:#dce8f5;border:1px solid #30465e;border-radius:999px;padding:8px 11px;font-size:12px}.actionproposal{background:#1c342b;border:1px solid #3b684d;border-radius:13px;padding:12px;margin-top:9px;font-size:13px}.actionproposal button{margin-top:9px}.hero{padding:38px 0 25px;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow{color:var(--green);font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase}.hero h1{font:800 clamp(30px,5vw,46px)/1.08 Manrope;margin:10px 0}.hero p{color:var(--muted);margin:0;max-width:620px;line-height:1.6}.datepill{border:1px solid var(--line);background:#111c2e;padding:11px 15px;border-radius:999px;color:#c3d0df;white-space:nowrap;font-size:13px}.section{display:none}.section.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}.grid{display:grid;gap:18px}.profilegrid{grid-template-columns:340px 1fr}.card{background:linear-gradient(155deg,#15243a,#101a2b);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}.card h2,.card h3{font-family:Manrope;margin:0 0 14px}.card h2{font-size:19px}.card h3{font-size:16px}.muted{color:var(--muted)}.person{min-height:230px;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2b4d5c 0,#15243a 54%,#101a2b 100%)}.person svg{height:205px;width:150px;filter:drop-shadow(0 15px 18px #0007)}.personlabel{position:absolute;bottom:15px;left:18px;font-size:12px;color:#c6d4e3}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.foodinput{width:100%;background:#0c1626;border:1px solid #30415a;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}.field input:focus,.foodinput:focus{border-color:var(--green)}.btn{border:0;background:var(--green);color:#102018;padding:11px 15px;border-radius:11px;font-weight:800}.btn.secondary{background:#26374d;color:#dce8f5;border:1px solid #354963}.btn.small{padding:8px 11px;font-size:12px}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:#0c1727;border:1px solid #26364c;border-radius:15px;padding:14px}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{font:800 23px Manrope;display:block;margin-top:5px}.chartcard{margin-top:18px}.chartwrap{overflow-x:auto;padding-bottom:8px}.chartinner{min-width:820px}.chartinner svg{width:100%;height:230px;display:block}.monthinputs{display:grid;grid-template-columns:repeat(6,minmax(90px,1fr));gap:9px;margin-top:14px}.monthinputs .field input{padding:9px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 18px}.sectionhead h2{font:800 27px Manrope;margin:0 0 6px}.sectionhead p{margin:0;color:var(--muted)}.nutritiontop{grid-template-columns:1.1fr .9fr}.caloriebig{font:800 42px Manrope;color:var(--green)}.macrogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.macro{padding:12px;background:#0c1727;border-radius:13px;border:1px solid #26364c}.macro strong{font:800 20px Manrope;display:block}.macro small{color:var(--muted)}.progress{height:9px;background:#26364a;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--green2),var(--green));width:0%;transition:width .3s}.mealnav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}.mealnav button{white-space:nowrap;border:1px solid var(--line);background:#111c2e;color:var(--muted);padding:10px 14px;border-radius:12px;font-weight:700}.mealnav button.active{background:#263a4b;color:var(--green);border-color:#48654e}.mealgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.meal{overflow:hidden;padding:0}.meal img{width:100%;height:135px;object-fit:cover;display:block;background:#26364c}.mealbody{padding:15px}.mealbody h3{margin:0 0 7px;font-size:15px}.mealmeta{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-weight:800;font-size:13px}.ingredients{font-size:12px;color:#b7c5d5;line-height:1.55;margin:10px 0 13px}.mealactions{display:flex;gap:7px}.mealactions button{flex:1}.tag{font-size:10px;color:var(--blue);background:#1c3450;border-radius:30px;padding:5px 8px;display:inline-block;margin-bottom:8px}.selectedlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.selectedchip{background:#1b3044;border:1px solid #30465e;border-radius:10px;padding:8px 10px;font-size:12px}.selectedchip button{border:0;background:none;color:var(--red);margin-left:8px}.addform{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:8px;margin-top:12px}.addform input{min-width:0}.builder{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.ingredientrow{display:grid;grid-template-columns:1.2fr .7fr .7fr auto;gap:7px;margin:8px 0}.totalrow{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0c1727;border-radius:12px;margin-top:12px}.exercisegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.daycard{padding:0;overflow:hidden}.dayhead{padding:17px 19px;background:#172940;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.dayhead h3{margin:0}.exercise{display:grid;grid-template-columns:minmax(125px,.72fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px 15px;border-bottom:1px solid #ffffff0d;align-items:stretch}.exercise:last-child{border:0}.exercise-info{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:4px}.exercise-info strong{font-size:13px;line-height:1.35;display:block;color:#f5f0e6}.exercise-info span{font-size:12px;color:var(--muted);display:block;margin-top:7px}.equipment-visual{display:flex;align-items:center;gap:9px;background:linear-gradient(110deg,#0a0908,#17130d);border:1px solid #3a2e1c;border-radius:14px;padding:9px 10px;min-height:112px;min-width:0}.equipment-figure{width:92px;min-width:92px;height:92px;display:grid;place-items:center;background:radial-gradient(circle,#342719,#15110c 72%);border-radius:12px}.equipment-svg{width:88px;height:82px}.equipment-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.equipment-kicker{font-size:9px;letter-spacing:1.3px;color:#b79652;font-weight:800}.equipment-copy strong{font:800 13px Manrope;color:#f2d891;line-height:1.25}.equipment-copy small{font-size:10px;line-height:1.35;color:#a99e88}.exercise-info .sets{color:var(--gold);font-weight:700}.rest{padding:22px;text-align:center;color:var(--muted)}.note{background:#182c36;border:1px solid #315345;color:#c9e7d0;border-radius:14px;padding:14px 16px;line-height:1.55;font-size:13px;margin-top:16px}.footer{text-align:center;color:#71839b;font-size:12px;padding:30px 0}.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e3f5d8;color:#102018;padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:var(--shadow);z-index:50;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.smallmuted{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:850px){.profilegrid,.nutritiontop,.chatlayout{grid-template-columns:1fr}.mealgrid{grid-template-columns:repeat(2,1fr)}.exercisegrid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.monthinputs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.shell{padding:0 14px 40px}.topbar{margin:0 -14px;padding:10px 12px}.nav{gap:8px}.brand span{display:none}.brandmark{width:35px;height:35px}.navlinks{flex:1;justify-content:space-around}.navlinks button{padding:10px 7px;font-size:11px}.navlinks i{margin-right:4px}.hero{padding:27px 0 18px}.datepill{font-size:11px}.card{padding:17px;border-radius:17px}.person{min-height:210px}.statrow{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.monthinputs{grid-template-columns:repeat(3,1fr)}.mealgrid{grid-template-columns:1fr}.meal{display:grid;grid-template-columns:112px 1fr}.meal img{height:100%;min-height:160px}.mealbody{padding:12px}.mealbody h3{font-size:14px}.mealactions{flex-direction:column}.sectionhead{align-items:start;flex-direction:column}.addform{grid-template-columns:1fr 1fr}.addform input:first-child{grid-column:span 2}.builder{grid-template-columns:1fr 1fr}.ingredientrow{grid-template-columns:1fr 1fr}.ingredientrow input:first-child{grid-column:span 2}.exercise{grid-template-columns:78px 1fr;padding:12px}.exercise img{width:78px;height:70px}.macrogrid{gap:6px}.macro{padding:9px}.macro strong{font-size:17px}}
+
+
+@media(max-width:850px){.exercise{grid-template-columns:minmax(110px,.65fr) 1fr 1fr}}
+@media(max-width:560px){.exercise{grid-template-columns:1fr 1fr;gap:8px;padding:12px}.exercise-info{grid-column:1/-1;padding:0 2px 3px}.muscle-visual,.equipment-visual{min-height:100px;gap:7px;padding:7px}.muscle-figure,.equipment-figure{width:68px;min-width:68px;height:82px}.muscle-svg{width:64px;height:78px}.equipment-svg{width:66px;height:70px}.muscle-copy strong,.equipment-copy strong{font-size:12px}.muscle-copy small,.equipment-copy small{font-size:9px}.muscle-kicker,.equipment-kicker{font-size:8px}}
+
+/* ===== GOLD / OBSIDIAN ART DIRECTION ===== */
+:root{--bg:#080808;--panel:#11100e;--panel2:#191713;--line:#393126;--text:#f5f0e6;--muted:#aaa18f;--gold:#d7b46a;--gold-bright:#f1d58d;--gold-deep:#8d6a2d;--green:#e1c477;--green2:#b58b3f;--red:#ff514d;--radius:20px;--shadow:0 18px 55px #0009}
+body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),radial-gradient(ellipse at 100% 45%,#21190d 0,transparent 32%),#080808;color:var(--text)}
+.topbar{background:#080808eF;border-bottom:1px solid #d7b46a30}
+.brandmark{background:linear-gradient(135deg,#f5dfa0,#a77c32);color:#17120a;box-shadow:0 5px 22px #d7b46a25}
+.navlinks{background:#11100e;border-color:#51432a}
+.navlinks button{color:#aaa18f}.navlinks button.active,.mealnav button.active{background:linear-gradient(135deg,#3a2d16,#211a10);color:var(--gold-bright);box-shadow:inset 0 0 0 1px #c6a45b66}
+.hero{padding-top:46px}.eyebrow{color:var(--gold);letter-spacing:2px}
+.hero h1{letter-spacing:-1.8px;background:linear-gradient(100deg,#fff4d5 0%,#d9b76d 52%,#fff0c6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.sectionhead p{color:#aaa18f}
+.datepill,.card{background:linear-gradient(145deg,#171511,#0f0e0c);border-color:#3a3020}
+.card{box-shadow:0 18px 55px #0008}
+.stat,.macro,.totalrow{background:#0b0a09;border-color:#3b3122}
+.stat strong,.macro strong{color:#f2dfb0}
+.btn{background:linear-gradient(135deg,#f0d58f,#b58a3c);color:#171108;box-shadow:0 5px 18px #c49b4b20}
+.btn.secondary{background:#201b12;color:#e8d7ad;border-color:#57472a;box-shadow:none}
+.field input,.field select,.foodinput,.chatcomposer textarea{background:#0a0908;border-color:#403522;color:#f5f0e6}
+.field input:focus,.foodinput:focus,.chatcomposer textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7b46a17}
+.person{background:radial-gradient(circle at 50% 42%,#493719 0,#21190e 43%,#100e0b 78%);border:1px solid #79602e}
+.profile-visual{height:260px;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.profile-visual svg{height:250px;width:220px;position:relative;z-index:2;filter:drop-shadow(0 12px 22px #d7b46a22)}
+.profile-orbit{position:absolute;border:1px solid #d7b46a38;border-radius:50%;width:190px;height:190px}
+.orbit-two{width:230px;height:230px;border-style:dashed;opacity:.45}
+.profile-visual-caption{position:absolute;top:16px;font-size:8px;letter-spacing:2px;color:#e1c477;z-index:3}
+.live-dot{display:inline-block;width:6px;height:6px;background:#e5c477;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #e5c477}
+.personlabel{color:#ead9ad}
+.progress span{background:linear-gradient(90deg,#99712e,#f0d58f)}
+.mealnav button,.suggested button{background:#15120d;border-color:#403522;color:#c7b995}
+.mealnav button.active{border-color:#a88748}
+.tag{background:#2a2113;color:#e4c77e}
+.dayhead{background:linear-gradient(100deg,#211a10,#15120d);border-bottom-color:#4b3a20}
+.exercise{display:block;padding:15px 18px;border-bottom:1px solid #ffffff10}
+.exercise-info{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.exercise-info strong{font-size:14px;color:#f4ead4}
+.exercise-info>span{white-space:nowrap;background:#211b11;border:1px solid #4b3b20;border-radius:8px;padding:5px 8px;color:#d8bc7d;font-size:11px}
+.muscle-visual{display:flex;align-items:center;gap:13px;background:linear-gradient(110deg,#0a0908,#17130d);border:1px solid #3a2e1c;border-radius:14px;padding:9px 12px;min-height:112px}
+.muscle-figure{width:92px;min-width:92px;height:92px;display:grid;place-items:center;background:radial-gradient(circle,#342719,#15110c 72%);border-radius:12px}
+.muscle-svg{width:82px;height:88px;overflow:visible}
+.muscle-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.muscle-kicker{font-size:9px;letter-spacing:1.4px;color:#b79652;font-weight:800}
+.muscle-copy strong{font:800 15px Manrope;color:#f2d891}
+.muscle-copy small{font-size:11px;line-height:1.4;color:#a99e88}
+.muscle-legend{display:flex;align-items:center;gap:6px;color:#8f8778;font-size:9px;margin-top:3px}
+.muscle-legend i{width:7px;height:7px;border-radius:50%;background:#ff514d;box-shadow:0 0 8px #ff514d88}
+.chatmsg.bot{background:#1c1810;border-color:#4a3920}.chatmsg.user{background:#3b2d17;border-color:#80612e}
+.actionproposal,.note{background:#1b170f;border-color:#66502b;color:#e8d9b6}
+.chatstatus{color:#b8a77e}
+.toast{background:#e8d49d;color:#171108}
+.footer{color:#81765f}
+@media(max-width:560px){.profile-visual{height:235px}.profile-visual svg{height:225px}.muscle-visual{gap:9px;padding:8px}.muscle-figure{width:78px;min-width:78px;height:86px}.muscle-svg{width:72px}.muscle-copy strong{font-size:14px}.exercise-info{align-items:flex-start;flex-direction:column;gap:5px}}
+
+
+/* Rutina: días en columna, un bloque independiente por jornada */
+#exerciseGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:100%;}
+#exerciseGrid .daycard{width:100%;}
+#exerciseGrid .dayhead{padding:20px 24px;}
+#exerciseGrid .exercise{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch;padding:16px 20px;}
+#exerciseGrid .exercise-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;margin:0;padding:8px 6px;}
+#exerciseGrid .exercise-info strong{font-size:15px;line-height:1.35;}
+#exerciseGrid .muscle-visual,#exerciseGrid .equipment-visual{min-height:126px;height:100%;}
+#exerciseGrid .equipment-figure{width:145px;min-width:145px;height:104px;display:flex;align-items:center;justify-content:center;gap:0;padding:4px;}
+#exerciseGrid .equipment-svg{width:76px;height:76px;flex:none;}
+.exercise-person{width:62px;height:86px;flex:none;overflow:visible;filter:drop-shadow(0 2px 4px #0008);}
+.exercise-person .bodyline{fill:none;stroke:#f0d89e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;}
+.exercise-person .head{fill:#f0d89e;stroke:#8d6a2d;stroke-width:1.2;}
+.exercise-person .motion{stroke:#ffcf70;stroke-width:2;stroke-linecap:round;opacity:.85;}
+.exercise-person .limb-moving{transform-box:fill-box;transform-origin:center;animation:repMotion 1.8s ease-in-out infinite alternate;}
+@keyframes repMotion{from{transform:translateY(-2px) rotate(-5deg)}to{transform:translateY(3px) rotate(5deg)}}
+.exercise-demo-caption{font-size:9px;color:#b8a77e;line-height:1.3;margin-top:3px;}
+@media(max-width:850px){#exerciseGrid .exercise{grid-template-columns:minmax(140px,.65fr) 1fr 1fr;}}
+@media(max-width:620px){#exerciseGrid .exercise{grid-template-columns:1fr 1fr;gap:9px;padding:13px;}
+#exerciseGrid .exercise-info{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:2px 3px 5px;}
+#exerciseGrid .exercise-info strong{font-size:14px;}
+#exerciseGrid .muscle-visual,#exerciseGrid .equipment-visual{min-height:112px;padding:7px;gap:6px;}
+#exerciseGrid .muscle-figure{width:65px;min-width:65px;height:82px;}
+#exerciseGrid .muscle-svg{width:61px;height:76px;}
+#exerciseGrid .equipment-figure{width:102px;min-width:102px;height:88px;}
+#exerciseGrid .equipment-svg{width:55px;height:65px;}
+.exercise-person{width:45px;height:75px;}
+#exerciseGrid .muscle-copy strong,#exerciseGrid .equipment-copy strong{font-size:11px;}
+#exerciseGrid .muscle-copy small,#exerciseGrid .equipment-copy small{font-size:9px;}
+#exerciseGrid .muscle-kicker,#exerciseGrid .equipment-kicker{font-size:7px;letter-spacing:.8px;}}
+
+
+/* Referencias visuales externas: imagen anatómica real + equipo + músculos */
+#exerciseGrid .exercise{display:grid;grid-template-columns:minmax(165px,.55fr) minmax(0,1.45fr) minmax(170px,.65fr);gap:14px;align-items:center;padding:18px 20px}
+#exerciseGrid .exercise-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;margin:0;padding:8px 6px}
+#exerciseGrid .exercise-info strong{font-size:15px;line-height:1.35}
+.exercise-machine{font-size:11px;line-height:1.45;color:#d9c18b}
+.reference-visual{min-width:0;background:#080808;border:1px solid #4b3b20;border-radius:13px;overflow:hidden}
+.reference-visual a{display:block;position:relative;background:#050505}
+.reference-visual img{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:contain;background:#050505}
+.visual-zoom{position:absolute;right:8px;bottom:8px;background:#d7b46a;color:#151008;padding:5px 8px;border-radius:7px;font-size:9px;font-weight:900;letter-spacing:.5px}
+.reference-caption{padding:8px 11px;display:flex;flex-direction:column;gap:4px}
+.reference-caption strong{font-size:11px;color:#f1d58d}
+.reference-caption small{font-size:9px;line-height:1.4;color:#aaa18f}
+.reference-muscles{display:flex;align-items:center;gap:9px;background:linear-gradient(110deg,#0a0908,#17130d);border:1px solid #3a2e1c;border-radius:13px;padding:8px;min-height:100px}
+.reference-muscles .muscle-figure{width:70px;min-width:70px;height:85px}
+.reference-muscles .muscle-svg{width:66px;height:80px}
+.reference-muscles>div:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.reference-muscles strong{font-size:12px;color:#f2d891}
+.reference-muscles small{font-size:9px;line-height:1.35;color:#a99e88}
+@media(max-width:850px){#exerciseGrid .exercise{grid-template-columns:145px minmax(0,1fr)}.reference-visual{grid-column:2;grid-row:1 / span 2}.reference-muscles{grid-column:1;grid-row:2}}
+@media(max-width:560px){#exerciseGrid .exercise{grid-template-columns:1fr;gap:9px;padding:13px}.reference-visual{grid-column:1;grid-row:auto}.reference-muscles{grid-column:1;grid-row:auto}.reference-visual img{height:auto;aspect-ratio:12/5}.exercise-machine{font-size:10px}}
+
+
+/* Referencias verificadas: una imagen por ejercicio, sin mosaicos */
+.reference-visual{display:flex;flex-direction:column;justify-content:center;min-width:0;background:#080808;border:1px solid #4b3b20;border-radius:13px;overflow:hidden;min-height:125px}
+.reference-image-link{position:relative;display:block;background:#050505;min-height:100px;text-align:center}
+.reference-visual img{display:block;width:100%;height:190px;max-height:220px;object-fit:contain;background:#050505}
+.reference-visual .visual-zoom{position:absolute;right:8px;bottom:8px;background:#d7b46a;color:#151008;padding:5px 8px;border-radius:7px;font-size:9px;font-weight:900}
+.reference-caption{padding:9px 11px;display:flex;flex-direction:column;gap:5px}
+.reference-caption strong{font-size:12px;color:#f1d58d}
+.reference-caption small{font-size:10px;line-height:1.4;color:#aaa18f}
+.kardio-link{font-size:10px;font-weight:800;color:#e7c879;text-decoration:underline;text-underline-offset:3px;margin-top:3px}
+.missing-visual{min-height:125px;align-items:center;justify-content:center;text-align:center;border-style:dashed;border-color:#57472a;padding:12px}
+.missing-icon{font-size:25px;color:#9b8a68}
+.image-failed .reference-caption:before{content:'La imagen externa no ha cargado';font-size:10px;color:#ffb86b}
+@media(max-width:850px){#exerciseGrid .exercise{grid-template-columns:145px minmax(0,1fr)}.reference-visual{grid-column:2;grid-row:1 / span 2}.reference-muscles{grid-column:1;grid-row:2}}
+@media(max-width:560px){#exerciseGrid .exercise{grid-template-columns:1fr;gap:9px;padding:13px}.reference-visual,.reference-muscles{grid-column:1;grid-row:auto}.reference-visual img{height:auto;max-height:260px;aspect-ratio:12/7;object-fit:contain}}
+
+
+
+/* Demostración individual: imagen o esquema propio como fallback */
+.reference-visual{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.reference-image-link{display:flex;align-items:center;justify-content:center;width:100%;height:210px;min-height:150px;background:#080706;overflow:hidden}
+.reference-visual img{width:100%;height:100%;max-height:210px;object-fit:contain;object-position:center;background:#080706}
+.exercise-fallback{width:100%;min-height:190px;display:flex;align-items:center;justify-content:center;padding:10px;background:radial-gradient(ellipse at center,#211b11,#080706 75%);overflow:hidden}
+.exercise-fallback .equipment-visual{width:100%;min-height:170px;height:100%;border:0;background:transparent;justify-content:center;gap:18px}
+.exercise-fallback .equipment-figure{width:180px;min-width:180px;height:145px;background:transparent}
+.exercise-fallback .equipment-svg{width:112px;height:112px}
+.exercise-fallback .exercise-person{width:82px;height:125px}
+.exercise-fallback .equipment-copy{max-width:180px}
+.exercise-fallback .equipment-kicker{font-size:10px}
+.exercise-fallback .equipment-copy strong{font-size:14px}
+.exercise-fallback .equipment-copy small{font-size:11px}
+.reference-caption{min-width:0}
+.reference-caption .kardio-link{display:inline-block;align-self:flex-start}
+@media(max-width:620px){
+ .reference-image-link{height:190px;min-height:150px}
+ .reference-visual img{height:190px}
+ .exercise-fallback{min-height:160px;padding:6px}
+ .exercise-fallback .equipment-visual{min-height:150px;gap:7px;padding:5px}
+ .exercise-fallback .equipment-figure{width:135px;min-width:135px;height:125px}
+ .exercise-fallback .equipment-svg{width:82px;height:92px}
+ .exercise-fallback .exercise-person{width:58px;height:105px}
+ .exercise-fallback .equipment-copy{max-width:135px}
+}
+
+
+/* Ajuste final de las tarjetas: recuperar el modelo anatómico 3D y eliminar los muñecos dorados esquemáticos. */
+#exerciseGrid .exercise{grid-template-columns:minmax(155px,.55fr) minmax(0,1.45fr) minmax(175px,.68fr);align-items:stretch;}
+#exerciseGrid .reference-muscles{display:flex!important;visibility:visible!important;min-width:0;min-height:150px;align-self:stretch;align-items:center;gap:10px;padding:10px;background:radial-gradient(ellipse at 35% 45%,#302318,#100e0b 75%);border:1px solid #594526;border-radius:14px;}
+#exerciseGrid .reference-muscles .muscle-figure{display:grid;place-items:center;flex:0 0 82px;width:82px;min-width:82px;height:118px;background:radial-gradient(circle,#3a2b1c,#15110c 75%);border-radius:12px;}
+#exerciseGrid .reference-muscles .muscle-svg{width:78px;height:108px;}
+#exerciseGrid .reference-muscles>div:last-child{display:flex;flex-direction:column;gap:5px;min-width:0;}
+#exerciseGrid .reference-muscles .muscle-kicker{font-size:9px;letter-spacing:1px;color:#b79652;font-weight:800;}
+#exerciseGrid .reference-muscles strong{font-size:13px;color:#f2d891;line-height:1.3;}
+#exerciseGrid .reference-muscles small{font-size:10px;line-height:1.4;color:#c0b49c;}
+.reference-visual{min-width:0;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;}
+.reference-image-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:150px;height:190px;background:#050505;overflow:hidden;}
+.reference-visual img{width:100%;height:100%;max-height:220px;object-fit:contain;aspect-ratio:4/3;background:#050505;}
+.exercise-no-image{min-height:150px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;background:radial-gradient(circle,#211b12,#090807 75%);color:#bca875;}
+.exercise-no-image i{font-size:25px;color:#8e784e;}
+.exercise-no-image strong{font-size:12px;color:#e3c982;}
+.exercise-no-image small{max-width:240px;font-size:10px;line-height:1.45;color:#a99e88;}
+@media(max-width:850px){#exerciseGrid .exercise{grid-template-columns:145px minmax(0,1fr);}#exerciseGrid .reference-visual{grid-column:2;grid-row:1/span 2;}#exerciseGrid .reference-muscles{grid-column:1;grid-row:2;min-height:130px;}}
+@media(max-width:560px){#exerciseGrid .exercise{grid-template-columns:1fr;gap:10px;}#exerciseGrid .reference-visual,#exerciseGrid .reference-muscles{grid-column:1;grid-row:auto;}#exerciseGrid .reference-image-link{height:210px;}#exerciseGrid .reference-visual img{height:210px;max-height:240px;aspect-ratio:4/3;object-fit:contain;}#exerciseGrid .reference-muscles{min-height:118px;}#exerciseGrid .reference-muscles .muscle-figure{flex-basis:76px;width:76px;min-width:76px;height:100px;}#exerciseGrid .reference-muscles .muscle-svg{width:72px;height:94px;}}
+
+/* Imágenes demostrativas individuales CC0: dos posiciones del mismo ejercicio */
+.exercise-image-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:205px;height:205px;background:#090b10;overflow:hidden}
+.exercise-image-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px;display:block;transition:opacity .42s ease}
+.exercise-image-stage img.frame-a{opacity:1;animation:poseA 2.4s ease-in-out infinite}
+.exercise-image-stage img.frame-b{opacity:0;animation:poseB 2.4s ease-in-out infinite}
+@keyframes poseA{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+@keyframes poseB{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.exercise-image-placeholder,.exercise-no-image{min-height:190px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:18px;text-align:center;color:#aa9c7d;font-size:11px}
+.exercise-image-placeholder i,.exercise-no-image i{font-size:25px;color:#d7b46a}
+.exercise-image-placeholder span,.exercise-no-image small{color:#aaa18f;line-height:1.45}
+.exercise-image-stage.image-loaded{background:#090b10}
+.exercise-image-stage.image-missing{border:1px dashed #57472a}
+@media(max-width:560px){.exercise-image-stage{height:230px;min-height:180px}.exercise-image-stage img{padding:3px}}
+
+
+/* Ajuste solicitado: el marco se adapta al ancho real de la ilustración y no repite el nombre. */
+#exerciseGrid .reference-visual{width:fit-content;max-width:100%;min-width:0;justify-self:center;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;height:auto;min-height:0;}
+#exerciseGrid .exercise-image-stage{width:fit-content;max-width:100%;height:auto;min-height:0;aspect-ratio:var(--visual-ratio, 1.25);margin:0 auto;overflow:hidden;}
+#exerciseGrid .exercise-image-stage img{inset:0;width:100%;height:100%;max-width:100%;max-height:none;object-fit:contain;padding:4px;}
+#exerciseGrid .reference-caption{width:100%;padding:7px 4px 2px;align-items:center;text-align:center;}
+#exerciseGrid .reference-caption strong{display:none!important;}
+#exerciseGrid .reference-caption .image-credit{display:none!important;}
+#exerciseGrid .reference-caption .kardio-link{margin:0;}
+@media(max-width:850px){#exerciseGrid .reference-visual{grid-column:2;grid-row:1/span 2;max-width:100%;}}
+@media(max-width:560px){#exerciseGrid .reference-visual{grid-column:1;grid-row:auto;width:fit-content;max-width:100%;}#exerciseGrid .exercise-image-stage{max-width:100%;}}
+
+
+
+/* Alineación solicitada: GIFs y paneles anatómicos anclados a la izquierda. */
+#exerciseGrid .exercise{
+  grid-template-columns:minmax(155px,.55fr) minmax(0,1.45fr) minmax(175px,.68fr);
+  align-items:stretch;
+}
+#exerciseGrid .reference-visual{
+  justify-self:start !important;
+  align-self:center;
+  margin-left:0 !important;
+  margin-right:auto !important;
+}
+#exerciseGrid .exercise-image-stage{
+  margin-left:0 !important;
+  margin-right:auto !important;
+}
+#exerciseGrid .reference-muscles{
+  justify-self:start;
+  justify-content:flex-start;
+  margin-left:0;
+}
+@media(max-width:850px){
+  #exerciseGrid .reference-visual{grid-column:2;grid-row:1/span 2;justify-self:start !important;}
+  #exerciseGrid .reference-muscles{grid-column:1;grid-row:2;justify-self:start;}
+}
+@media(max-width:560px){
+  #exerciseGrid .reference-visual,#exerciseGrid .reference-muscles{grid-column:1;grid-row:auto;justify-self:start !important;}
+  #exerciseGrid .reference-visual{max-width:100%;}
+  #exerciseGrid .exercise-image-stage{max-width:100%;margin-left:0 !important;}
+}
+
+
+/* Tamaño idéntico para todas las demostraciones y panel anatómico junto a ellas. */
+#exerciseGrid .exercise{
+  display:grid !important;
+  grid-template-columns:220px 150px 242px !important;
+  justify-content:start !important;
+  align-items:center !important;
+  column-gap:12px !important;
+}
+#exerciseGrid .reference-visual{
+  width:150px !important;
+  min-width:150px !important;
+  max-width:150px !important;
+  height:auto !important;
+  min-height:0 !important;
+  margin:0 !important;
+  justify-self:start !important;
+  align-self:center !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+}
+#exerciseGrid .exercise-image-stage{
+  box-sizing:border-box !important;
+  width:150px !important;
+  min-width:150px !important;
+  max-width:150px !important;
+  height:150px !important;
+  min-height:150px !important;
+  max-height:150px !important;
+  aspect-ratio:1 / 1 !important;
+  flex:0 0 150px !important;
+  margin:0 !important;
+  overflow:hidden !important;
+}
+#exerciseGrid .exercise-image-stage img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+}
+#exerciseGrid .reference-caption{width:100% !important;}
+#exerciseGrid .reference-muscles{
+  box-sizing:border-box !important;
+  width:242px !important;
+  min-width:0 !important;
+  max-width:242px !important;
+  min-height:150px !important;
+  height:150px !important;
+  margin:0 !important;
+  justify-self:start !important;
+  align-self:center !important;
+}
+@media(max-width:850px){
+  #exerciseGrid .exercise{grid-template-columns:minmax(120px,1fr) 150px 220px !important;column-gap:10px !important;}
+  #exerciseGrid .reference-visual{grid-column:auto !important;grid-row:auto !important;}
+  #exerciseGrid .reference-muscles{grid-column:auto !important;grid-row:auto !important;width:220px !important;max-width:220px !important;}
+}
+@media(max-width:620px){
+  #exerciseGrid .exercise{grid-template-columns:1fr !important;gap:10px !important;}
+  #exerciseGrid .reference-visual,#exerciseGrid .reference-muscles{grid-column:1 !important;grid-row:auto !important;width:100% !important;max-width:100% !important;}
+  #exerciseGrid .reference-visual{width:150px !important;max-width:150px !important;}
+  #exerciseGrid .exercise-image-stage{width:150px !important;min-width:150px !important;height:150px !important;min-height:150px !important;}
+  #exerciseGrid .reference-muscles{height:auto !important;min-height:118px !important;}
+}
+
+/* Acabado final: panel muscular del mismo tamaño que la demostración y pegado a ella. */
+#exerciseGrid .exercise{
+  grid-template-columns:minmax(150px,220px) 150px 150px !important;
+  justify-content:start !important;
+  align-items:center !important;
+  column-gap:10px !important;
+}
+#exerciseGrid .reference-visual,
+#exerciseGrid .reference-muscles{
+  box-sizing:border-box !important;
+  width:150px !important;
+  min-width:150px !important;
+  max-width:150px !important;
+  height:150px !important;
+  min-height:150px !important;
+  max-height:150px !important;
+  margin:0 !important;
+  justify-self:start !important;
+  align-self:center !important;
+}
+#exerciseGrid .reference-visual{display:flex !important;flex-direction:column !important;overflow:hidden !important;}
+#exerciseGrid .exercise-image-stage{width:150px !important;min-width:150px !important;max-width:150px !important;height:150px !important;min-height:150px !important;max-height:150px !important;flex:0 0 150px !important;}
+#exerciseGrid .reference-muscles{display:flex !important;align-items:center !important;gap:5px !important;padding:7px !important;overflow:hidden !important;}
+#exerciseGrid .reference-muscles .muscle-figure{flex:0 0 48px !important;width:48px !important;min-width:48px !important;height:104px !important;display:grid !important;place-items:center !important;}
+#exerciseGrid .reference-muscles .muscle-svg{width:46px !important;height:96px !important;}
+#exerciseGrid .reference-muscles>div:last-child{flex:1 1 auto !important;min-width:0 !important;gap:4px !important;}
+#exerciseGrid .reference-muscles .muscle-kicker{font-size:7px !important;letter-spacing:.6px !important;line-height:1.2 !important;}
+#exerciseGrid .reference-muscles strong{font-size:11px !important;line-height:1.2 !important;overflow-wrap:anywhere !important;}
+#exerciseGrid .reference-muscles small{font-size:8px !important;line-height:1.25 !important;overflow-wrap:anywhere !important;}
+#exerciseGrid .reference-muscles .muscle-legend{font-size:7px !important;gap:4px !important;}
+/* Panel YO: figura centrada, contenida y sin invadir el texto inferior. */
+.person{min-height:250px !important;padding:12px 12px 35px !important;}
+.profile-visual{height:220px !important;max-width:100% !important;overflow:hidden !important;}
+.profile-visual svg{width:min(190px,70vw) !important;height:210px !important;max-height:210px !important;z-index:2 !important;}
+.profile-visual-caption{top:8px !important;left:8px !important;right:8px !important;text-align:center !important;font-size:7px !important;letter-spacing:1.2px !important;}
+.personlabel{left:10px !important;right:10px !important;bottom:10px !important;text-align:center !important;font-size:10px !important;z-index:4 !important;}
+/* Ajustes de navegación, formularios y tarjetas para iPhone 13 (390 px CSS). */
+@media(max-width:620px){
+  .shell{width:100%;max-width:100%;padding-left:12px !important;padding-right:12px !important;}
+  .topbar{margin-left:-12px !important;margin-right:-12px !important;padding-left:10px !important;padding-right:10px !important;}
+  .nav{gap:6px !important;min-width:0 !important;}
+  .navlinks{min-width:0 !important;gap:2px !important;padding:4px !important;}
+  .navlinks button{min-width:0 !important;flex:1 1 0 !important;padding:9px 3px !important;font-size:9px !important;white-space:nowrap !important;}
+  .navlinks i{margin-right:3px !important;}
+  .brand{display:none !important;}
+  .exercisegrid{grid-template-columns:minmax(0,1fr) !important;}
+  #exerciseGrid .exercise{grid-template-columns:150px 150px !important;justify-content:start !important;gap:9px !important;padding:12px !important;}
+  #exerciseGrid .exercise-info{grid-column:1/-1 !important;display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:space-between !important;gap:8px !important;padding:2px 1px 5px !important;}
+  #exerciseGrid .exercise-info strong{font-size:13px !important;}
+  #exerciseGrid .reference-visual,#exerciseGrid .reference-muscles{grid-column:auto !important;grid-row:auto !important;width:150px !important;min-width:150px !important;max-width:150px !important;height:150px !important;min-height:150px !important;max-height:150px !important;}
+  .profilegrid{grid-template-columns:minmax(0,1fr) !important;}
+  .formgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;}
+  .formgrid .field[style*="grid-column:span 2"]{grid-column:1/-1 !important;}
+  .statrow{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+  .stat{min-width:0 !important;overflow-wrap:anywhere !important;}
+  .stat strong{font-size:clamp(14px,4vw,18px) !important;}
+  .chatlayout,.nutritiontop{grid-template-columns:minmax(0,1fr) !important;}
+  .chatcomposer{align-items:stretch !important;}
+  .chatcomposer textarea{min-width:0 !important;}
+  .monthinputs{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+  .addform,.builder,.ingredientrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;}
+  .addform input,.builder>* ,.ingredientrow>*{min-width:0 !important;}
+  .card{min-width:0 !important;}
+  img,svg{max-width:100%;}
+}
+@media(max-width:370px){
+  #exerciseGrid .exercise{grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;gap:7px !important;}
+  #exerciseGrid .reference-visual,#exerciseGrid .reference-muscles{width:100% !important;min-width:0 !important;max-width:100% !important;}
+  #exerciseGrid .exercise-image-stage{width:100% !important;min-width:0 !important;}
+  #exerciseGrid .reference-muscles{padding:5px !important;gap:3px !important;}
+  #exerciseGrid .reference-muscles .muscle-figure{flex-basis:42px !important;width:42px !important;min-width:42px !important;}
+  .navlinks button{font-size:8px !important;}
+}
+
+/* Panel muscular: figura anatómica protagonista y nombre del músculo exacto. */
+#exerciseGrid .exercise{
+  grid-template-columns:minmax(150px,220px) 150px 205px !important;
+  column-gap:8px !important;
+}
+#exerciseGrid .reference-muscles{
+  width:205px !important; min-width:205px !important; max-width:205px !important;
+  height:150px !important; min-height:150px !important; max-height:150px !important;
+  padding:6px !important; gap:5px !important; overflow:hidden !important;
+  display:flex !important; align-items:center !important;
+}
+#exerciseGrid .reference-muscles .muscle-figure{
+  flex:0 0 94px !important; width:94px !important; min-width:94px !important;
+  height:136px !important; display:grid !important; place-items:center !important;
+  background:radial-gradient(circle,#30271d,#11100e 76%) !important;
+}
+#exerciseGrid .reference-muscles .muscle-svg{
+  width:88px !important; height:130px !important; max-width:none !important;
+}
+#exerciseGrid .reference-muscles .muscle-copy{
+  flex:1 1 auto !important; min-width:0 !important; display:flex !important;
+  align-items:flex-start !important; justify-content:center !important;
+}
+#exerciseGrid .reference-muscles .muscle-copy strong{
+  font-size:14px !important; line-height:1.25 !important; color:#f2d891 !important;
+  overflow-wrap:anywhere !important;
+}
+#exerciseGrid .reference-muscles .muscle-kicker,
+#exerciseGrid .reference-muscles small,
+#exerciseGrid .reference-muscles .muscle-legend{display:none !important;}
+@media(max-width:850px){
+  #exerciseGrid .exercise{grid-template-columns:minmax(120px,1fr) 150px 205px !important;column-gap:8px !important;}
+  #exerciseGrid .reference-muscles{width:205px !important;min-width:205px !important;max-width:205px !important;}
+}
+@media(max-width:620px){
+  #exerciseGrid .exercise{grid-template-columns:150px minmax(0,1fr) !important;gap:9px !important;}
+  #exerciseGrid .exercise-info{grid-column:1/-1 !important;}
+  #exerciseGrid .reference-visual{grid-column:1 !important;grid-row:auto !important;width:150px !important;min-width:150px !important;max-width:150px !important;}
+  #exerciseGrid .reference-muscles{grid-column:2 !important;grid-row:auto !important;width:100% !important;min-width:0 !important;max-width:none !important;height:150px !important;min-height:150px !important;max-height:150px !important;}
+  #exerciseGrid .reference-muscles .muscle-figure{flex-basis:76px !important;width:76px !important;min-width:76px !important;height:136px !important;}
+  #exerciseGrid .reference-muscles .muscle-svg{width:72px !important;height:128px !important;}
+  #exerciseGrid .reference-muscles .muscle-copy strong{font-size:13px !important;}
+}
+@media(max-width:370px){
+  #exerciseGrid .exercise{grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;gap:7px !important;}
+  #exerciseGrid .reference-visual{width:100% !important;min-width:0 !important;max-width:100% !important;}
+  #exerciseGrid .reference-muscles{width:100% !important;min-width:0 !important;max-width:100% !important;padding:5px !important;}
+  #exerciseGrid .reference-muscles .muscle-figure{flex-basis:58px !important;width:58px !important;min-width:58px !important;}
+  #exerciseGrid .reference-muscles .muscle-svg{width:56px !important;height:120px !important;}
+}
+
+
+/* Restaurar músculos secundarios y mejorar la jerarquía del panel anatómico. */
+#exerciseGrid .reference-muscles .muscle-copy{flex-direction:column !important;align-items:flex-start !important;justify-content:center !important;gap:7px !important;}
+#exerciseGrid .reference-muscles .muscle-copy strong{display:block !important;}
+#exerciseGrid .reference-muscles .muscle-copy .secondary-muscles{display:block !important;font-size:10px !important;line-height:1.35 !important;color:#c0b49c !important;overflow-wrap:anywhere !important;}
+@media(max-width:620px){
+  #exerciseGrid .reference-muscles .muscle-copy .secondary-muscles{font-size:9px !important;}
+}
+/* Bajar ligeramente el muñeco de la sección YO para separarlo del texto superior. */
+#yo .profile-visual svg{transform:translateY(10px) !important;}
+@media(max-width:620px){#yo .profile-visual svg{transform:translateY(8px) !important;}}
+</style>
+</head>
+<body>
+<div class="topbar"><nav class="nav">
+  <div class="brand"><div class="brandmark"><i class="fa-solid fa-dumbbell"></i></div><span>MI PROGRESO</span></div>
+  <div class="navlinks">
+    <button class="active" data-tab="yo"><i class="fa-solid fa-user"></i> YO</button>
+    <button data-tab="alimentacion"><i class="fa-solid fa-utensils"></i> ALIMENTACIÓN</button>
+    <button data-tab="ejercicios"><i class="fa-solid fa-dumbbell"></i> EJERCICIOS</button>
+    <button data-tab="asistente"><i class="fa-solid fa-robot"></i> IA</button>
+  </div>
+</nav></div>
+<main class="shell">
+<header class="hero"><div><div class="eyebrow">TU ESPACIO · TU TRANSFORMACIÓN</div><h1>Construye tu mejor versión.</h1><p>Tu espacio personal para registrar tu evolución, organizar tus comidas y seguir tu entrenamiento.</p></div><div class="datepill"><i class="fa-regular fa-calendar"></i> Plan de volumen · 2027</div></header>
+
+<section id="yo" class="section active">
+  <div class="grid profilegrid">
+    <div class="card">
+      <div class="person">
+        <div class="profile-visual">
+          <div class="profile-orbit orbit-one"></div><div class="profile-orbit orbit-two"></div>
+          <svg viewBox="0 0 260 310" role="img" aria-label="Figura atlética anatómica de cuerpo completo">
+            <defs>
+              <linearGradient id="bodyGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".38" stop-color="#d9ad59"/><stop offset=".72" stop-color="#a97932"/><stop offset="1" stop-color="#68451f"/></linearGradient>
+              <linearGradient id="bodyShade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8dfa0"/><stop offset="1" stop-color="#8b5c27"/></linearGradient>
+              <radialGradient id="skinLight" cx="35%" cy="25%"><stop stop-color="#fff1c5"/><stop offset=".6" stop-color="#d5a956"/><stop offset="1" stop-color="#805324"/></radialGradient>
+              <filter id="goldGlow"><feGaussianBlur stdDeviation="5"/></filter>
+            </defs>
+            <ellipse cx="130" cy="292" rx="58" ry="8" fill="#d7b46a" opacity=".22"/>
+            <ellipse cx="130" cy="150" rx="72" ry="128" fill="#d7b46a" opacity=".07" filter="url(#goldGlow)"/>
+            <g fill="url(#skinLight)" stroke="#f8e4b0" stroke-width="1.1" stroke-linejoin="round">
+              <path d="M118 48Q108 39 111 23Q115 7 130 7Q146 7 150 23Q153 39 142 49L140 58Q130 64 120 58Z"/>
+              <path d="M119 57Q130 52 141 57L153 65Q166 69 170 82L160 126Q157 143 151 164L109 164Q103 143 100 126L90 82Q94 69 107 65Z"/>
+              <path d="M103 68Q91 66 84 78L67 128Q62 143 72 149Q82 153 88 139L112 91Z"/>
+              <path d="M157 68Q169 66 176 78L193 128Q198 143 188 149Q178 153 172 139L148 91Z"/>
+              <path d="M110 158Q130 166 150 158L155 210L148 270Q145 279 132 277L126 213L119 277Q106 279 103 270L105 210Z"/>
+              <path d="M105 267Q114 268 121 267L119 286L91 290Q82 288 89 281Z"/>
+              <path d="M139 267Q146 268 155 267L171 281Q178 288 168 290L140 286Z"/>
+            </g>
+            <g fill="none" stroke="#70491f" stroke-width="1.7" stroke-linecap="round" opacity=".72">
+              <path d="M130 67V157M111 86Q130 97 149 86M108 111Q130 123 152 111M112 137Q130 146 148 137"/>
+              <path d="M116 164Q130 170 144 164M130 169V204M112 183Q130 190 148 183"/>
+              <path d="M99 86L82 132M161 86L178 132M110 207L108 258M150 207L152 258"/>
+            </g>
+            <g fill="none" stroke="#fff4d4" stroke-width="2" stroke-linecap="round" opacity=".42">
+              <path d="M116 62Q130 70 144 62M106 78Q130 91 154 78M108 151Q130 161 152 151"/>
+            </g>
+          </svg>
+          <div class="profile-visual-caption"><span class="live-dot"></span> DISCIPLINA · CONSTANCIA · PROGRESO</div>
+        </div>
+        <div class="personlabel"><i class="fa-solid fa-crown"></i> Tu evolución empieza aquí</div>
+      </div>
+      <h2 style="margin-top:20px">Mi perfil</h2>
+      <div class="formgrid">
+        <div class="field" style="grid-column:span 2"><label>Nombre</label><input id="profileName" value="Mi perfil" maxlength="35"></div>
+        <div class="field"><label>Peso actual (kg)</label><input id="profileWeight" type="number" step=".1" value="57.5"></div>
+        <div class="field"><label>Edad</label><input id="profileAge" type="number" value="21"></div>
+        <div class="field"><label>Altura (cm)</label><input id="profileHeight" type="number" value="170"></div>
+        <div class="field" style="grid-column:span 2"><label>Peso objetivo (kg)</label><input id="profileTargetWeight" type="number" step=".1" value="60"></div>
+      </div>
+      <div class="btnrow"><button class="btn" id="saveProfile"><i class="fa-solid fa-floppy-disk"></i> Guardar perfil</button></div>
+      <div class="smallmuted" style="margin-top:10px">Los cambios se guardan en este navegador automáticamente.</div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="eyebrow">RESUMEN ACTUAL</div>
+        <div class="statrow" style="margin-top:13px">
+          <div class="stat"><small>Peso</small><strong id="statWeight">57,5 kg</strong></div>
+          <div class="stat"><small>Peso objetivo</small><strong id="statTargetWeight">60 kg</strong></div>
+          <div class="stat"><small>Altura</small><strong id="statHeight">170 cm</strong></div>
+        </div>
+        <div class="note"><strong>Objetivo inicial:</strong> volumen controlado desde 57,5 kg. La referencia de 60 kg para junio es orientativa; prioriza fuerza, medidas y evolución física, no subir de peso a cualquier precio.</div>
+      </div>
+      <div class="card chartcard">
+        <div class="sectionhead" style="margin:0 0 8px"><div><h2>Mi evolución</h2><p>Desliza horizontalmente para recorrer los meses.</p></div><span class="tag">2027</span></div>
+        <div class="chartwrap"><div class="chartinner" id="chart"></div></div>
+        <div class="monthinputs" id="monthInputs"></div>
+        <div class="smallmuted" style="margin-top:10px">Introduce el peso registrado en cada mes. El gráfico se actualiza al instante. Puedes desplazarte de izquierda a derecha.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="alimentacion" class="section">
+  <div class="sectionhead"><div><div class="eyebrow">NUTRICIÓN PERSONAL</div><h2>Alimenta tu progreso.</h2><p>Ajusta tus calorías y organiza las comidas del día.</p></div></div>
+  <div class="grid nutritiontop">
+    <div class="card">
+      <h2><i class="fa-solid fa-bullseye" style="color:var(--green)"></i> Objetivo diario</h2>
+      <div class="field"><label>Calorías objetivo (kcal)</label><input id="calorieGoal" type="number" min="1000" max="6000" step="50" value="2500"></div>
+      <div class="macrogrid">
+        <div class="macro"><small>Proteínas</small><strong id="proteinGoal">115 g</strong></div>
+        <div class="macro"><small>Grasas</small><strong id="fatGoal">70 g</strong></div>
+        <div class="macro"><small>Carbohidratos</small><strong id="carbGoal">350 g</strong></div>
+      </div>
+      <p class="smallmuted">Estimación automática orientativa: proteína ≈ 1,8 g/kg de peso, grasas ≈ 25% de las kcal y carbohidratos = calorías restantes. Ajusta el peso en «Yo» para actualizar la proteína.</p>
+    </div>
+    <div class="card">
+      <h2><i class="fa-solid fa-chart-pie" style="color:var(--green)"></i> Lo que llevas hoy</h2>
+      <div class="caloriebig"><span id="todayCalories">0</span><span style="font-size:16px;color:var(--muted)"> / <span id="goalInline">2500</span> kcal</span></div>
+      <div class="progress"><span id="calorieProgress"></span></div>
+      <div class="macrogrid">
+        <div class="macro"><small>Proteínas</small><strong id="todayProtein">0 g</strong></div>
+        <div class="macro"><small>Grasas</small><strong id="todayFat">0 g</strong></div>
+        <div class="macro"><small>Carbohidratos</small><strong id="todayCarbs">0 g</strong></div>
+      </div>
+      <div class="selectedlist" id="selectedList"></div>
+      <div class="btnrow"><button class="btn secondary small" id="resetDay"><i class="fa-solid fa-rotate-left"></i> Reiniciar día</button></div>
+    </div>
+  </div>
+  <div class="mealnav" id="mealNav">
+    <button class="active" data-meal="pre">Preentreno</button><button data-meal="desayuno">Desayuno</button><button data-meal="comida">Comida</button><button data-meal="merienda">Merienda</button><button data-meal="cena">Cena</button>
+  </div>
+  <div class="sectionhead" style="margin-top:5px"><div><h2 id="mealTitle">Preentreno temprano</h2><p id="mealDescription">Una opción ligera antes de entrenar por la mañana.</p></div><span class="tag" id="mealCount">4 opciones</span></div>
+  <div class="mealgrid" id="mealGrid"></div>
+  <div class="card" style="margin-top:18px">
+    <h2><i class="fa-solid fa-plus-circle" style="color:var(--green)"></i> Crear mi propia comida</h2>
+    <p class="smallmuted">Añade ingredientes, gramos o mililitros y sus calorías por cada 100 g/ml. Se calculará automáticamente el total de la receta.</p>
+    <div class="field"><label>Nombre de la comida</label><input id="customMealName" class="foodinput" placeholder="Ej. Bocadillo de pollo casero"></div>
+    <div id="ingredientRows"></div>
+    <div class="btnrow"><button class="btn secondary small" id="addIngredient"><i class="fa-solid fa-plus"></i> Añadir ingrediente</button><button class="btn" id="saveCustomMeal">Guardar comida</button></div>
+    <div class="totalrow"><span>Total estimado de la receta</span><strong id="customTotal" style="color:var(--green)">0 kcal</strong></div>
+  </div>
+  <div class="note"><strong>Creatina:</strong> si decides utilizarla, la pauta habitual estudiada para adultos sanos es 3-5 g diarios de creatina monohidrato; no hace falta tomarla justo antes de entrenar ni hacer ciclos. Consulta con un profesional si tienes alguna condición médica o tomas medicación. El batido de proteína es una opción cómoda, no obligatorio. Las cantidades y calorías de las comidas son aproximaciones: revisa las etiquetas y ajusta marcas y pesos reales.</div>
+</section>
+
+<section id="ejercicios" class="section">
+  <div class="sectionhead"><div><div class="eyebrow">PLAN DE ENTRENAMIENTO</div><h2>Entrena con intención.</h2><p>Rutina de lunes a viernes con prioridad en espalda, bíceps y pecho.</p></div><span class="tag">5 días / semana</span></div>
+  <div class="exercisegrid" id="exerciseGrid"></div>
+  <div class="note"><strong>Cómo progresar:</strong> usa un peso que te permita completar las repeticiones con técnica controlada y deja normalmente 1-3 repeticiones en reserva. Cuando completes el rango alto en todas las series, sube ligeramente el peso. Descansa 2-3 minutos en ejercicios compuestos y 1-2 minutos en aislamientos. Calienta antes de las series efectivas. Si eres principiante, empieza con menos series las primeras dos semanas.</div>
+</section>
+
+<section id="asistente" class="section">
+  <div class="sectionhead"><div><div class="eyebrow">TU ENTRENADOR PERSONAL</div><h2>Habla con tu asistente.</h2><p>Consulta cambios de objetivo, alimentación y entrenamiento usando los datos de esta página.</p></div><span class="tag"><i class="fa-solid fa-lock"></i> Conexión protegida</span></div>
+  <div class="chatlayout">
+    <div class="card chatbox">
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:12px"><div class="brandmark"><i class="fa-solid fa-robot"></i></div><div><strong>Asistente MI PROGRESO</strong><div class="smallmuted">Entrenamiento · Nutrición · Seguimiento</div></div><span class="tag" style="margin-left:auto">IA</span></div>
+      <div class="chatmessages" id="chatMessages" aria-live="polite"><div class="chatmsg bot">¡Buenas! Soy tu asistente de MI PROGRESO. Puedo ayudarte a ajustar tus objetivos, calorías, macros y rutina. Ya tengo acceso a los datos que guardas en esta página. ¿Qué quieres cambiar?</div></div>
+      <div class="suggested"><button type="button" data-prompt="Quiero cambiar mi peso objetivo. ¿Qué me recomiendas?">Cambiar objetivo de kg</button><button type="button" data-prompt="Revisa mis calorías y macros actuales y dime si tienen sentido para mi objetivo.">Revisar calorías</button><button type="button" data-prompt="Quiero adaptar mi rutina para entrenar 4 días por semana.">Cambiar rutina</button></div>
+      <form class="chatcomposer" id="chatForm"><textarea id="chatInput" placeholder="Escribe aquí tu consulta..." maxlength="4000" required></textarea><button class="btn" id="chatSend" type="submit" aria-label="Enviar mensaje"><i class="fa-solid fa-paper-plane"></i></button></form>
+      <div class="chatstatus" id="chatStatus">El chat necesita que configures la conexión del servidor. Consulta el archivo LEEME incluido.</div>
+    </div>
+    <aside class="card">
+      <h3><i class="fa-solid fa-database" style="color:var(--green)"></i> Datos que compartes</h3>
+      <p class="smallmuted">En cada consulta se envía un resumen de estos datos para que no tengas que repetirlos.</p>
+      <div class="statrow" style="grid-template-columns:1fr 1fr"><div class="stat"><small>Peso actual</small><strong id="chatWeight">57,5 kg</strong></div><div class="stat"><small>Objetivo</small><strong id="chatTarget">60 kg</strong></div><div class="stat"><small>Calorías</small><strong id="chatCalories">2500</strong></div><div class="stat"><small>Proteína</small><strong id="chatProtein">104 g</strong></div></div>
+      <div class="note"><strong>Control de cambios:</strong> el asistente puede proponerte modificar peso objetivo, peso actual o calorías. Los cambios no se aplican hasta que pulses «Aplicar cambio».</div>
+      <div class="btnrow"><button class="btn secondary small" id="clearChat" type="button"><i class="fa-solid fa-trash"></i> Borrar conversación</button></div>
+    </aside>
+  </div>
+</section>
+<div class="note"><strong>Acceso directo en el móvil:</strong> para tener un icono como una app, guarda este archivo en tu móvil y ábrelo con Chrome o Safari. Para que la opción «Añadir a pantalla de inicio» funcione de forma fiable, publica el HTML en un alojamiento HTTPS (por ejemplo, GitHub Pages) y después usa el menú Compartir/Añadir a pantalla de inicio del navegador. Esta versión guarda los datos en el almacenamiento local del navegador; si borras sus datos o cambias de dispositivo, la información no se transfiere automáticamente.</div>
+<div class="footer">MI PROGRESO · Ilustraciones de ejercicios: Marvin Nazari / exercise-images (CC0 1.0) · Tus datos se guardan localmente en este dispositivo · No sustituye el asesoramiento médico o nutricional.</div>
+</main>
+<div class="toast" id="toast">Guardado correctamente</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STORE='miProgresoFitness_v1';
+const months=['Feb 27','Mar 27','Abr 27','May 27','Jun 27','Jul 27','Ago 27','Sep 27','Oct 27','Nov 27','Dic 27','Ene 28','Feb 28','Mar 28','Abr 28','May 28','Jun 28','Jul 28','Ago 28','Sep 28','Oct 28','Nov 28','Dic 28'];
+const defaults={profile:{name:'Mi perfil',weight:57.5,age:21,height:170,targetWeight:60},weights:months.map((m,i)=>i===0?57.5:''),goal:2500,selected:[],custom:[],dayKey:new Date().toDateString()};
+let state={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};state.profile={...defaults.profile,...(state.profile||{})};state.chatHistory=Array.isArray(state.chatHistory)?state.chatHistory:[];
+function save(){localStorage.setItem(STORE,JSON.stringify(state))}
+function toast(msg='Guardado correctamente'){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+function num(v){return Number(v)||0}
+function fmt(n){return Math.round(n).toLocaleString('es-ES')}
+function initProfile(){let p=state.profile;$('#profileName').value=p.name;$('#profileWeight').value=p.weight;$('#profileAge').value=p.age;$('#profileHeight').value=p.height;$('#profileTargetWeight').value=p.targetWeight;updateStats()}
+function saveProfile(){state.profile={name:$('#profileName').value||'Mi perfil',weight:num($('#profileWeight').value),age:num($('#profileAge').value),height:num($('#profileHeight').value),targetWeight:num($('#profileTargetWeight').value)||60};save();updateStats();updateMacros();toast('Perfil guardado')}
+function updateStats(){$('#statWeight').textContent=String(state.profile.weight).replace('.',',')+' kg';$('#statHeight').textContent=state.profile.height+' cm';$('#statTargetWeight').textContent=(state.profile.targetWeight||60)+' kg';updateChatContext()} 
+$('#saveProfile').onclick=saveProfile;
+function renderChart(){let vals=state.weights.map((v,i)=>v===''||v==null?null:num(v));let valid=vals.filter(v=>v!==null);let min=Math.min(55,...valid)-.5,max=Math.max(62,...valid)+.5;let w=1050,h=220,left=45,right=20,top=20,bottom=40;let x=i=>left+i*(w-left-right)/(months.length-1),y=v=>top+(max-v)*(h-top-bottom)/(max-min);let grid='';for(let j=0;j<5;j++){let v=min+(max-min)*j/4,yy=y(v);grid+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#2b3b51" stroke-dasharray="4 5"/><text x="5" y="${yy+4}" fill="#91a2b9" font-size="11">${v.toFixed(1)}</text>`}let pts=vals.map((v,i)=>v===null?null:[x(i),y(v)]);let path='';let started=false;pts.forEach(p=>{if(!p){started=false;return}path+=(started?' L':' M')+p[0]+','+p[1];started=true});let dots=pts.map((p,i)=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#9be15d" stroke="#13243a" stroke-width="3"><title>${months[i]}: ${vals[i]} kg</title></circle>`:'').join('');let labels=months.map((m,i)=>`<text x="${x(i)}" y="${h-12}" text-anchor="middle" fill="#91a2b9" font-size="11">${m}</text>`).join('');$('#chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de evolución de peso">${grid}<path d="${path}" fill="none" stroke="#9be15d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}</svg>`;$('#monthInputs').innerHTML=months.map((m,i)=>`<div class="field"><label>${m}</label><input type="number" step=".1" min="30" max="250" data-month="${i}" value="${vals[i]??''}" placeholder="kg"></div>`).join('');$$('[data-month]').forEach(inp=>inp.onchange=()=>{state.weights[+inp.dataset.month]=inp.value===''?'':num(inp.value);if(+inp.dataset.month===0&&inp.value!==''){$('#profileWeight').value=inp.value;state.profile.weight=num(inp.value);updateStats();updateMacros()}save();renderChart()})}
+function updateMacros(){let kcal=num($('#calorieGoal').value)||2500,protein=Math.round(state.profile.weight*1.8),fat=Math.round(kcal*.25/9),carb=Math.max(0,Math.round((kcal-protein*4-fat*9)/4));$('#proteinGoal').textContent=protein+' g';$('#fatGoal').textContent=fat+' g';$('#carbGoal').textContent=carb+' g';$('#goalInline').textContent=fmt(kcal);state.goal=kcal;save();updateTotals();updateChatContext()}
+$('#calorieGoal').value=state.goal;$('#calorieGoal').oninput=updateMacros;
+const photo={
+  shake:'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600&q=80',
+  oats:'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=600&q=80',
+  eggs:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80',
+  toast:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80',
+  chicken:'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600&q=80',
+  rice:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80',
+  pasta:'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&q=80',
+  beef:'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80',
+  sandwich:'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80',
+  yogurt:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80',
+  pancake:'https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600&q=80',
+  potato:'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600&q=80',
+  fish:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80',
+  wrap:'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80',
+  fruit:'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=600&q=80'
+};
+const meals={
+pre:{title:'Preentreno temprano',desc:'Ligero y fácil de digerir. Tómalo según tolerancia; no necesitas entrenar en ayunas.',options:[
+['Batido creatina + plátano','shake', [['creatina',30,120],['Plátano',100,89],['Leche semidesnatada',200,46]],255],
+['Creatina con avena fina','shake',[['creatina',25,120],['Avena',30,370],['Agua',250,0]],141],
+['Batido de leche y cacao','shake',[['creatina',25,120],['Leche',250,46],['Cacao puro',5,228]],247],
+['Creatina + yogur bebible','yogurt',[['creatina',25,120],['Yogur líquido natural',200,65]],250]
+]},
+desayuno:{title:'Desayuno',desc:'Comida completa para recuperar después del entrenamiento de primera hora.',options:[
+['Avena con leche y plátano','oats',[['Avena',80,370],['Leche semidesnatada',250,46],['Plátano',120,89],['Crema cacahuete',15,600]],560],
+['Tostadas con huevos','eggs',[['Pan',120,250],['Huevos',2,143],['Aceite de oliva',5,884],['Naranja',150,47]],550],
+['Tortitas de avena','pancake',[['Avena',70,370],['Huevo',2,143],['Leche',100,46],['Miel',10,304]],500],
+['Bocadillo de pavo y queso','sandwich',[['Pan',120,250],['Pavo',80,105],['Queso',25,350],['Aceite',5,884]],490],
+['Yogur griego con muesli','yogurt',[['Yogur griego',200,120],['Muesli',60,370],['Miel',15,304],['Nueces',15,654]],550],
+['Tostadas con crema de cacahuete','toast',[['Pan',100,250],['Crema cacahuete',25,600],['Plátano',100,89],['Leche',150,46]],510],
+['Revuelto con patata','eggs',[['Huevos',2,143],['Patata cocida',180,87],['Pan',50,250],['Aceite',5,884]],500],
+['Sándwich mixto doble','sandwich',[['Pan de molde',120,265],['Jamón cocido',60,110],['Queso',40,350],['Leche',150,46]],520],
+['Arroz con leche casero','oats',[['Arroz',60,360],['Leche',250,46],['Azúcar',10,400],['Canela',2,250]],440],
+['Bagel de huevo y pavo','sandwich',[['Bagel',100,270],['Huevo',1,143],['Pavo',60,105],['Queso',20,350]],480],
+['Bizcocho de avena y yogur','pancake',[['Avena',60,370],['Yogur',125,65],['Huevo',1,143],['Miel',10,304]],430],
+['Cereales con leche y nueces','oats',[['Cereales',60,370],['Leche',250,46],['Nueces',15,654],['Plátano',80,89]],490],
+['Tortilla francesa y pan','eggs',[['Huevos',3,143],['Pan',90,250],['Queso',20,350]],520],
+['Quesadilla de pavo','wrap',[['Tortilla trigo',70,310],['Pavo',80,105],['Queso',30,350]],430],
+['Batido espeso de yogur','yogurt',[['Yogur griego',200,120],['Avena',40,370],['Fresas',100,32],['Miel',10,304]],430]
+]},
+comida:{title:'Comida',desc:'Platos principales ricos en proteína. Las guarniciones aportan energía sin necesidad de verduras.',options:[
+['Pollo con arroz','chicken',[['Pechuga de pollo',170,120],['Arroz en seco',110,360],['Aceite de oliva',10,884]],620],
+['Pasta con ternera','pasta',[['Pasta en seco',110,350],['Ternera magra',140,170],['Tomate triturado',80,30],['Aceite',5,884]],650],
+['Arroz con pollo y queso','rice',[['Arroz en seco',100,360],['Pollo',150,120],['Queso',25,350],['Aceite',5,884]],640],
+['Patatas con lomo','potato',[['Patata',300,87],['Lomo de cerdo',160,160],['Aceite',10,884],['Pan',40,250]],650],
+['Hamburguesa casera con pan','beef',[['Carne vacuno 5%',150,170],['Pan hamburguesa',80,270],['Queso',20,350],['Patatas al horno',150,120]],670],
+['Pasta con pollo y nata ligera','pasta',[['Pasta en seco',100,350],['Pollo',140,120],['Nata ligera',50,120],['Parmesano',10,420]],620],
+['Arroz con carne picada','rice',[['Arroz en seco',100,360],['Carne picada magra',150,170],['Tomate',80,30],['Aceite',5,884]],630],
+['Burrito de ternera','wrap',[['Tortilla trigo',70,310],['Ternera',130,170],['Arroz cocido',100,130],['Queso',20,350]],650],
+['Pechuga con boniato','chicken',[['Pollo',180,120],['Boniato',250,86],['Aceite',10,884],['Pan',40,250]],620],
+['Lasaña de carne','pasta',[['Lasaña preparada',300,160],['Queso',20,350],['Pan',40,250]],610],
+['Solomillo con arroz','beef',[['Solomillo cerdo',170,140],['Arroz seco',100,360],['Aceite',10,884]],620],
+['Pavo con cuscús','chicken',[['Pavo',170,110],['Cuscús seco',100,376],['Aceite',10,884]],600],
+['Pasta boloñesa','pasta',[['Pasta seca',100,350],['Ternera magra',120,170],['Tomate triturado',100,30],['Queso',15,350]],620],
+['Pollo empanado al horno','chicken',[['Pollo',160,120],['Pan rallado',30,350],['Huevo',1,143],['Patata',150,87]],620],
+['Arroz con salmón','fish',[['Salmón',140,208],['Arroz seco',100,360],['Aceite',5,884]],650]
+]},
+merienda:{title:'Merienda',desc:'Una comida flexible para completar energía y proteína entre las comidas principales.',options:[
+['Yogur, avena y miel','yogurt',[['Yogur griego',200,120],['Avena',40,370],['Miel',15,304]],420],
+['Bocadillo de pavo','sandwich',[['Pan',100,250],['Pavo',80,105],['Queso',20,350]],390],
+['Plátano y crema de cacahuete','fruit',[['Plátano',120,89],['Crema cacahuete',25,600],['Leche',200,46]],390],
+['Sándwich de atún','sandwich',[['Pan',100,250],['Atún al natural escurrido',80,116],['Mayonesa',10,680]],390],
+['Tortitas de arroz con queso','toast',[['Tortitas arroz',30,385],['Queso fresco',100,100],['Miel',15,304]],350],
+['Batido de leche y avena','shake',[['Leche',250,46],['Avena',50,370],['Cacao',5,228],['Plátano',80,89]],410],
+['Frutos secos y yogur','yogurt',[['Yogur',200,65],['Almendras',25,579],['Pasas',20,299]],350],
+['Tostada de jamón','toast',[['Pan',100,250],['Jamón serrano',35,240],['Aceite',5,884]],380],
+['Quesadilla de pollo','wrap',[['Tortilla trigo',60,310],['Pollo',80,120],['Queso',20,350]],380],
+['Requesón con fruta','yogurt',[['Requesón',150,100],['Miel',10,304],['Plátano',100,89]],330],
+['Mini bocadillo de tortilla','sandwich',[['Pan',80,250],['Huevo',1,143],['Aceite',3,884]],350],
+['Barrita de avena y leche','oats',[['Barrita cereales',40,400],['Leche',250,46],['Nueces',10,654]],380],
+['Pan con crema de cacao','toast',[['Pan',80,250],['Crema cacao',20,540],['Leche',200,46]],380],
+['Pavo, crackers y queso','sandwich',[['Pavo',80,105],['Crackers',35,430],['Queso',30,350]],370],
+['Yogur proteico con cereal','yogurt',[['Yogur alto en proteína',200,60],['Cereal',45,370],['Fresas',100,32]],330]
+]},
+cena:{title:'Cena',desc:'Completa proteína y calorías del día con una cena sencilla y saciante.',options:[
+['Salmón con patata','fish',[['Salmón',160,208],['Patata',250,87],['Aceite',5,884]],570],
+['Ternera con arroz','beef',[['Ternera magra',160,170],['Arroz seco',90,360],['Aceite',5,884]],570],
+['Tortilla de patata sencilla','eggs',[['Huevos',3,143],['Patata',200,87],['Aceite',8,884],['Pan',30,250]],600],
+['Pollo con pasta','chicken',[['Pollo',160,120],['Pasta seca',90,350],['Tomate',60,30],['Queso',10,350]],590],
+['Merluza con boniato','fish',[['Merluza',200,82],['Boniato',250,86],['Aceite',10,884]],500],
+['Hamburguesa casera','beef',[['Carne vacuno',150,170],['Pan',80,270],['Queso',20,350],['Patata',100,87]],600],
+['Wrap de pollo y queso','wrap',[['Tortilla trigo',70,310],['Pollo',120,120],['Queso',25,350]],550],
+['Lomo con patatas','potato',[['Lomo',160,160],['Patata',250,87],['Aceite',8,884]],560],
+['Pasta con atún','pasta',[['Pasta seca',100,350],['Atún escurrido',100,116],['Tomate',100,30],['Aceite',5,884]],550],
+['Arroz con huevos','rice',[['Arroz seco',90,360],['Huevos',2,143],['Aceite',5,884]],520],
+['Pavo con puré de patata','chicken',[['Pavo',180,110],['Patata',250,87],['Leche',50,46],['Aceite',5,884]],520],
+['Pizza casera de pollo','pasta',[['Base pizza',150,260],['Pollo',80,120],['Mozzarella',40,280],['Tomate',40,30]],620],
+['Bacalao con arroz','fish',[['Bacalao',180,82],['Arroz seco',100,360],['Aceite',10,884]],550],
+['Solomillo con pan','beef',[['Solomillo',170,140],['Pan',100,250],['Aceite',10,884]],520],
+['Quesadilla de ternera','wrap',[['Tortilla trigo',70,310],['Ternera',120,170],['Queso',25,350]],550]
+]}
+};
+// Fix simple recipe data typo / calculate kcal from ingredients for display.
+meals.cena.options[4]=['Merluza con boniato','fish',[['Merluza',200,82],['Boniato',250,86],['Aceite',10,884]],500];
+const mealKeys=['pre','desayuno','comida','merienda','cena'];let activeMeal='pre';
+function calcIngredients(ings){return Math.round(ings.reduce((s,a)=>s+a[1]*a[2]/100,0))}
+function mealKcal(o){return calcIngredients(Array.isArray(o)?o[2]:o.ings)}
+function renderMeals(){let m=meals[activeMeal];$('#mealTitle').textContent=m.title;$('#mealDescription').textContent=m.desc;let opts=m.options.map((o,i)=>({name:o[0],img:o[1],ings:o[2],custom:false,id:activeMeal+'-'+i}));state.custom.filter(x=>x.meal===activeMeal).forEach((o,i)=>opts.push({...o,custom:true,id:'custom-'+i}));$('#mealCount').textContent=opts.length+' opciones';$('#mealGrid').innerHTML=opts.map(o=>{let kcal=o.custom?o.kcal:mealKcal(o);return `<article class="card meal"><img src="${photo[o.img]||photo.chicken}" alt="${o.name}" loading="lazy"><div class="mealbody"><span class="tag">${o.custom?'MI RECETA':'OPCIÓN'}</span><h3>${o.name}</h3><div class="mealmeta"><span>${fmt(kcal)} kcal</span><span>${o.ings.length} ingredientes</span></div><div class="ingredients">${o.ings.map(x=>`${x[0]} · ${x[1]} g/ml`).join('<br>')}</div><div class="mealactions"><button class="btn small addmeal" data-id="${o.id}"><i class="fa-solid fa-plus"></i> Añadir hoy</button>${o.custom?`<button class="btn secondary small delmeal" data-id="${o.id}">Borrar</button>`:''}</div></div></article>`}).join('');$$('.addmeal').forEach(b=>b.onclick=()=>{let o=opts.find(x=>x.id===b.dataset.id);state.selected.push({name:o.name,kcal:o.custom?o.kcal:mealKcal(o),meal:activeMeal,ings:o.ings});save();updateTotals();toast('Comida añadida al día')});$$('.delmeal').forEach(b=>b.onclick=()=>{let ix=Number(b.dataset.id.split('-')[1]);let customs=state.custom.filter(x=>x.meal===activeMeal);let target=customs[ix];state.custom=state.custom.filter(x=>x!==target);save();renderMeals();toast('Receta eliminada')})}
+$$('[data-meal]').forEach(b=>b.onclick=()=>{activeMeal=b.dataset.meal;$$('[data-meal]').forEach(x=>x.classList.toggle('active',x===b));renderMeals()});
+function updateTotals(){let today=state.selected.reduce((s,x)=>s+x.kcal,0);let kcalGoal=num($('#calorieGoal').value)||state.goal||2500;$('#todayCalories').textContent=fmt(today);$('#calorieProgress').style.width=Math.min(100,today/kcalGoal*100)+'%';$('#todayProtein').textContent=Math.round(today*.18/4)+' g';$('#todayFat').textContent=Math.round(today*.25/9)+' g';$('#todayCarbs').textContent=Math.round(today*.57/4)+' g';$('#goalInline').textContent=fmt(kcalGoal);let list=$('#selectedList');if(list)list.innerHTML=state.selected.map((x,i)=>`<span class="selectedchip">${x.name} · ${fmt(x.kcal)} kcal <button data-remove="${i}" aria-label="Quitar">×</button></span>`).join('')}
+$('#selectedList').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(!b)return;state.selected.splice(+b.dataset.remove,1);save();updateTotals()});
+$('#resetDay').onclick=()=>{if(confirm('¿Reiniciar el registro de comidas de hoy?')){state.selected=[];save();updateTotals();toast('Registro diario reiniciado')}};
+function addIngredientRow(name='',grams='',kcal=''){let d=document.createElement('div');d.className='ingredientrow';d.innerHTML=`<input class="foodinput ingname" placeholder="Ingrediente" value="${name.replace(/"/g,'&quot;')}"><input class="foodinput inggrams" type="number" min="0" placeholder="g/ml" value="${grams}"><input class="foodinput ingkcal" type="number" min="0" placeholder="kcal/100g" value="${kcal}"><button class="btn secondary small removeing" type="button">×</button>`;$('#ingredientRows').append(d);d.querySelectorAll('input').forEach(x=>x.oninput=calcCustom);d.querySelector('.removeing').onclick=()=>{d.remove();calcCustom()}}
+function calcCustom(){let total=0;$$('.ingredientrow').forEach(r=>total+=num(r.querySelector('.inggrams').value)*num(r.querySelector('.ingkcal').value)/100);$('#customTotal').textContent=fmt(total)+' kcal';return Math.round(total)}
+$('#addIngredient').onclick=()=>addIngredientRow();
+addIngredientRow('creatina',30,400);addIngredientRow('Leche',200,46);
+$('#saveCustomMeal').onclick=()=>{let ings=$$('.ingredientrow').map(r=>[r.querySelector('.ingname').value||'Ingrediente',num(r.querySelector('.inggrams').value),num(r.querySelector('.ingkcal').value)]).filter(x=>x[1]>0);if(!$('#customMealName').value.trim()||!ings.length){toast('Añade un nombre e ingredientes');return}let meal=activeMeal;state.custom.push({name:$('#customMealName').value.trim(),meal,ings,kcal:calcIngredients(ings),img:'chicken'});save();$('#customMealName').value='';$('#ingredientRows').innerHTML='';addIngredientRow();renderMeals();toast('Receta guardada en '+meals[meal].title)};
+const days=[
+{name:'LUNES',focus:'Espalda + bíceps',items:[['Jalón al pecho','3 × 8-12','https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=500&q=80'],['Remo con pecho apoyado','3 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Remo sentado en polea','2 × 10-12','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Pullover en polea','2 × 12-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Curl con barra EZ','3 × 8-12','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Curl martillo','2 × 10-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80']]},
+{name:'MARTES',focus:'Pecho + hombros + tríceps',items:[['Press banca','3 × 6-10','https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=500&q=80'],['Press inclinado con mancuernas','3 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Aperturas en polea','2 × 12-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Press militar','2 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Elevaciones laterales','3 × 12-20','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Tríceps en polea','3 × 10-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80']]},
+{name:'MIÉRCOLES',focus:'Piernas + abdominales',items:[['Sentadilla','3 × 6-10','https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=500&q=80'],['Prensa','3 × 10-12','https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=500&q=80'],['Peso muerto rumano','3 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Curl femoral','3 × 10-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Gemelos','3 × 12-20','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Abdominales','3 series','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80']]},
+{name:'JUEVES',focus:'Espalda + pecho + bíceps',items:[['Dominadas asistidas o libres','3 × 6-10','https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=500&q=80'],['Remo con mancuerna','3 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Jalón agarre neutro','2 × 10-12','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Press inclinado','3 × 8-12','https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=500&q=80'],['Aperturas en máquina','2 × 12-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Curl predicador','3 × 10-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Curl en polea','2 × 12-15','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80']]},
+{name:'VIERNES',focus:'Hombros + brazos + antebrazo',items:[['Elevaciones laterales','3 × 12-20','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Pájaros / deltoide posterior','3 × 12-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Curl martillo','3 × 10-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Curl inverso con barra EZ','2 × 12-15','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Curl de muñeca','2 × 15-20','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Extensión de tríceps en polea','3 × 10-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80']]}
+];
+function muscleInfo(exercise){
+ const n=exercise.toLowerCase();
+ if(/jalón|dominadas/.test(n))return {key:'lats',label:'Dorsales',secondary:'Bíceps · redondo mayor',view:'back'};
+ if(/remo/.test(n))return {key:'upperback',label:'Espalda media',secondary:'Dorsales · romboides · bíceps',view:'back'};
+ if(/pullover/.test(n))return {key:'lats',label:'Dorsales',secondary:'Redondo mayor · pecho',view:'back'};
+ if(/curl con barra|curl martillo|curl predicador|curl en polea/.test(n))return {key:'biceps',label:'Bíceps',secondary:/martillo/.test(n)?'Braquial · braquiorradial':'Braquial',view:'front'};
+ if(/press banca|press inclinado|aperturas/.test(n))return {key:'chest',label:'Pectorales',secondary:'Deltoide anterior · tríceps',view:'front'};
+ if(/press militar|elevaciones laterales/.test(n))return {key:'shoulders',label:'Deltoides',secondary:/laterales/.test(n)?'Porción lateral':'Deltoide anterior · tríceps',view:'front'};
+ if(/tríceps|extension/.test(n))return {key:'triceps',label:'Tríceps',secondary:'Deltoide posterior',view:'back'};
+ if(/sentadilla|prensa/.test(n))return {key:'quads',label:'Cuádriceps',secondary:'Glúteos · aductores',view:'front'};
+ if(/rumano|curl femoral/.test(n))return {key:'hamstrings',label:'Isquiotibiales',secondary:'Glúteos · erectores espinales',view:'back'};
+ if(/gemelos/.test(n))return {key:'calves',label:'Gemelos',secondary:'Sóleo',view:'back'};
+ if(/abdominales/.test(n))return {key:'abs',label:'Abdominales',secondary:'Recto abdominal · oblicuos',view:'front'};
+ if(/pájaros/.test(n))return {key:'rearDelts',label:'Deltoide posterior',secondary:'Trapecio · romboides',view:'back'};
+ if(/inverso|muñeca/.test(n))return {key:'forearms',label:'Antebrazos',secondary:'Braquiorradial · flexores/extensores',view:'front'};
+ return {key:'shoulders',label:'Músculos principales',secondary:'Músculos estabilizadores',view:'front'};
+}
+function miniBody(view,key){
+ const front=view==='front';
+ const overlays={
+ chest:front?'<path d="M42 37Q51 29 60 38L58 50Q50 54 44 48Z M60 38Q69 29 78 37L76 48Q69 54 62 50Z"/>':'',
+ biceps:front?'<ellipse cx="36" cy="48" rx="5" ry="11"/><ellipse cx="84" cy="48" rx="5" ry="11"/>':'',
+ shoulders:'<ellipse cx="38" cy="34" rx="8" ry="7"/><ellipse cx="82" cy="34" rx="8" ry="7"/>',
+ triceps:!front?'<ellipse cx="36" cy="47" rx="5" ry="12"/><ellipse cx="84" cy="47" rx="5" ry="12"/>':'',
+ lats:!front?'<path d="M45 38L58 43L55 66L43 58Z M75 38L62 43L65 66L77 58Z"/>':'',
+ upperback:!front?'<path d="M48 31Q60 26 72 31L69 45L60 51L51 45Z M44 49L54 47L52 64L43 59Z M76 49L66 47L68 64L77 59Z"/>':'',
+ quads:front?'<path d="M47 83L58 84L56 111L48 112Z M62 84L73 83L72 112L64 111Z"/>':'',
+ hamstrings:!front?'<path d="M47 83L58 84L56 111L48 112Z M62 84L73 83L72 112L64 111Z"/>':'',
+ calves:'<ellipse cx="50" cy="124" rx="5" ry="10"/><ellipse cx="70" cy="124" rx="5" ry="10"/>',
+ abs:front?'<path d="M55 43L65 43L66 69L54 69Z M53 48L67 48M53 56L67 56M53 64L67 64" stroke="#ff6b67" stroke-width="2" fill="none"/>':'',
+ rearDelts:!front?'<ellipse cx="38" cy="35" rx="8" ry="7"/><ellipse cx="82" cy="35" rx="8" ry="7"/>':'',
+ forearms:front?'<path d="M31 47L39 48L34 76L28 74Z M81 48L89 47L92 74L86 76Z"/>':''
+ };
+ return `<svg viewBox="0 0 120 145" class="muscle-svg" role="img" aria-label="${front?'Vista frontal':'Vista posterior'}: músculos resaltados en rojo">
+ <g fill="#4a4b4d" stroke="#aaa" stroke-width="1.2" stroke-linejoin="round">
+ <circle cx="60" cy="15" r="10"/><path d="M49 27Q60 23 71 27L80 35L76 73L70 82L50 82L44 73L40 35Z"/>
+ <path d="M43 32L33 36L25 73L30 76L40 51L48 42Z M77 32L87 36L95 73L90 76L80 51L72 42Z"/>
+ <path d="M49 79L71 79L74 113L68 116L63 91L61 116L55 116L52 91L46 116Z"/>
+ <path d="M52 113L58 113L56 137L50 137Z M64 113L70 113L72 137L66 137Z"/>
+ </g>
+ <g fill="#ff514d" stroke="#ff8c82" stroke-width=".8">${overlays[key]||''}</g>
+ <path d="M60 28V80" stroke="#d5d5d5" opacity=".16" stroke-dasharray="2 3"/>
+ </svg>`;
+}
+function muscleVisual(info){return `<div class="muscle-visual"><div class="muscle-figure">${miniBody(info.view,info.key)}</div><div class="muscle-copy"><span class="muscle-kicker">MÚSCULO OBJETIVO</span><strong>${info.label}</strong><small>También trabaja: ${info.secondary}</small><span class="muscle-legend"><i></i> Zona principal en rojo</span></div></div>`}
+function equipmentInfo(exercise){
+ const n=exercise.toLowerCase();
+ if(/jalón|polea/.test(n))return {type:'cable',label:/pullover/.test(n)?'Polea alta':'Máquina de poleas',detail:/pullover/.test(n)?'Barra o cuerda':'Agarre según ejercicio'};
+ if(/remo sentado/.test(n))return {type:'row',label:'Remo en polea',detail:'Asiento + agarre'};
+ if(/remo con pecho/.test(n))return {type:'benchrow',label:'Banco inclinado + pesas',detail:'Mancuernas o máquina'};
+ if(/remo con mancuerna/.test(n))return {type:'dumbbell',label:'Mancuerna + banco',detail:'Un brazo cada vez'};
+ if(/press banca/.test(n))return {type:'benchbar',label:'Banco + barra',detail:'Barra y discos'};
+ if(/press inclinado/.test(n))return {type:/mancuernas/.test(n)?'inclinedumbbell':'inclinebench',label:/mancuernas/.test(n)?'Banco inclinado + mancuernas':'Banco inclinado',detail:'Press en ángulo'};
+ if(/aperturas en polea/.test(n))return {type:'cable',label:'Cruce de poleas',detail:'Dos poleas ajustables'};
+ if(/aperturas en máquina/.test(n))return {type:'pecdeck',label:'Máquina contractora',detail:'Pectoral / peck deck'};
+ if(/press militar/.test(n))return {type:'shoulderpress',label:'Barra o máquina',detail:'Press vertical'};
+ if(/elevaciones laterales/.test(n))return {type:'dumbbell',label:'Dos mancuernas',detail:'Una en cada mano'};
+ if(/sentadilla/.test(n))return {type:'squat',label:'Barra + rack',detail:'O sentadilla goblet'};
+ if(/prensa/.test(n))return {type:'legpress',label:'Máquina de prensa',detail:'Plataforma inclinada'};
+ if(/peso muerto rumano/.test(n))return {type:'barbell',label:'Barra o mancuernas',detail:'Bisagra de cadera'};
+ if(/curl femoral/.test(n))return {type:'legcurl',label:'Máquina de curl femoral',detail:'Tumbado o sentado'};
+ if(/gemelos/.test(n))return {type:'calf',label:'Máquina o escalón',detail:'Elevación de talones'};
+ if(/abdominales/.test(n))return {type:'mat',label:'Esterilla',detail:'Trabajo en el suelo'};
+ if(/dominadas/.test(n))return {type:'pullup',label:'Barra de dominadas',detail:'Con o sin asistencia'};
+ if(/curl predicador/.test(n))return {type:'preacher',label:'Banco Scott + barra',detail:'Barra EZ o mancuerna'};
+ if(/curl martillo/.test(n))return {type:'dumbbell',label:'Mancuernas',detail:'Agarre neutro'};
+ if(/curl inverso/.test(n))return {type:'ezbar',label:'Barra EZ',detail:'Agarre prono'};
+ if(/curl de muñeca/.test(n))return {type:'wrist',label:'Barra o mancuernas',detail:'Antebrazos apoyados'};
+ if(/pájaros/.test(n))return {type:'reversefly',label:'Mancuernas o peck deck',detail:'Apertura posterior'};
+ if(/extensión de tríceps/.test(n))return {type:'cable',label:'Polea alta + cuerda',detail:'Extensión hacia abajo'};
+ return {type:'dumbbell',label:'Mancuernas',detail:'Equipo según variante'};
+}
+function equipmentSvg(type){
+ const stroke='#e0bd70', dark='#5e5547', light='#f0d89e';
+ const drawings={
+ cable:`<path d="M17 12V70M83 12V70M12 70H88M17 12H83"/><path d="M17 17L37 42M83 17L63 42"/><circle cx="37" cy="42" r="3"/><circle cx="63" cy="42" r="3"/><path d="M37 42V55M63 42V55M31 55H43M57 55H69"/>`,
+ row:`<path d="M12 68H88M20 68L28 30H65L77 68M29 30L20 18H68L76 30"/><path d="M34 26L53 26L58 42L37 42Z"/><path d="M46 42L46 58M36 58H58"/><path d="M15 15V61M85 15V61"/>`,
+ benchrow:`<path d="M12 68H88M20 62L33 29H67L80 62"/><path d="M28 31L68 31L72 38L24 38Z"/><path d="M39 28L32 17M61 28L68 17"/><path d="M25 14H39M61 14H75"/>`,
+ dumbbell:`<path d="M25 41H75"/><path d="M17 30V52M24 25V57M76 25V57M83 30V52" stroke-width="5"/><path d="M17 30V52M24 25V57M76 25V57M83 30V52" stroke-linecap="round"/>`,
+ benchbar:`<path d="M14 62H86M27 62V70M73 62V70M27 48H73L78 54H22Z"/><path d="M12 20H88M20 12V28M27 12V28M73 12V28M80 12V28" stroke-width="3"/><path d="M50 20V46" stroke-dasharray="3 3"/>`,
+ inclinebench:`<path d="M15 70H85M25 66L40 28L66 28L79 66"/><path d="M38 29L67 29L73 38L34 38Z"/><path d="M30 66V72M74 66V72"/>`,
+ inclinedumbbell:`<path d="M18 69H82M29 65L42 30H66L78 65"/><path d="M38 31L67 31L73 39L34 39Z"/><path d="M27 16L42 16M34 10V22M27 10V22M65 16H80M72 10V22M65 10V22"/>`,
+ pecdeck:`<path d="M50 18V70M25 68H75M50 28L28 39L20 56M50 28L72 39L80 56"/><path d="M14 53L26 58M74 58L86 53M39 22H61"/><circle cx="50" cy="18" r="5"/>`,
+ shoulderpress:`<path d="M18 68H82M28 68V43H72V68M35 43V28H65V43"/><path d="M14 15H86M21 8V22M79 8V22"/><path d="M50 28V15" stroke-dasharray="3 3"/>`,
+ squat:`<path d="M12 20H88M20 12V28M27 12V28M73 12V28M80 12V28" stroke-width="3"/><path d="M50 22V55M50 34L34 45L29 60M50 34L66 45L71 60M50 55L38 70M50 55L62 70"/>`,
+ legpress:`<path d="M16 70H84M25 65L39 25L76 25L85 65"/><path d="M37 26L65 26L72 38L32 38Z"/><path d="M29 18L79 18M29 12V24M79 12V24"/><path d="M45 42L66 58"/>`,
+ barbell:`<path d="M12 40H88" stroke-width="4"/><path d="M20 25V55M28 20V60M72 20V60M80 25V55" stroke-width="5" stroke-linecap="round"/>`,
+ legcurl:`<path d="M12 68H88M20 62V40H67L78 62"/><path d="M27 39H65L72 47H24Z"/><circle cx="75" cy="53" r="6"/><path d="M75 53L83 64"/>`,
+ calf:`<path d="M18 67H82M27 62V28H73V62M34 28H66"/><path d="M44 30V54M56 30V54M38 54H62"/><path d="M25 67V73M75 67V73"/>`,
+ mat:`<path d="M13 65H87L82 72H18Z"/><circle cx="31" cy="37" r="7"/><path d="M39 39L57 48L73 44M55 48L44 61M55 48L69 62"/>`,
+ pullup:`<path d="M12 17H88M20 17V72M80 17V72M12 72H88"/><path d="M40 17V29M60 17V29M40 29H60"/><circle cx="50" cy="37" r="6"/><path d="M50 43V58M50 48L35 32M50 48L65 32M50 58L40 70M50 58L60 70"/>`,
+ preacher:`<path d="M18 68H82M28 65L42 34H68L78 65"/><path d="M36 36L66 36L73 45H31Z"/><path d="M20 20H80M27 12V28M73 12V28"/>`,
+ ezbar:`<path d="M12 40H88"/><path d="M28 40L34 32L40 48L46 32L52 48L58 32L64 48L70 40"/><path d="M18 26V54M24 21V59M76 21V59M82 26V54"/>`,
+ wrist:`<path d="M18 63H82M25 58H75L70 66H30Z"/><path d="M28 40L72 40M20 40H80"/><path d="M20 30V50M28 26V54M72 26V54M80 30V50"/>`,
+ reversefly:`<path d="M15 66H85M50 22V63M50 32L27 18M50 32L73 18"/><path d="M20 14L30 22M70 22L80 14"/><circle cx="50" cy="17" r="5"/>`
+ };
+ return `<svg viewBox="0 0 100 82" class="equipment-svg" role="img" aria-label="Ilustración del material: ${type}"><g fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${drawings[type]||drawings.dumbbell}</g><g fill="${dark}" opacity=".8"><circle cx="50" cy="75" r="2"/></g></svg>`;
+}
+function exercisePersonSvg(type){
+ const poses={
+ cable:'<circle class="head" cx="30" cy="13" r="7"/><path class="bodyline" d="M30 21L30 47L20 67M30 47L42 67M30 28L13 39L7 28M30 28L45 37L51 25"/><path class="motion" d="M3 20L3 9M55 18L55 7"/>',
+ row:'<circle class="head" cx="30" cy="14" r="7"/><path class="bodyline" d="M30 22L25 44L13 64M25 44L42 63M27 29L10 42L5 35M27 29L43 39L51 32"/><path class="motion" d="M2 26L8 22M53 22L58 18"/>',
+ press:'<circle class="head" cx="30" cy="18" r="7"/><path class="bodyline" d="M30 26L30 50L18 68M30 50L43 68M30 32L13 17L8 8M30 32L47 17L52 8"/><path class="motion" d="M3 5L8 1M52 1L57 5"/>',
+ squat:'<circle class="head" cx="30" cy="14" r="7"/><path class="bodyline" d="M30 22L30 42L17 53L10 69M17 53L40 54L48 69M30 29L13 40L5 32M30 29L45 39L54 31"/><path class="motion" d="M2 17L7 13M52 15L57 11"/>',
+ hinge:'<circle class="head" cx="42" cy="17" r="7"/><path class="bodyline" d="M36 24L23 43L14 66M23 43L42 48L48 68M31 32L13 36L6 48M31 32L47 38L55 50"/><path class="motion" d="M3 55L8 60M53 58L58 63"/>',
+ pull:'<circle class="head" cx="30" cy="30" r="7"/><path class="bodyline" d="M30 38L30 58L18 74M30 58L42 74M30 42L13 22L5 13M30 42L47 22L55 13"/><path class="motion" d="M3 5H57"/>'
+ };
+ let pose=/sentadilla|prensa/.test(type)?'squat':/rumano|peso muerto/.test(type)?'hinge':/dominadas|jalón/.test(type)?'pull':/remo|curl|aperturas|pájaros|elevaciones|tríceps|pullover/.test(type)?'row':'press';
+ return `<svg viewBox="0 0 62 82" class="exercise-person" role="img" aria-label="Esquema de una persona realizando el movimiento"><g>${poses[pose]}</g></svg>`;
+}
+function equipmentVisual(info,exercise){return `<div class="equipment-visual"><div class="equipment-figure">${equipmentSvg(info.type)}${exercisePersonSvg(exercise)}</div><div class="equipment-copy"><span class="equipment-kicker">EJECUCIÓN + MATERIAL</span><strong>${info.label}</strong><small>${info.detail}</small><span class="exercise-demo-caption">Esquema orientativo del movimiento</span></div></div>`}
+// Ilustración propia por ejercicio: cada tarjeta muestra SOLO ese movimiento.
+// SVG integrado en el HTML para evitar imágenes externas rotas o mosaicos de ejercicios.
+// Mapa de referencias verificadas. Cada imagen corresponde a UN solo ejercicio.
+// No se reutilizan mosaicos ni se inventan imágenes para variantes no presentes.
+const exerciseReferences={
+ 'jalón al pecho':{page:'https://kardiodigital.com/es/exercises/lat-pulldown/',image:'https://fitlapse.com/images/v2/lat-front-overhand-1of2.png',credit:'https://fitlapse.com/en/exercise/lat-pulldown/',title:'Jalón al pecho · máquina de polea'},
+ 'remo con pecho apoyado':{page:'https://kardiodigital.com/es/exercises/chest-supported-row/',image:'https://res.cloudinary.com/peloton-cycle/image/fetch/https%3A/images.ctfassets.net/6ilvqec50fal/lf5jdLu9SwCB3y9VNEQRN/4a0b4f01432a88d66778db5b602f2973/Chest-supported_row_GIF.gif',credit:'https://www.onepeloton.com/blog/chest-supported-row',title:'Remo con pecho apoyado · banco inclinado y mancuernas'},
+ 'remo sentado en polea':{page:'https://kardiodigital.com/es/exercises/cable-row/',image:'https://cdn.athlogic.kr/preview-web/thumbs/back/cable_seated_row_v1.webp',credit:'https://athlogic.kr/exercise/cable-seated-row',title:'Remo sentado en polea'},
+ 'curl con barra ez':{page:'https://kardiodigital.com/es/exercises/ez-curl/',title:'Curl con barra EZ'},
+ 'curl martillo':{page:'https://kardiodigital.com/es/exercises/hammer-curl/',title:'Curl martillo con mancuernas'},
+ 'press banca':{page:'https://kardiodigital.com/es/exercises/bb-bench/',image:'https://www.mensjournal.com/.image/c_fill%2Cw_1188%2Ch_1028%2Cg_faces%3Acenter/MTk2MTM2NDY5MjMzODA0NDMz/barbell-bench-press-best-compound-exercises.jpg',credit:'https://www.mensjournal.com/health-fitness/best-compound-lifting-program-to-get-shredded-mens-journal',title:'Press banca con barra'},
+ 'press inclinado con mancuernas':{page:'https://kardiodigital.com/es/exercises/incline-db-press/',image:'https://i0.wp.com/menshealthlatam.com/wp-content/uploads/2023/08/mejores-ejercicios-para-pecho-con-mancuernas-press-de-pecho-inclinado-con-mancuernas.jpg',credit:'https://menshealthlatam.com/',title:'Press inclinado con mancuernas'},
+ 'aperturas en polea':{page:'https://kardiodigital.com/es/exercises/cable-fly/',title:'Aperturas en polea · cruce de poleas'},
+ 'elevaciones laterales':{page:'https://kardiodigital.com/es/exercises/lateral-raise/',title:'Elevaciones laterales con mancuernas'},
+ 'tríceps en polea':{page:'https://kardiodigital.com/es/exercises/triceps-pushdown/',image:'https://matamatastrength.co.nz/exercises/male/tricep-pushdown.webp',credit:'https://matamatastrength.co.nz/',title:'Extensión de tríceps en polea'},
+ 'extensión de tríceps en polea':{page:'https://kardiodigital.com/es/exercises/triceps-pushdown/',image:'https://matamatastrength.co.nz/exercises/male/tricep-pushdown.webp',credit:'https://matamatastrength.co.nz/',title:'Extensión de tríceps en polea'},
+ 'prensa':{page:'https://kardiodigital.com/es/exercises/leg-press/',image:'https://tarzanweb.jp/uploads/2019/04/20/P064-065_2-w1280.jpg',credit:'https://tarzanweb.jp/post-189435',title:'Prensa de piernas · máquina'},
+ 'peso muerto rumano':{page:'https://kardiodigital.com/es/exercises/rdl/',image:'https://cdn.prod.website-files.com/66c501d753ae2a8c705375b6/67e43e1726a35e0c59fd3490_Romanian-Deadlift.jpeg',credit:'https://www.anytimefitness.com/blog/how-to-deadlift-the-best-deadlift-form',title:'Peso muerto rumano'},
+ 'curl femoral':{page:'https://kardiodigital.com/es/exercises/leg-curl/',image:'https://gymmap.vn/storage/ai/exercises/lying-leg-curl-20260518165606-byyhpo.png',credit:'https://gymmap.vn/exercises/lying-leg-curl',title:'Curl femoral en máquina'},
+ 'gemelos':{page:'https://kardiodigital.com/es/exercises/calf-raise/',title:'Elevación de gemelos'},
+ 'dominadas asistidas o libres':{page:'https://kardiodigital.com/es/exercises/pull-up/',title:'Dominadas'},
+ 'remo con mancuerna':{page:'https://kardiodigital.com/es/exercises/db-row/',title:'Remo con mancuerna a una mano'},
+ 'aperturas en máquina':{page:'https://kardiodigital.com/es/exercises/pec-deck/',title:'Aperturas en máquina · pec deck'},
+ 'curl predicador':{page:'https://kardiodigital.com/es/exercises/preacher-curl/',title:'Curl predicador · banco Scott'},
+ 'curl en polea':{page:'https://kardiodigital.com/es/exercises/cable-curl/',title:'Curl de bíceps en polea'}
+};
+ 
+// Enlaces KARDIO para variantes de la rutina que no tenían ficha enlazada.
+Object.assign(exerciseReferences,{
+ 'pullover en polea':{page:'https://kardiodigital.com/es/exercises/straight-arm-pulldown/',title:'Pullover en polea'},
+ 'press militar':{page:'https://kardiodigital.com/es/exercises/shoulder-press/',title:'Press militar'},
+ 'sentadilla':{page:'https://kardiodigital.com/es/exercises/bodyweight-squat/',title:'Sentadilla'},
+ 'abdominales':{page:'https://kardiodigital.com/es/exercises/crunch/',title:'Abdominales'},
+ 'jalón agarre neutro':{page:'https://kardiodigital.com/es/exercises/lat-pulldown/',title:'Jalón agarre neutro'},
+ 'press inclinado':{page:'https://kardiodigital.com/es/exercises/incline-barbell-bench-press/',title:'Press inclinado'},
+ 'pájaros / deltoide posterior':{page:'https://kardiodigital.com/es/exercises/cable-rear-delt-fly/',title:'Pájaros / deltoide posterior'},
+ 'curl inverso con barra ez':{page:'https://kardiodigital.com/es/exercises/ez-curl/',title:'Curl inverso con barra EZ'},
+ 'curl de muñeca':{page:'https://kardiodigital.com/es/exercises/',title:'Curl de muñeca'}
+});
+
+const noExactReference=new Set([
+ 'pullover en polea','press militar','sentadilla','abdominales','jalón agarre neutro','press inclinado',
+ 'pájaros / deltoide posterior','curl inverso con barra ez','curl de muñeca','extensión de tríceps en polea'
+]);
+function visualForExercise(name){
+ const key=name.toLowerCase();
+ const ref=exerciseReferences[key];
+ if(!ref){
+  return {machine:'Sin imagen específica verificada',muscles:'',cue:'No se ha añadido una imagen genérica para evitar mostrar un ejercicio distinto.',missing:true};
+ }
+ const machine=ref.title||name;
+ return {...ref,machine,muscles:'',cue:'Referencia individual del movimiento. Abre la ficha para ver la animación y la técnica.',missing:false};
+}
+function referenceVisual(ref,name){
+ const pageUrl=ref.page||'https://kardiodigital.com/es/exercises/';
+ const fallback=`<div class="exercise-no-image"><i class="fa-regular fa-image"></i><strong>Imagen individual no disponible</strong><small>No he encontrado una demostración exacta en la biblioteca libre.</small></div>`;
+ const image=`<div class="exercise-image-stage" data-exercise-name="${name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"><div class="exercise-image-placeholder"><i class="fa-solid fa-dumbbell"></i><span>Buscando demostración del movimiento…</span></div></div>`;
+ const page=`<a class="kardio-link" href="${pageUrl}" target="_blank" rel="noopener noreferrer">Ver ejercicio en KARDIO ↗</a>`;
+ return `<div class="reference-visual">${image}<div class="reference-caption"><small class="image-credit">Demostración visual individual</small>${page}</div></div>`;
+}
+$('#exerciseGrid').innerHTML=days.map(d=>`<article class="card daycard"><div class="dayhead"><div><span class="eyebrow">${d.name}</span><h3>${d.focus}</h3></div><i class="fa-solid fa-dumbbell" style="color:var(--gold)"></i></div>${d.items.map(x=>{const m=muscleInfo(x[0]),v=visualForExercise(x[0]);return `<div class="exercise"><div class="exercise-info"><strong>${x[0]}</strong><span class="sets">${x[1]}</span><span class="exercise-machine">${v.machine}</span></div>${referenceVisual(v,x[0])}<div class="reference-muscles"><div class="muscle-figure">${miniBody(m.view,m.key)}</div><div class="muscle-copy"><strong>${m.label}</strong><small class="secondary-muscles">También trabaja: ${m.secondary}</small></div></div></div>`}).join('')}</article>`).join('');
+
+// Fuente de imágenes: MarvinNazari/exercise-images (CC0 1.0, uso y redistribución permitidos).
+// Cada ejercicio carga sus propias dos poses; si no existe coincidencia clara, no se reutiliza otra imagen.
+const exerciseAliases={
+ 'jalón al pecho':['lat pulldown','wide grip lat pulldown','pulldown'],
+ 'remo con pecho apoyado':['chest supported row','chest-supported dumbbell row','incline bench row'],
+ 'remo sentado en polea':['seated cable row','cable row','seated cable rows'],
+ 'pullover en polea':['straight arm pulldown','cable pullover','straight-arm pulldown','cable straight arm pulldown'],
+ 'curl con barra ez':['ez bar curl','ez-bar curl','barbell curl'],
+ 'curl martillo':['hammer curl','dumbbell hammer curl','hammer curls'],
+ 'press banca':['barbell bench press','bench press'],
+ 'press inclinado con mancuernas':['incline dumbbell bench press','incline dumbbell press'],
+ 'aperturas en polea':['cable chest fly','cable fly','cable crossover'],
+ 'press militar':['overhead press','standing barbell shoulder press','military press','barbell shoulder press','standing military press','seated barbell military press','seated dumbbell press','machine shoulder press'],
+ 'elevaciones laterales':['dumbbell lateral raise','lateral raise','side lateral raise'],
+ 'tríceps en polea':['triceps pushdown','cable triceps pushdown','tricep pushdown','cable tricep pushdown','triceps pushdown cable','triceps pushdown straight bar','triceps pushdown with straight bar','triceps pushdown rope attachment','triceps pushdown - rope attachment','triceps pushdown - v bar attachment','tricep cable pushdown'],
+ 'sentadilla':['barbell squat','squat','bodyweight squat','barbell full squat','dumbbell squat'],
+ 'prensa':['leg press'],
+ 'peso muerto rumano':['romanian deadlift','dumbbell romanian deadlift'],
+ 'curl femoral':['lying leg curl','seated leg curl','leg curl','lying leg curls'],
+ 'gemelos':['standing calf raise','calf raise','seated calf raise','standing barbell calf raise'],
+ 'abdominales':['crunch','abdominal crunch','crunches','sit up','sit-up','weighted crunches'],
+ 'dominadas asistidas o libres':['pull up','assisted pull up','pull-up','pullups','band assisted pull-up'],
+ 'remo con mancuerna':['dumbbell row','single arm dumbbell row','one arm dumbbell row','one-arm dumbbell row','single-arm dumbbell row','bent over one arm row','bent-over one-arm row','one arm dumbbell bent over row','dumbbell bent over row','bent over dumbbell row','single dumbbell row','one arm row dumbbell','single arm dumbbell row with bench support'],
+ 'jalón agarre neutro':['neutral grip lat pulldown','close grip lat pulldown','v bar pulldown','underhand cable pulldowns','close-grip front lat pulldown'],
+ 'press inclinado':['incline barbell bench press','incline bench press','barbell incline bench press','incline barbell bench press medium grip'],
+ 'aperturas en máquina':['machine chest fly','pec deck','butterfly','reverse machine flyes'],
+ 'curl predicador':['preacher curl','ez bar preacher curl','two arm dumbbell preacher curl'],
+ 'curl en polea':['cable biceps curl','cable curl','standing biceps cable curl'],
+ 'pájaros / deltoide posterior':['reverse fly','rear delt fly','bent over reverse fly','reverse flyes','reverse machine flyes','cable rear delt fly','dumbbell lying rear lateral raise'],
+ 'curl inverso con barra ez':['ez bar reverse curl','reverse ez bar curl','reverse curl','reverse barbell curl','standing dumbbell reverse curl'],
+ 'curl de muñeca':['wrist curl','barbell wrist curl','palms up barbell wrist curl over a bench','palms down wrist curl over a bench','palms up dumbbell wrist curl over a bench','palms down dumbbell wrist curl over a bench'],
+ 'extensión de tríceps en polea':['triceps pushdown','cable triceps pushdown','tricep pushdown','cable tricep pushdown','triceps pushdown cable','triceps pushdown straight bar','triceps pushdown with straight bar','cable triceps extension','cable one arm tricep extension','triceps pushdown rope attachment','triceps pushdown - rope attachment','triceps pushdown - v bar attachment','tricep cable pushdown']
+};
+const normExercise=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const aliasLookup=Object.fromEntries(Object.entries(exerciseAliases).map(([k,v])=>[normExercise(k),v]));
+async function loadExerciseIllustrations(){
+ const stages=[...document.querySelectorAll('.exercise-image-stage')];
+ try{
+  const response=await fetch('https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/exercises.json',{cache:'force-cache'});
+  if(!response.ok)throw new Error('No se pudo cargar el catálogo');
+  const payload=await response.json();
+  const catalog=Array.isArray(payload)?payload:(payload.exercises||[]);
+  for(const stage of stages){
+   const original=stage.dataset.exerciseName, key=normExercise(original);
+   const aliases=aliasLookup[key]||[];
+   let match=null;
+   // Prioridad: alias explícitos exactos; después nombre o alias exacto del catálogo.
+   for(const alias of aliases){
+    const a=normExercise(alias);
+    match=catalog.find(e=>[e.name,...(e.aliases||[])].some(n=>normExercise(n)===a)||normExercise(e.id)===a.replace(/ /g,'-'));
+    if(match)break;
+   }
+   if(!match){const candidate=catalog.filter(e=>[e.name,...(e.aliases||[])].some(n=>{const nn=normExercise(n);return nn===key||key===nn;}));if(candidate.length===1)match=candidate[0];}
+   if(!match && key==='remo con mancuerna'){match=catalog.find(e=>['dumbbell-row','single-arm-dumbbell-row','one-arm-dumbbell-row','single-dumbbell-row'].includes(normExercise(e.id).replace(/ /g,'-')));}
+   if(!match){stage.classList.add('image-missing');stage.innerHTML='<div class="exercise-no-image"><i class="fa-regular fa-image"></i><strong>No hay una coincidencia en la biblioteca</strong><small>No se ha colocado una animación de otro movimiento.</small></div>';continue;}
+   const paths=match.images||{};const base='https://raw.githubusercontent.com/MarvinNazari/exercise-images/main/';
+   const first=paths.start||paths.hold||paths.mid;const second=paths.end||paths.hold||paths.mid;
+   if(!first){stage.classList.add('image-missing');stage.innerHTML='<div class="exercise-no-image"><strong>Sin imagen disponible</strong></div>';continue;}
+   const imgA=document.createElement('img');imgA.className='frame-a';imgA.alt='Posición inicial: '+original;imgA.loading='lazy';
+   const imgB=document.createElement('img');imgB.className='frame-b';imgB.alt='Posición final: '+original;imgB.loading='lazy';
+   const sizeStage=img=>{if(!img.naturalWidth||!img.naturalHeight)return;const ratio=img.naturalWidth/img.naturalHeight;const targetHeight=Math.min(220,Math.max(170,stage.parentElement?.clientWidth||220));stage.style.setProperty('--visual-ratio',String(ratio));stage.style.width=`min(100%, ${Math.round(targetHeight*ratio)}px)`;stage.style.height='auto';};
+   imgA.onload=()=>sizeStage(imgA);imgA.src=base+first;
+   if(second&&second!==first){imgB.onload=()=>{if(!imgA.naturalWidth)sizeStage(imgB);};imgB.src=base+second;}
+   let failed=false;[imgA,imgB].forEach(img=>img.onerror=()=>{if(failed)return;failed=true;stage.classList.add('image-missing');stage.innerHTML='<div class="exercise-no-image"><i class="fa-regular fa-image"></i><strong>No se pudo cargar esta imagen</strong><small>La fuente no respondió. No se muestra una imagen distinta.</small></div>';});
+   stage.replaceChildren(imgA);if(second&&second!==first)stage.append(imgB);stage.classList.add('image-loaded');
+  }
+ }catch(error){stages.forEach(stage=>{stage.classList.add('image-missing');stage.innerHTML='<div class="exercise-no-image"><i class="fa-solid fa-wifi"></i><strong>No se pudieron cargar las imágenes</strong><small>Comprueba tu conexión a internet y vuelve a abrir la página.</small></div>';});}
+}
+loadExerciseIllustrations();
+
+$$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$$('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
+// Asistente IA: la clave de OpenAI permanece en el servidor, nunca en este HTML.
+const CHAT_API_URL='/api/chat';
+function chatContext(){return {profile:state.profile,calories:num($('#calorieGoal').value)||state.goal,macros:{protein:$('#proteinGoal').textContent,fat:$('#fatGoal').textContent,carbs:$('#carbGoal').textContent},weightHistory:state.weights,mealsToday:state.selected.map(x=>({name:x.name,kcal:x.kcal,meal:x.meal})),customRecipes:state.custom.map(x=>({name:x.name,meal:x.meal,kcal:x.kcal})),routine:'Lunes espalda+bíceps; martes pecho+hombros+tríceps; miércoles piernas+abdominales; jueves espalda+pecho+bíceps; viernes hombros+brazos+antebrazo.'}}
+function updateChatContext(){let c=$('#chatCalories');if(!c)return;let p=state.profile||{};$('#chatWeight').textContent=(p.weight||0)+' kg';$('#chatTarget').textContent=(p.targetWeight||60)+' kg';c.textContent=fmt(num($('#calorieGoal')?.value)||state.goal||2500);$('#chatProtein').textContent=$('#proteinGoal')?.textContent||'—'}
+function addChatMessage(role,content,actions=[]){let wrap=document.createElement('div');wrap.className='chatmsg '+(role==='user'?'user':'bot');wrap.textContent=content;$('#chatMessages').append(wrap);actions.forEach(a=>{let box=document.createElement('div');box.className='actionproposal';let label=a.type==='set_calories'?`Cambiar calorías a ${a.value} kcal`:a.type==='set_target_weight'?`Cambiar peso objetivo a ${a.value} kg`:a.type==='set_weight'?`Actualizar peso actual a ${a.value} kg`:'';if(label){box.append(document.createTextNode('Propuesta: '+label));let b=document.createElement('button');b.className='btn small';b.textContent='Aplicar cambio';b.onclick=()=>{if(!confirm('¿Quieres aplicar este cambio a MI PROGRESO?'))return;if(a.type==='set_calories'){$('#calorieGoal').value=a.value;updateMacros()}else if(a.type==='set_target_weight'){$('#profileTargetWeight').value=a.value;saveProfile()}else if(a.type==='set_weight'){$('#profileWeight').value=a.value;saveProfile()}box.innerHTML='Cambio aplicado correctamente.';updateChatContext()};box.append(document.createElement('br'),b);$('#chatMessages').append(box)}});$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight}
+function renderChatHistory(){let el=$('#chatMessages');el.innerHTML='';if(!state.chatHistory.length)addChatMessage('assistant','¡Buenas! Soy tu asistente de MI PROGRESO. Puedo ayudarte a ajustar tus objetivos, calorías, macros y rutina. ¿Qué quieres cambiar?');else state.chatHistory.forEach(m=>addChatMessage(m.role,m.content,m.actions||[]))}
+async function sendChat(text){if(!text.trim())return;let history=state.chatHistory;history.push({role:'user',content:text});addChatMessage('user',text);$('#chatInput').value='';$('#chatSend').disabled=true;$('#chatStatus').textContent='Pensando…';save();try{let r=await fetch(CHAT_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:history.slice(-16),context:chatContext()})});let data=await r.json();if(!r.ok)throw new Error(data.error||'No se pudo conectar');let answer=data.reply||'No he recibido una respuesta.';let actions=Array.isArray(data.actions)?data.actions:[];history.push({role:'assistant',content:answer,actions});addChatMessage('assistant',answer,actions);save();$('#chatStatus').textContent='Conectado · Tus datos siguen guardados en este navegador.'}catch(e){history.pop();addChatMessage('assistant','No he podido conectar con la IA. '+(e.message||'Comprueba que el servidor esté iniciado y que la clave API esté configurada.')+'\n\nSi abriste el HTML haciendo doble clic, inicia el servidor y entra desde http://localhost:3000.');$('#chatStatus').textContent='Sin conexión · revisa el archivo LEEME.'}finally{$('#chatSend').disabled=false}}
+$('#chatForm').addEventListener('submit',e=>{e.preventDefault();sendChat($('#chatInput').value)});
+$$('[data-prompt]').forEach(b=>b.onclick=()=>sendChat(b.dataset.prompt));
+$('#clearChat').onclick=()=>{if(confirm('¿Borrar toda la conversación guardada?')){state.chatHistory=[];save();renderChatHistory()}};
+renderChatHistory();
+initProfile();renderChart();updateMacros();renderMeals();
+</script>
+</body></html>
