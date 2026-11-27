@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{--bg:#0b1220;--panel:#111c2e;--panel2:#162338;--line:#25344a;--text:#edf3fb;--muted:#91a2b9;--green:#9be15d;--green2:#5ac77a;--blue:#6bb7ff;--orange:#ffb86b;--red:#ff7c85;--radius:20px;--shadow:0 18px 55px #02081766}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3550 0,transparent 36%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1220px;margin:auto;padding:0 24px 60px}.topbar{position:sticky;top:0;z-index:20;margin:0 -24px;padding:14px 24px;background:#0b1220eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{max-width:1172px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope;font-weight:800;letter-spacing:-.5px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--green),#58c68b);display:grid;place-items:center;color:#102018}.navlinks{display:flex;gap:7px;background:#111c2e;padding:5px;border:1px solid var(--line);border-radius:14px}.navlinks button{border:0;color:var(--muted);background:transparent;padding:10px 16px;border-radius:10px;font-weight:700}.navlinks button.active{background:#263a4b;color:var(--green)}.navlinks i{margin-right:8px}.chatlayout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.chatbox{display:flex;flex-direction:column;min-height:560px}.chatmessages{flex:1;min-height:330px;max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:6px 2px 18px}.chatmsg{max-width:88%;padding:13px 15px;border-radius:15px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.chatmsg.bot{align-self:flex-start;background:#1a2b40;border:1px solid #30445e}.chatmsg.user{align-self:flex-end;background:#294637;border:1px solid #3b684d}.chatcomposer{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:14px}.chatcomposer textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;background:#0c1626;border:1px solid #30415a;color:var(--text);border-radius:12px;padding:13px;outline:none;font:inherit}.chatcomposer textarea:focus{border-color:var(--green)}.chatstatus{font-size:11px;color:var(--muted);margin-top:9px}.suggested{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.suggested button{background:#1b3044;color:#dce8f5;border:1px solid #30465e;border-radius:999px;padding:8px 11px;font-size:12px}.actionproposal{background:#1c342b;border:1px solid #3b684d;border-radius:13px;padding:12px;margin-top:9px;font-size:13px}.actionproposal button{margin-top:9px}.hero{padding:38px 0 25px;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow{color:var(--green);font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase}.hero h1{font:800 clamp(30px,5vw,46px)/1.08 Manrope;margin:10px 0}.hero p{color:var(--muted);margin:0;max-width:620px;line-height:1.6}.datepill{border:1px solid var(--line);background:#111c2e;padding:11px 15px;border-radius:999px;color:#c3d0df;white-space:nowrap;font-size:13px}.section{display:none}.section.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}.grid{display:grid;gap:18px}.profilegrid{grid-template-columns:340px 1fr}.card{background:linear-gradient(155deg,#15243a,#101a2b);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}.card h2,.card h3{font-family:Manrope;margin:0 0 14px}.card h2{font-size:19px}.card h3{font-size:16px}.muted{color:var(--muted)}.person{min-height:230px;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2b4d5c 0,#15243a 54%,#101a2b 100%)}.person svg{height:205px;width:150px;filter:drop-shadow(0 15px 18px #0007)}.personlabel{position:absolute;bottom:15px;left:18px;font-size:12px;color:#c6d4e3}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.foodinput{width:100%;background:#0c1626;border:1px solid #30415a;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}.field input:focus,.foodinput:focus{border-color:var(--green)}.btn{border:0;background:var(--green);color:#102018;padding:11px 15px;border-radius:11px;font-weight:800}.btn.secondary{background:#26374d;color:#dce8f5;border:1px solid #354963}.btn.small{padding:8px 11px;font-size:12px}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:#0c1727;border:1px solid #26364c;border-radius:15px;padding:14px}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{font:800 23px Manrope;display:block;margin-top:5px}.chartcard{margin-top:18px}.chartwrap{overflow-x:auto;padding-bottom:8px}.chartinner{min-width:820px}.chartinner svg{width:100%;height:230px;display:block}.monthinputs{display:grid;grid-template-columns:repeat(6,minmax(90px,1fr));gap:9px;margin-top:14px}.monthinputs .field input{padding:9px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 18px}.sectionhead h2{font:800 27px Manrope;margin:0 0 6px}.sectionhead p{margin:0;color:var(--muted)}.nutritiontop{grid-template-columns:1.1fr .9fr}.caloriebig{font:800 42px Manrope;color:var(--green)}.macrogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.macro{padding:12px;background:#0c1727;border-radius:13px;border:1px solid #26364c}.macro strong{font:800 20px Manrope;display:block}.macro small{color:var(--muted)}.progress{height:9px;background:#26364a;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--green2),var(--green));width:0%;transition:width .3s}.mealnav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}.mealnav button{white-space:nowrap;border:1px solid var(--line);background:#111c2e;color:var(--muted);padding:10px 14px;border-radius:12px;font-weight:700}.mealnav button.active{background:#263a4b;color:var(--green);border-color:#48654e}.mealgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.meal{overflow:hidden;padding:0}.meal img{width:100%;height:135px;object-fit:cover;display:block;background:#26364c}.mealbody{padding:15px}.mealbody h3{margin:0 0 7px;font-size:15px}.mealmeta{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-weight:800;font-size:13px}.ingredients{font-size:12px;color:#b7c5d5;line-height:1.55;margin:10px 0 13px}.mealactions{display:flex;gap:7px}.mealactions button{flex:1}.tag{font-size:10px;color:var(--blue);background:#1c3450;border-radius:30px;padding:5px 8px;display:inline-block;margin-bottom:8px}.selectedlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.selectedchip{background:#1b3044;border:1px solid #30465e;border-radius:10px;padding:8px 10px;font-size:12px}.selectedchip button{border:0;background:none;color:var(--red);margin-left:8px}.addform{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:8px;margin-top:12px}.addform input{min-width:0}.builder{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.ingredientrow{display:grid;grid-template-columns:1.2fr .7fr .7fr auto;gap:7px;margin:8px 0}.totalrow{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0c1727;border-radius:12px;margin-top:12px}.exercisegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.daycard{padding:0;overflow:hidden}.dayhead{padding:17px 19px;background:#172940;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.dayhead h3{margin:0}.exercise{display:grid;grid-template-columns:minmax(125px,.72fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px 15px;border-bottom:1px solid #ffffff0d;align-items:stretch}.exercise:last-child{border:0}.exercise-info{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:4px}.exercise-info strong{font-size:13px;line-height:1.35;display:block;color:#f5f0e6}.exercise-info span{font-size:12px;color:var(--muted);display:block;margin-top:7px}.equipment-visual{display:flex;align-items:center;gap:9px;background:linear-gradient(110deg,#0a0908,#17130d);border:1px solid #3a2e1c;border-radius:14px;padding:9px 10px;min-height:112px;min-width:0}.equipment-figure{width:92px;min-width:92px;height:92px;display:grid;place-items:center;background:radial-gradient(circle,#342719,#15110c 72%);border-radius:12px}.equipment-svg{width:88px;height:82px}.equipment-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.equipment-kicker{font-size:9px;letter-spacing:1.3px;color:#b79652;font-weight:800}.equipment-copy strong{font:800 13px Manrope;color:#f2d891;line-height:1.25}.equipment-copy small{font-size:10px;line-height:1.35;color:#a99e88}.exercise-info .sets{color:var(--gold);font-weight:700}.rest{padding:22px;text-align:center;color:var(--muted)}.note{background:#182c36;border:1px solid #315345;color:#c9e7d0;border-radius:14px;padding:14px 16px;line-height:1.55;font-size:13px;margin-top:16px}.footer{text-align:center;color:#71839b;font-size:12px;padding:30px 0}.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e3f5d8;color:#102018;padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:var(--shadow);z-index:50;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.smallmuted{font-size:11px;color:var(--muted);line-height:1.5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3550 0,transparent 36%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1220px;margin:auto;padding:0 24px 60px}.topbar{position:sticky;top:0;z-index:20;margin:0 -24px;padding:14px 24px;background:#0b1220eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{max-width:1172px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope;font-weight:800;letter-spacing:-.5px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--green),#58c68b);display:grid;place-items:center;color:#102018}.navlinks{display:flex;gap:7px;background:#111c2e;padding:5px;border:1px solid var(--line);border-radius:14px}.navlinks button{border:0;color:var(--muted);background:transparent;padding:10px 16px;border-radius:10px;font-weight:700}.navlinks button.active{background:#263a4b;color:var(--green)}.navlinks i{margin-right:8px}.chatlayout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.chatbox{display:flex;flex-direction:column;min-height:560px}.chatmessages{flex:1;min-height:330px;max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:6px 2px 18px}.chatmsg{max-width:88%;padding:13px 15px;border-radius:15px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.chatmsg.bot{align-self:flex-start;background:#1a2b40;border:1px solid #30445e}.chatmsg.user{align-self:flex-end;background:#294637;border:1px solid #3b684d}.chatcomposer{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:14px}.chatcomposer textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;background:#0c1626;border:1px solid #30415a;color:var(--text);border-radius:12px;padding:13px;outline:none;font:inherit}.chatcomposer textarea:focus{border-color:var(--green)}.chatstatus{font-size:11px;color:var(--muted);margin-top:9px}.suggested{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.suggested button{background:#1b3044;color:#dce8f5;border:1px solid #30465e;border-radius:999px;padding:8px 11px;font-size:12px}.actionproposal{background:#1c342b;border:1px solid #3b684d;border-radius:13px;padding:12px;margin-top:9px;font-size:13px}.actionproposal button{margin-top:9px}.hero{padding:38px 0 25px;display:flex;justify-content:space-between;align-items:end;gap:20px}.eyebrow{color:var(--green);font-weight:800;font-size:11px;letter-spacing:1.8px;text-transform:uppercase}.hero h1{font:800 clamp(30px,5vw,46px)/1.08 Manrope;margin:10px 0}.hero p{color:var(--muted);margin:0;max-width:620px;line-height:1.6}.datepill{border:1px solid var(--line);background:#111c2e;padding:11px 15px;border-radius:999px;color:#c3d0df;white-space:nowrap;font-size:13px}.section{display:none}.section.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}.grid{display:grid;gap:18px}.profilegrid{grid-template-columns:340px 1fr}.card{background:linear-gradient(155deg,#15243a,#101a2b);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}.card h2,.card h3{font-family:Manrope;margin:0 0 14px}.card h2{font-size:19px}.card h3{font-size:16px}.muted{color:var(--muted)}.person{min-height:230px;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2b4d5c 0,#15243a 54%,#101a2b 100%)}.person svg{height:205px;width:150px;filter:drop-shadow(0 15px 18px #0007)}.personlabel{position:absolute;bottom:15px;left:18px;font-size:12px;color:#c6d4e3}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.foodinput{width:100%;background:#0c1626;border:1px solid #30415a;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}.field input:focus,.foodinput:focus{border-color:var(--green)}.btn{border:0;background:var(--green);color:#102018;padding:11px 15px;border-radius:11px;font-weight:800}.btn.secondary{background:#26374d;color:#dce8f5;border:1px solid #354963}.btn.small{padding:8px 11px;font-size:12px}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:#0c1727;border:1px solid #26364c;border-radius:15px;padding:14px}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{font:800 23px Manrope;display:block;margin-top:5px}.chartcard{margin-top:18px}.chartwrap{overflow-x:auto;padding-bottom:8px}.chartinner{min-width:820px}.chartinner svg{width:100%;height:230px;display:block}.monthinputs{display:grid;grid-template-columns:repeat(6,minmax(90px,1fr));gap:9px;margin-top:14px}.monthinputs .field input{padding:9px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 18px}.sectionhead h2{font:800 27px Manrope;margin:0 0 6px}.sectionhead p{margin:0;color:var(--muted)}.nutritiontop{grid-template-columns:1.1fr .9fr}.caloriebig{font:800 42px Manrope;color:var(--green)}.macrogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.macro{padding:12px;background:#0c1727;border-radius:13px;border:1px solid #26364c}.macro strong{font:800 20px Manrope;display:block}.macro small{color:var(--muted)}.progress{height:9px;background:#26364a;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--green2),var(--green));width:0%;transition:width .3s}.mealnav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}.mealnav button{white-space:nowrap;border:1px solid var(--line);background:#111c2e;color:var(--muted);padding:10px 14px;border-radius:12px;font-weight:700}.mealnav button.active{background:#263a4b;color:var(--green);border-color:#48654e}.mealgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.meal{overflow:hidden;padding:0}.meal img{width:100%;height:135px;object-fit:cover;display:block;background:#26364c}.mealbody{padding:15px}.mealbody h3{margin:0 0 7px;font-size:15px}.mealmeta{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-weight:800;font-size:13px}.ingredients{font-size:12px;color:#b7c5d5;line-height:1.55;margin:10px 0 13px}.mealactions{display:flex;gap:7px}.mealactions button{flex:1}.tag{font-size:10px;color:var(--blue);background:#1c3450;border-radius:30px;padding:5px 8px;display:inline-block;margin-bottom:8px}.selectedlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.selectedchip{background:#1b3044;border:1px solid #30465e;border-radius:10px;padding:8px 10px;font-size:12px}.selectedchip button{border:0;background:none;color:var(--red);margin-left:8px}.addform{display:grid;grid-template-columns:1.2fr .8fr .8fr auto;gap:8px;margin-top:12px}.addform input{min-width:0}.builder{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.ingredientrow{display:grid;grid-template-columns:minmax(140px,1.5fr) repeat(5,minmax(70px,.7fr)) auto auto;gap:7px;margin:8px 0;align-items:center}.ingredientrow input{min-width:0}.ingredientrow .ingname{font-weight:700}.ingredientrow input::placeholder{font-size:10px}.ingredientrow .removeing{min-width:34px}.totalrow{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0c1727;border-radius:12px;margin-top:12px}.exercisegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.daycard{padding:0;overflow:hidden}.dayhead{padding:17px 19px;background:#172940;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.dayhead h3{margin:0}.exercise{display:grid;grid-template-columns:minmax(125px,.72fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px 15px;border-bottom:1px solid #ffffff0d;align-items:stretch}.exercise:last-child{border:0}.exercise-info{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:4px}.exercise-info strong{font-size:13px;line-height:1.35;display:block;color:#f5f0e6}.exercise-info span{font-size:12px;color:var(--muted);display:block;margin-top:7px}.equipment-visual{display:flex;align-items:center;gap:9px;background:linear-gradient(110deg,#0a0908,#17130d);border:1px solid #3a2e1c;border-radius:14px;padding:9px 10px;min-height:112px;min-width:0}.equipment-figure{width:92px;min-width:92px;height:92px;display:grid;place-items:center;background:radial-gradient(circle,#342719,#15110c 72%);border-radius:12px}.equipment-svg{width:88px;height:82px}.equipment-copy{display:flex;flex-direction:column;gap:4px;min-width:0}.equipment-kicker{font-size:9px;letter-spacing:1.3px;color:#b79652;font-weight:800}.equipment-copy strong{font:800 13px Manrope;color:#f2d891;line-height:1.25}.equipment-copy small{font-size:10px;line-height:1.35;color:#a99e88}.exercise-info .sets{color:var(--gold);font-weight:700}.rest{padding:22px;text-align:center;color:var(--muted)}.note{background:#182c36;border:1px solid #315345;color:#c9e7d0;border-radius:14px;padding:14px 16px;line-height:1.55;font-size:13px;margin-top:16px}.footer{text-align:center;color:#71839b;font-size:12px;padding:30px 0}.hidden{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e3f5d8;color:#102018;padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:var(--shadow);z-index:50;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.smallmuted{font-size:11px;color:var(--muted);line-height:1.5}
 @media(max-width:850px){.profilegrid,.nutritiontop,.chatlayout{grid-template-columns:1fr}.mealgrid{grid-template-columns:repeat(2,1fr)}.exercisegrid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.monthinputs{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:560px){.shell{padding:0 14px 40px}.topbar{margin:0 -14px;padding:10px 12px}.nav{gap:8px}.brand span{display:none}.brandmark{width:35px;height:35px}.navlinks{flex:1;justify-content:space-around}.navlinks button{padding:10px 7px;font-size:11px}.navlinks i{margin-right:4px}.hero{padding:27px 0 18px}.datepill{font-size:11px}.card{padding:17px;border-radius:17px}.person{min-height:210px}.statrow{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.monthinputs{grid-template-columns:repeat(3,1fr)}.mealgrid{grid-template-columns:1fr}.meal{display:grid;grid-template-columns:112px 1fr}.meal img{height:100%;min-height:160px}.mealbody{padding:12px}.mealbody h3{font-size:14px}.mealactions{flex-direction:column}.sectionhead{align-items:start;flex-direction:column}.addform{grid-template-columns:1fr 1fr}.addform input:first-child{grid-column:span 2}.builder{grid-template-columns:1fr 1fr}.ingredientrow{grid-template-columns:1fr 1fr}.ingredientrow input:first-child{grid-column:span 2}.exercise{grid-template-columns:78px 1fr;padding:12px}.exercise img{width:78px;height:70px}.macrogrid{gap:6px}.macro{padding:9px}.macro strong{font-size:17px}}
 
@@ -372,7 +372,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
   .chatcomposer{align-items:stretch !important;}
   .chatcomposer textarea{min-width:0 !important;}
   .monthinputs{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
-  .addform,.builder,.ingredientrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;}
+  .addform,.builder{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;} .ingredientrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;} .ingredientrow .ingname{grid-column:1/-1 !important;} .ingredientrow .savefood,.ingredientrow .removeing{grid-column:span 1 !important;}
   .addform input,.builder>* ,.ingredientrow>*{min-width:0 !important;}
   .card{min-width:0 !important;}
   img,svg{max-width:100%;}
@@ -448,6 +448,420 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
 /* Bajar ligeramente el muñeco de la sección YO para separarlo del texto superior. */
 #yo .profile-visual svg{transform:translateY(10px) !important;}
 @media(max-width:620px){#yo .profile-visual svg{transform:translateY(8px) !important;}}
+
+/* Objetivos editables y resumen de comidas del día */
+.macro-edit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.macro-edit-grid .field{background:#0b0a09;border:1px solid #3b3122;border-radius:13px;padding:10px}
+.macro-edit-grid .field label{font-size:11px}
+.macro-edit-grid .field input{font-weight:800;font-size:17px;text-align:center;padding:9px}
+.today-meals{margin:18px 0 20px}
+.today-meal-list{display:grid;gap:8px;margin-top:12px}
+.today-meal-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0b0a09;border:1px solid #3b3122;border-radius:12px;padding:11px 13px}
+.today-meal-item strong{display:block;font-size:13px}
+.today-meal-item small{color:var(--muted);font-size:11px}
+.today-meal-item button{border:0;background:none;color:var(--red);font-size:18px}
+.dayplans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 22px}
+.dayplan{padding:16px}
+.dayplan h3{margin:0 0 6px}
+.dayplan-total{font:800 21px Manrope;color:var(--green);margin:8px 0}
+.dayplan-meals{display:grid;gap:7px;margin:10px 0 14px}
+.dayplan-meals div{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#d8cdb5;border-bottom:1px solid #ffffff12;padding-bottom:6px}
+.dayplan-meals small{color:var(--muted);white-space:nowrap}
+.editor-panel{margin:14px 0 22px;padding:18px;border:1px solid #554426;border-radius:16px;background:#100e0a}.editor-panel h3{margin:0 0 12px}.editor-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.mealactions{flex-wrap:wrap}.mealactions button{min-width:76px}.menu-row{display:grid;grid-template-columns:145px minmax(0,1fr) auto;gap:8px;margin:8px 0;align-items:center}.menu-row select{min-width:0}.menu-slot{padding:11px 12px;border:1px solid #57472a;border-radius:11px;background:#211b11;color:#e8d7ad;font-size:12px;font-weight:800}.dayplan-actions{display:flex;gap:7px;flex-wrap:wrap}.dayplan-actions button{flex:1}@media(max-width:560px){.menu-row{grid-template-columns:1fr minmax(0,1fr)}.menu-row .menu-slot{grid-column:1/-1}.menu-row button{grid-column:1/-1}}
+@media(max-width:620px){.dayplans{grid-template-columns:1fr}.macro-edit-grid{gap:6px}.macro-edit-grid .field{padding:7px}.macro-edit-grid .field input{font-size:15px;padding:8px}.today-meal-item{padding:10px}}
+
+
+.macro-value{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}.macro-value strong{margin:0}.macro-pencil{flex:0 0 auto;width:27px;height:27px;border-radius:8px;border:1px solid #66532f;background:#211b11;color:#e5c77d;display:grid;place-items:center;font-size:11px}.macro-pencil:hover{background:#3a2d16;color:#fff0bd}
+.menu-total-wrap{display:flex;justify-content:flex-end;margin-top:14px}.menu-editor-totals{min-width:min(100%,340px);text-align:right;padding:13px 15px;border:1px solid #6a542d;border-radius:13px;background:linear-gradient(145deg,#211a10,#100e0b);display:flex;flex-direction:column;gap:5px}.menu-editor-totals strong{font:800 22px Manrope;color:var(--green)}.menu-editor-totals span{font-size:12px;color:#e5d8b8}.menu-editor-totals small{font-size:11px;color:var(--muted)}
+@media(max-width:560px){.menu-total-wrap{justify-content:stretch}.menu-editor-totals{width:100%;text-align:left}.macro-value strong{font-size:16px}}
+
+
+.macro-edit-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px;padding:14px;background:#17130d;border:1px solid #806637;border-radius:13px}
+.macro-edit-controls{display:flex;align-items:center;gap:8px;min-width:130px}
+.macro-edit-controls input{width:110px;text-align:center;font-weight:800}
+.macro-edit-controls span{color:var(--muted);font-weight:700}
+.reset-confirm{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:13px;background:#21170f;border:1px solid #8b5b36;border-radius:12px;font-size:13px;color:#f0dfc0}
+@media(max-width:560px){.macro-edit-panel{align-items:stretch}.macro-edit-controls{width:100%}.macro-edit-controls input{flex:1}.reset-confirm .btnrow{flex-wrap:wrap}}
+
+/* Rutina reorganizada: grupos musculares separados y dos ejercicios por fila. */
+#exerciseGrid .daycard{display:flex;flex-direction:column;gap:14px;}
+#exerciseGrid .exercise-group{display:flex;flex-direction:column;gap:9px;}
+#exerciseGrid .exercise-group-title{font:800 13px Manrope,sans-serif;color:var(--gold-bright);letter-spacing:.8px;text-transform:uppercase;margin:0;padding:0 2px 7px;border-bottom:1px solid #6b542d66;}
+#exerciseGrid .exercise-group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;}
+#exerciseGrid .exercise{box-sizing:border-box;display:grid !important;grid-template-columns:150px minmax(0,1fr) !important;grid-template-rows:auto auto;gap:9px !important;align-content:start;min-width:0;padding:12px !important;border:1px solid #3a3020 !important;border-radius:14px;background:#0d0b08;}
+#exerciseGrid .exercise-info{grid-column:1/-1 !important;display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:center !important;gap:5px !important;margin:0 !important;padding:0 0 4px !important;min-width:0;}
+#exerciseGrid .exercise-info strong{font-size:13px !important;line-height:1.3;white-space:normal;}
+#exerciseGrid .exercise-info>span{white-space:normal !important;}
+#exerciseGrid .reference-visual{grid-column:1 !important;grid-row:2 !important;width:150px !important;min-width:0 !important;max-width:100% !important;height:auto !important;min-height:0 !important;justify-self:start !important;align-self:start !important;}
+#exerciseGrid .exercise-image-stage{width:150px !important;min-width:0 !important;max-width:100% !important;height:150px !important;min-height:150px !important;max-height:150px !important;}
+#exerciseGrid .reference-muscles{grid-column:2 !important;grid-row:2 !important;width:100% !important;min-width:0 !important;max-width:none !important;height:150px !important;min-height:150px !important;max-height:150px !important;}
+@media(max-width:850px){#exerciseGrid .exercise-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}#exerciseGrid .exercise{grid-template-columns:minmax(0,1fr) !important;}#exerciseGrid .reference-visual{grid-column:1 !important;grid-row:2 !important;}#exerciseGrid .reference-muscles{grid-column:1 !important;grid-row:3 !important;width:150px !important;max-width:100% !important;}}
+@media(max-width:560px){#exerciseGrid .exercise-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}#exerciseGrid .exercise{padding:8px !important;gap:7px !important;}#exerciseGrid .reference-visual,#exerciseGrid .reference-muscles{width:100% !important;min-width:0 !important;max-width:100% !important;}#exerciseGrid .reference-visual{justify-self:center !important;}#exerciseGrid .exercise-image-stage{width:100% !important;min-width:0 !important;height:auto !important;min-height:125px !important;aspect-ratio:1/1 !important;}#exerciseGrid .reference-muscles{height:125px !important;min-height:125px !important;max-height:125px !important;}#exerciseGrid .reference-muscles .muscle-figure{flex-basis:45px !important;width:45px !important;min-width:45px !important;height:105px !important;}#exerciseGrid .reference-muscles .muscle-svg{width:43px !important;height:95px !important;}#exerciseGrid .reference-muscles .muscle-copy strong{font-size:10px !important;}#exerciseGrid .reference-muscles .secondary-muscles{display:none !important;}#exerciseGrid .exercise-info strong{font-size:11px !important;}#exerciseGrid .exercise-info .sets{font-size:10px !important;}}
+
+
+/* Mejora visual solicitada: resaltado muscular más evidente y títulos de grupo mejor alineados. */
+#exerciseGrid .exercise-group-title{
+  margin-left:12px !important;
+  margin-right:8px !important;
+  padding:8px 12px 9px !important;
+  border-left:3px solid #e1c477 !important;
+  border-bottom:1px solid #8b6b35aa !important;
+  border-radius:0 8px 8px 0 !important;
+  background:linear-gradient(90deg,#d7b46a1c,transparent 78%) !important;
+  letter-spacing:1.1px !important;
+}
+#exerciseGrid .reference-muscles{
+  padding:8px 10px !important;
+  gap:8px !important;
+  background:radial-gradient(ellipse at 35% 48%,#382018 0,#17100d 68%,#0b0908 100%) !important;
+  border:1px solid #986044 !important;
+  box-shadow:inset 0 0 18px #ff514d16,0 0 10px #ff514d12 !important;
+}
+#exerciseGrid .reference-muscles .muscle-figure{
+  flex:0 0 66px !important;
+  width:66px !important;
+  min-width:66px !important;
+  height:132px !important;
+  background:radial-gradient(circle,#51251f 0,#21130f 70%) !important;
+  border:1px solid #a44b3d66 !important;
+  box-shadow:0 0 14px #ff514d22 !important;
+}
+#exerciseGrid .reference-muscles .muscle-svg{
+  width:62px !important;
+  height:124px !important;
+  filter:drop-shadow(0 0 4px #ff514d55) !important;
+}
+#exerciseGrid .reference-muscles .muscle-svg g:last-of-type{
+  fill:#ff2525 !important;
+  stroke:#ffd0c8 !important;
+  stroke-width:1.7 !important;
+  filter:drop-shadow(0 0 3px #ff3028) drop-shadow(0 0 7px #ff302899) !important;
+}
+#exerciseGrid .reference-muscles .muscle-copy strong{
+  color:#ffe0a0 !important;
+  font-size:14px !important;
+  text-shadow:0 0 10px #e1c47744 !important;
+}
+#exerciseGrid .reference-muscles .secondary-muscles{
+  color:#e1cdb2 !important;
+  font-size:9px !important;
+}
+@media(max-width:850px){
+  #exerciseGrid .reference-muscles{padding:7px !important;gap:6px !important;}
+  #exerciseGrid .reference-muscles .muscle-figure{flex-basis:60px !important;width:60px !important;min-width:60px !important;}
+  #exerciseGrid .reference-muscles .muscle-svg{width:56px !important;height:116px !important;}
+}
+@media(max-width:560px){
+  #exerciseGrid .exercise-group-title{margin-left:7px !important;margin-right:5px !important;padding:7px 9px !important;font-size:12px !important;}
+  #exerciseGrid .reference-muscles{padding:5px !important;gap:4px !important;}
+  #exerciseGrid .reference-muscles .muscle-figure{flex-basis:50px !important;width:50px !important;min-width:50px !important;height:108px !important;}
+  #exerciseGrid .reference-muscles .muscle-svg{width:47px !important;height:100px !important;}
+  #exerciseGrid .reference-muscles .muscle-copy strong{font-size:10px !important;}
+}
+
+/* Demostraciones GIF: aumentar todos los marcos por igual manteniendo proporciones uniformes. */
+#exerciseGrid .reference-visual{
+  width:170px !important;
+  min-width:170px !important;
+  max-width:170px !important;
+}
+#exerciseGrid .exercise-image-stage{
+  width:170px !important;
+  min-width:170px !important;
+  max-width:170px !important;
+  height:170px !important;
+  min-height:170px !important;
+  max-height:170px !important;
+  aspect-ratio:1 / 1 !important;
+}
+@media(max-width:560px){
+  #exerciseGrid .reference-visual{
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+  }
+  #exerciseGrid .exercise-image-stage{
+    width:100% !important; min-width:0 !important; max-width:100% !important;
+    height:auto !important; min-height:140px !important; max-height:none !important;
+    aspect-ratio:1 / 1 !important;
+  }
+}
+
+
+/* Ajuste solicitado: separar las demostraciones del panel muscular y compactar este último. */
+#exerciseGrid .exercise{
+  grid-template-columns:170px minmax(0,1fr) !important;
+  column-gap:12px !important;
+}
+#exerciseGrid .reference-visual{
+  grid-column:1 !important;
+  width:170px !important;
+  min-width:170px !important;
+  max-width:170px !important;
+  justify-self:start !important;
+}
+#exerciseGrid .reference-muscles{
+  grid-column:2 !important;
+  width:100% !important;
+  max-width:190px !important;
+  min-width:0 !important;
+  height:132px !important;
+  min-height:132px !important;
+  max-height:132px !important;
+  justify-self:start !important;
+  align-self:center !important;
+  margin-left:5px !important;
+  padding:5px 7px !important;
+  gap:5px !important;
+  overflow:hidden !important;
+}
+#exerciseGrid .reference-muscles .muscle-figure{
+  flex:0 0 48px !important;
+  width:48px !important;
+  min-width:48px !important;
+  height:112px !important;
+}
+#exerciseGrid .reference-muscles .muscle-svg{
+  width:45px !important;
+  height:104px !important;
+}
+#exerciseGrid .reference-muscles .muscle-copy{
+  min-width:0 !important;
+  flex:1 1 auto !important;
+  overflow-wrap:anywhere !important;
+}
+#exerciseGrid .reference-muscles .muscle-copy strong{
+  font-size:11px !important;
+  line-height:1.2 !important;
+}
+#exerciseGrid .reference-muscles .secondary-muscles{
+  font-size:8px !important;
+  line-height:1.2 !important;
+}
+@media(max-width:850px){
+  #exerciseGrid .exercise{grid-template-columns:minmax(0,1fr) !important;}
+  #exerciseGrid .reference-muscles{
+    grid-column:1 !important;
+    grid-row:3 !important;
+    width:min(100%,190px) !important;
+    max-width:190px !important;
+    margin-left:8px !important;
+    height:125px !important;
+    min-height:125px !important;
+    max-height:125px !important;
+  }
+}
+@media(max-width:560px){
+  #exerciseGrid .reference-muscles{
+    width:min(100%,175px) !important;
+    max-width:175px !important;
+    margin-left:6px !important;
+    height:116px !important;
+    min-height:116px !important;
+    max-height:116px !important;
+    padding:4px 6px !important;
+  }
+  #exerciseGrid .reference-muscles .muscle-figure{flex-basis:42px !important;width:42px !important;min-width:42px !important;height:100px !important;}
+  #exerciseGrid .reference-muscles .muscle-svg{width:40px !important;height:94px !important;}
+  #exerciseGrid .reference-muscles .muscle-copy strong{font-size:10px !important;}
+}
+
+
+/* Corrección final: estrechar únicamente el panel muscular hacia la derecha,
+   conservando su borde izquierdo y evitando que invada el GIF. */
+#exerciseGrid .reference-muscles{
+  box-sizing:border-box !important;
+  width:min(100%,165px) !important;
+  min-width:0 !important;
+  max-width:165px !important;
+  justify-self:start !important;
+  margin-left:5px !important;
+  overflow:hidden !important;
+}
+#exerciseGrid .reference-muscles .muscle-copy{
+  min-width:0 !important;
+  max-width:100% !important;
+  overflow:hidden !important;
+}
+#exerciseGrid .reference-muscles .muscle-copy strong,
+#exerciseGrid .reference-muscles .secondary-muscles{
+  overflow-wrap:anywhere !important;
+  word-break:normal !important;
+}
+@media(max-width:850px){
+  #exerciseGrid .reference-muscles{
+    width:min(100%,165px) !important;
+    max-width:165px !important;
+    margin-left:8px !important;
+  }
+}
+@media(max-width:560px){
+  #exerciseGrid .reference-muscles{
+    width:min(100%,155px) !important;
+    max-width:155px !important;
+    margin-left:6px !important;
+  }
+}
+
+
+
+/* Ajuste definitivo: panel muscular sin invadir el GIF y con la misma altura. */
+#exerciseGrid .exercise{
+  grid-template-columns:170px minmax(155px,1fr) !important;
+  column-gap:12px !important;
+  min-width:0 !important;
+}
+#exerciseGrid .reference-visual{
+  grid-column:1 !important;
+  grid-row:2 !important;
+  width:170px !important;
+  min-width:170px !important;
+  max-width:170px !important;
+  justify-self:start !important;
+  margin:0 !important;
+}
+#exerciseGrid .exercise-image-stage{
+  box-sizing:border-box !important;
+  width:170px !important;
+  min-width:170px !important;
+  max-width:170px !important;
+  height:170px !important;
+  min-height:170px !important;
+  max-height:170px !important;
+  aspect-ratio:1/1 !important;
+}
+#exerciseGrid .reference-muscles{
+  box-sizing:border-box !important;
+  grid-column:2 !important;
+  grid-row:2 !important;
+  justify-self:start !important;
+  align-self:stretch !important;
+  width:155px !important;
+  min-width:155px !important;
+  max-width:155px !important;
+  height:170px !important;
+  min-height:170px !important;
+  max-height:170px !important;
+  margin:0 !important;
+  padding:7px !important;
+  gap:6px !important;
+  overflow:hidden !important;
+}
+#exerciseGrid .reference-muscles .muscle-figure{
+  flex:0 0 52px !important;
+  width:52px !important;
+  min-width:52px !important;
+  height:148px !important;
+}
+#exerciseGrid .reference-muscles .muscle-svg{
+  width:49px !important;
+  height:140px !important;
+}
+#exerciseGrid .reference-muscles .muscle-copy{min-width:0 !important;max-width:100% !important;}
+#exerciseGrid .reference-muscles .muscle-copy strong{font-size:11px !important;line-height:1.25 !important;}
+#exerciseGrid .reference-muscles .secondary-muscles{font-size:8px !important;line-height:1.25 !important;}
+@media(max-width:850px) and (min-width:561px){
+  #exerciseGrid .exercise{grid-template-columns:170px minmax(155px,1fr) !important;}
+  #exerciseGrid .reference-visual{grid-column:1 !important;grid-row:2 !important;width:170px !important;}
+  #exerciseGrid .reference-muscles{grid-column:2 !important;grid-row:2 !important;width:155px !important;max-width:155px !important;height:170px !important;min-height:170px !important;max-height:170px !important;margin:0 !important;}
+}
+@media(max-width:560px){
+  #exerciseGrid .exercise{grid-template-columns:minmax(0,1fr) !important;}
+  #exerciseGrid .reference-visual{grid-column:1 !important;grid-row:2 !important;width:100% !important;min-width:0 !important;max-width:100% !important;}
+  #exerciseGrid .exercise-image-stage{width:100% !important;min-width:0 !important;max-width:100% !important;height:auto !important;min-height:140px !important;max-height:none !important;aspect-ratio:1/1 !important;}
+  #exerciseGrid .reference-muscles{grid-column:1 !important;grid-row:3 !important;width:100% !important;min-width:0 !important;max-width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;aspect-ratio:1/1 !important;margin:0 !important;padding:7px !important;}
+  #exerciseGrid .reference-muscles .muscle-figure{flex-basis:54px !important;width:54px !important;min-width:54px !important;height:calc(100% - 14px) !important;}
+  #exerciseGrid .reference-muscles .muscle-svg{width:51px !important;height:100% !important;}
+}
+
+
+/* Corrección: panel muscular a la misma altura visible que el GIF. */
+#exerciseGrid .reference-muscles{
+  box-sizing:border-box !important;
+  height:150px !important;
+  min-height:150px !important;
+  max-height:150px !important;
+  align-self:start !important;
+  padding:5px !important;
+  overflow:hidden !important;
+}
+#exerciseGrid .reference-muscles .muscle-figure{
+  flex:0 0 66px !important;
+  width:66px !important;
+  min-width:66px !important;
+  height:140px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+#exerciseGrid .reference-muscles .muscle-svg{
+  width:63px !important;
+  height:136px !important;
+  max-height:100% !important;
+}
+@media(max-width:560px){
+  #exerciseGrid .reference-muscles{
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    aspect-ratio:1/1 !important;
+    align-self:stretch !important;
+  }
+  #exerciseGrid .reference-muscles .muscle-figure{
+    flex:0 0 70px !important;
+    width:70px !important;
+    min-width:70px !important;
+    height:calc(100% - 10px) !important;
+  }
+  #exerciseGrid .reference-muscles .muscle-svg{
+    width:67px !important;
+    height:100% !important;
+  }
+}
+
+/* Catálogo de ingredientes */
+.catalog-warning{padding:12px 14px;border:1px solid #70572c;background:#21190e;border-radius:12px;color:#d7c69f;font-size:12px;line-height:1.55;margin:12px 0 16px}
+.catalog-tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(180px,.8fr);gap:9px;margin-bottom:16px}
+.catalog-groups{display:grid;gap:20px}
+.catalog-category-title{font:800 15px Manrope;color:#f1d58d;margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid #594526}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.catalog-item{overflow:hidden;border:1px solid #403522;border-radius:14px;background:linear-gradient(145deg,#171511,#0c0b09);min-width:0}
+.catalog-photo{height:142px;background:radial-gradient(circle,#302719,#100e0b);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.catalog-photo img{width:100%;height:100%;object-fit:contain;background:#090807}.catalog-photo a{display:block;width:100%;height:100%}.catalog-verified{font-size:9px;color:#8fd4a2;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.catalog-emoji{font-size:52px;filter:drop-shadow(0 5px 8px #0008)}
+.catalog-body{padding:11px}
+.catalog-brand{font-size:9px;color:#c5a45f;letter-spacing:1px;text-transform:uppercase;font-weight:800}
+.catalog-body h4{font:800 13px Manrope;line-height:1.35;margin:5px 0 7px;color:#f5ecd8}
+.catalog-pack{font-size:10px;color:#aaa18f;margin-bottom:8px}
+.catalog-macros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;font-size:10px;color:#d9cba9}
+.catalog-macros b{color:#f2d891}
+.catalog-status{font-size:9px;color:#d8aa61;margin:8px 0}
+.catalog-actions{display:flex;gap:6px;margin-top:8px}
+.catalog-actions button{flex:1;min-width:0;padding:8px 6px;font-size:10px}
+.catalog-actions a{color:#e7c879;font-size:10px;display:flex;align-items:center;text-decoration:underline}
+@media(max-width:850px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.catalog-tools{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-photo{height:112px}.catalog-body{padding:9px}.catalog-body h4{font-size:11px}}
+
+
+.saved-food-picker{display:grid;grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr);gap:12px;margin:14px 0 6px}
+.ingredient-head,.ingredientrow{display:grid;grid-template-columns:minmax(130px,1.5fr) repeat(5,minmax(105px,1fr)) 34px;gap:7px;align-items:center}
+.ingredient-head{font-size:10px;font-weight:800;color:var(--gold-bright);padding:8px 4px;border-bottom:1px solid #57472a}
+.ingredientrow{margin:8px 0}
+.ingredientrow input{min-width:0}
+@media(max-width:850px){.ingredient-head{display:none}.ingredientrow{grid-template-columns:repeat(2,minmax(0,1fr))}.ingredientrow .ingname{grid-column:1/-1}.ingredientrow .removeing{grid-column:2}}
+@media(max-width:560px){.saved-food-picker{grid-template-columns:1fr}.ingredientrow{grid-template-columns:1fr 1fr}.ingredientrow .ingname{grid-column:1/-1}}
+
+
+.catalog-edit{margin:10px 0;padding:9px;border:1px solid #57472a;border-radius:10px;font-size:11px;color:#e5d7b7}
+.catalog-edit summary{cursor:pointer;font-weight:800;color:var(--gold-bright)}
+.catalog-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.catalog-edit-grid label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:10px}
+.catalog-edit-grid input{padding:7px!important}
+
+.nutrition-subnav{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin:20px 0 8px;}
+.nutrition-subnav button{white-space:nowrap;border:1px solid #403522;background:#15120d;color:#c7b995;padding:10px 14px;border-radius:12px;font-weight:700;}
+.nutrition-subnav button.active{background:linear-gradient(135deg,#3a2d16,#211a10);color:var(--gold-bright);border-color:#a88748;box-shadow:inset 0 0 0 1px #c6a45b66;}
+.nutrition-subnav button i{margin-right:7px;}
+.nutrition-panel{display:none;animation:fade .2s ease;}
+.nutrition-panel.active{display:block;}
 </style>
 </head>
 <body>
@@ -506,7 +920,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
         <div class="field"><label>Peso actual (kg)</label><input id="profileWeight" type="number" step=".1" value="57.5"></div>
         <div class="field"><label>Edad</label><input id="profileAge" type="number" value="21"></div>
         <div class="field"><label>Altura (cm)</label><input id="profileHeight" type="number" value="170"></div>
-        <div class="field" style="grid-column:span 2"><label>Peso objetivo (kg)</label><input id="profileTargetWeight" type="number" step=".1" value="60"></div>
+        <div class="field" style="grid-column:span 2"><label>Peso objetivo (kg)</label><input id="profileTargetWeight" type="number" step=".1" value="65.2"></div>
       </div>
       <div class="btnrow"><button class="btn" id="saveProfile"><i class="fa-solid fa-floppy-disk"></i> Guardar perfil</button></div>
       <div class="smallmuted" style="margin-top:10px">Los cambios se guardan en este navegador automáticamente.</div>
@@ -516,16 +930,16 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
         <div class="eyebrow">RESUMEN ACTUAL</div>
         <div class="statrow" style="margin-top:13px">
           <div class="stat"><small>Peso</small><strong id="statWeight">57,5 kg</strong></div>
-          <div class="stat"><small>Peso objetivo</small><strong id="statTargetWeight">60 kg</strong></div>
+          <div class="stat"><small>Peso objetivo</small><strong id="statTargetWeight">65,2 kg</strong></div>
           <div class="stat"><small>Altura</small><strong id="statHeight">170 cm</strong></div>
         </div>
-        <div class="note"><strong>Objetivo inicial:</strong> volumen controlado desde 57,5 kg. La referencia de 60 kg para junio es orientativa; prioriza fuerza, medidas y evolución física, no subir de peso a cualquier precio.</div>
+        <div class="note"><strong>Objetivo de volumen 2027:</strong> subir aproximadamente 0,7 kg al mes, desde 57,5 kg hasta 65,2 kg en diciembre. La gráfica compara el peso objetivo de cada mes con tu peso real registrado. Ajusta el ritmo según fuerza, cintura y evolución física.</div>
       </div>
       <div class="card chartcard">
         <div class="sectionhead" style="margin:0 0 8px"><div><h2>Mi evolución</h2><p>Desliza horizontalmente para recorrer los meses.</p></div><span class="tag">2027</span></div>
         <div class="chartwrap"><div class="chartinner" id="chart"></div></div>
         <div class="monthinputs" id="monthInputs"></div>
-        <div class="smallmuted" style="margin-top:10px">Introduce el peso registrado en cada mes. El gráfico se actualiza al instante. Puedes desplazarte de izquierda a derecha.</div>
+        <div class="smallmuted" style="margin-top:10px">La línea dorada marca el peso objetivo mensual y la azul tu peso real. Introduce tu peso corporal total al final de cada mes (no solo los kg ganados); la gráfica se actualizará automáticamente. El objetivo está definido de febrero a diciembre de 2027.</div>
       </div>
     </div>
   </div>
@@ -537,12 +951,17 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
     <div class="card">
       <h2><i class="fa-solid fa-bullseye" style="color:var(--green)"></i> Objetivo diario</h2>
       <div class="field"><label>Calorías objetivo (kcal)</label><input id="calorieGoal" type="number" min="1000" max="6000" step="50" value="2500"></div>
-      <div class="macrogrid">
-        <div class="macro"><small>Proteínas</small><strong id="proteinGoal">115 g</strong></div>
-        <div class="macro"><small>Grasas</small><strong id="fatGoal">70 g</strong></div>
-        <div class="macro"><small>Carbohidratos</small><strong id="carbGoal">350 g</strong></div>
+      <div class="macrogrid macro-goals">
+        <div class="macro"><small>Proteínas objetivo</small><div class="macro-value"><strong id="proteinGoal">115 g</strong><button class="macro-pencil" type="button" data-edit-macro="protein" aria-label="Editar objetivo de proteínas" title="Editar proteínas"><i class="fa-solid fa-pencil"></i></button></div></div>
+        <div class="macro"><small>Grasas objetivo</small><div class="macro-value"><strong id="fatGoal">70 g</strong><button class="macro-pencil" type="button" data-edit-macro="fat" aria-label="Editar objetivo de grasas" title="Editar grasas"><i class="fa-solid fa-pencil"></i></button></div></div>
+        <div class="macro"><small>Carbohidratos objetivo</small><div class="macro-value"><strong id="carbGoal">350 g</strong><button class="macro-pencil" type="button" data-edit-macro="carbs" aria-label="Editar objetivo de carbohidratos" title="Editar carbohidratos"><i class="fa-solid fa-pencil"></i></button></div></div>
       </div>
-      <p class="smallmuted">Estimación automática orientativa: proteína ≈ 1,8 g/kg de peso, grasas ≈ 25% de las kcal y carbohidratos = calorías restantes. Ajusta el peso en «Yo» para actualizar la proteína.</p>
+      <div id="macroEditPanel" class="macro-edit-panel hidden" aria-live="polite">
+        <div><strong id="macroEditTitle">Editar objetivo</strong><p class="smallmuted" style="margin:4px 0 0">Introduce el nuevo objetivo diario en gramos.</p></div>
+        <div class="macro-edit-controls"><input id="macroEditInput" type="number" min="0" max="1000" step="1" class="foodinput" aria-label="Nuevo objetivo en gramos"><span>g</span></div>
+        <div class="btnrow" style="margin-top:0"><button class="btn small" type="button" id="saveMacroEdit">Guardar</button><button class="btn secondary small" type="button" id="cancelMacroEdit">Cancelar</button></div>
+      </div>
+      <p class="smallmuted">Objetivo recomendado actual: 2.500 kcal · 115 g de proteína · 70 g de grasas · 350 g de carbohidratos. Puedes modificar cada cantidad y se guardará en este dispositivo.</p>
     </div>
     <div class="card">
       <h2><i class="fa-solid fa-chart-pie" style="color:var(--green)"></i> Lo que llevas hoy</h2>
@@ -554,27 +973,72 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
         <div class="macro"><small>Carbohidratos</small><strong id="todayCarbs">0 g</strong></div>
       </div>
       <div class="selectedlist" id="selectedList"></div>
-      <div class="btnrow"><button class="btn secondary small" id="resetDay"><i class="fa-solid fa-rotate-left"></i> Reiniciar día</button></div>
+      <div class="btnrow"><button class="btn secondary small" id="resetDay" type="button"><i class="fa-solid fa-rotate-left"></i> Reiniciar día</button></div>
+      <div id="resetDayConfirm" class="reset-confirm hidden" aria-live="polite"><span>¿Seguro que quieres borrar todas las comidas registradas hoy?</span><div class="btnrow" style="margin-top:0"><button class="btn small" type="button" id="confirmResetDay">Sí, reiniciar</button><button class="btn secondary small" type="button" id="cancelResetDay">Cancelar</button></div></div>
     </div>
   </div>
+  <div class="nutrition-subnav" id="nutritionSubnav" role="tablist" aria-label="Apartados de alimentación">
+    <button type="button" class="active" data-nutrition-panel="menus" role="tab" aria-selected="true"><i class="fa-solid fa-list-check"></i> Menús</button>
+    <button type="button" data-nutrition-panel="meals" role="tab" aria-selected="false"><i class="fa-solid fa-utensils"></i> Comidas</button>
+    <button type="button" data-nutrition-panel="ingredients" role="tab" aria-selected="false"><i class="fa-solid fa-carrot"></i> Ingredientes</button>
+  </div>
+  <div class="nutrition-panel active" id="nutritionPanel-menus" role="tabpanel">
+  <div class="sectionhead" style="margin-top:24px"><div><h2>4 menús completos para hoy</h2><p>Cuatro días tipo ya preparados, con comidas sencillas y sin verduras, ajustados aproximadamente a tu objetivo de 2.500 kcal.</p></div></div>
+  <div class="dayplans" id="dayPlans"></div>
+  <div class="card editor-panel" id="menuEditor">
+    <h3><i class="fa-solid fa-list-check" style="color:var(--green)"></i> Crear o modificar mis menús</h3>
+    <p class="smallmuted">Las categorías de cada momento son fijas. Al modificar un menú puedes cambiar las comidas de cada categoría y añadir únicamente suplementos.</p>
+    <div class="field"><label for="menuName">Nombre del menú</label><input id="menuName" class="foodinput" placeholder="Ej. Mi menú de entrenamiento"></div>
+    <div id="menuRows"></div>
+    <div class="editor-actions"><span id="menuEditRestriction" class="menu-slot hidden"><i class="fa-solid fa-capsules"></i> Solo puedes añadir suplementos</span><button class="btn secondary small" type="button" id="addMenuRow"><i class="fa-solid fa-plus"></i> <span id="addMenuRowLabel">Añadir suplemento</span></button><button class="btn" type="button" id="saveDayMenu">Guardar menú</button><button class="btn secondary small hidden" type="button" id="cancelDayMenu">Cancelar edición</button></div>
+    <div class="menu-total-wrap"><div id="menuEditorTotals" class="menu-editor-totals"><strong>0 kcal</strong><span>Proteínas: 0 g · Grasas: 0 g · Carbohidratos: 0 g</span><small>Peso total de ingredientes: 0 g</small></div></div>
+  </div>
+  </div>
+  <div class="nutrition-panel" id="nutritionPanel-meals" role="tabpanel" hidden>
   <div class="mealnav" id="mealNav">
-    <button class="active" data-meal="pre">Preentreno</button><button data-meal="desayuno">Desayuno</button><button data-meal="comida">Comida</button><button data-meal="merienda">Merienda</button><button data-meal="cena">Cena</button>
+    <button class="active" data-meal="pre">Preentreno</button><button data-meal="desayuno">Desayuno</button><button data-meal="comida">Comida</button><button data-meal="merienda">Merienda</button><button data-meal="cena">Cena</button><button data-meal="suplementos"><i class="fa-solid fa-capsules"></i> Suplementos</button>
   </div>
   <div class="sectionhead" style="margin-top:5px"><div><h2 id="mealTitle">Preentreno temprano</h2><p id="mealDescription">Una opción ligera antes de entrenar por la mañana.</p></div><span class="tag" id="mealCount">4 opciones</span></div>
   <div class="mealgrid" id="mealGrid"></div>
   <div class="card" style="margin-top:18px">
     <h2><i class="fa-solid fa-plus-circle" style="color:var(--green)"></i> Crear mi propia comida</h2>
-    <p class="smallmuted">Añade ingredientes, gramos o mililitros y sus calorías por cada 100 g/ml. Se calculará automáticamente el total de la receta.</p>
-    <div class="field"><label>Nombre de la comida</label><input id="customMealName" class="foodinput" placeholder="Ej. Bocadillo de pollo casero"></div>
+    <p class="smallmuted">Añade cada ingrediente con su cantidad y los valores por 100 g/ml. Los macros de alimentos habituales se rellenan como estimación; para productos envasados, copia los datos de la etiqueta para obtener un cálculo fiable.</p>
+    <div class="formgrid" style="margin-bottom:12px">
+      <div class="field"><label for="customMealName">Nombre de la comida</label><input id="customMealName" class="foodinput" placeholder="Ej. Bocadillo de pollo casero"></div>
+      <div class="field"><label for="customMealCategory">¿Dónde quieres añadirla?</label><select id="customMealCategory" class="foodinput"><option value="pre">Preentreno</option><option value="desayuno">Desayuno</option><option value="comida" selected>Comida</option><option value="merienda">Merienda</option><option value="cena">Cena</option><option value="suplementos">Suplementos</option></select></div>
+    </div>
+    <div class="saved-food-picker">
+      <div class="field"><label for="savedFoodCategory">Tipo de alimento</label><select id="savedFoodCategory" class="foodinput"><option value="">Todos los tipos</option></select></div>
+      <div class="field"><label for="savedFoodSelect">Alimento guardado</label><select id="savedFoodSelect" class="foodinput"><option value="">Selecciona un alimento…</option></select></div>
+    </div>
+    <p class="smallmuted">Aquí aparecen los ingredientes del catálogo inferior y los que hayas guardado. Filtra por tipo y selecciona uno para añadirlo automáticamente.</p>
+    <div class="ingredient-head"><span>Ingrediente</span><span>Cantidad (g/ml)</span><span>Energía (kcal/100g/ml)</span><span>Proteínas (g/100g/ml)</span><span>Hidratos (g/100g/ml)</span><span>Grasas (g/100g/ml)</span><span></span></div>
     <div id="ingredientRows"></div>
-    <div class="btnrow"><button class="btn secondary small" id="addIngredient"><i class="fa-solid fa-plus"></i> Añadir ingrediente</button><button class="btn" id="saveCustomMeal">Guardar comida</button></div>
-    <div class="totalrow"><span>Total estimado de la receta</span><strong id="customTotal" style="color:var(--green)">0 kcal</strong></div>
+    <div class="btnrow"><button class="btn hidden" id="saveCustomMeal" type="button">Guardar comida</button><button class="btn secondary small hidden" id="cancelMealEdit" type="button">Cancelar edición</button></div>
+    <div class="totalrow"><div><span>Total estimado de la receta</span><small id="customMacroTotal" class="smallmuted" style="display:block;margin-top:5px">Proteínas: 0 g · Grasas: 0 g · Carbohidratos: 0 g</small></div><strong id="customTotal" style="color:var(--green)">0 kcal</strong></div>
   </div>
-  <div class="note"><strong>Creatina:</strong> si decides utilizarla, la pauta habitual estudiada para adultos sanos es 3-5 g diarios de creatina monohidrato; no hace falta tomarla justo antes de entrenar ni hacer ciclos. Consulta con un profesional si tienes alguna condición médica o tomas medicación. El batido de proteína es una opción cómoda, no obligatorio. Las cantidades y calorías de las comidas son aproximaciones: revisa las etiquetas y ajusta marcas y pesos reales.</div>
+
+  </div>
+  <div class="nutrition-panel" id="nutritionPanel-ingredients" role="tabpanel" hidden>
+  <div class="card consum-catalog" id="consumCatalog" style="margin-top:18px">
+    <div class="sectionhead" style="margin-top:0">
+      <div><div class="eyebrow">DESPENSA PERSONAL</div><h2>Ingredientes para tus comidas</h2>
+      <p>Solo los alimentos que has marcado en tu lista, agrupados por categoría.</p></div>
+      <span class="tag" id="catalogCount">108 referencias</span>
+    </div>
+    <div class="catalog-warning"><strong>Catálogo limitado a tu selección:</strong> Incluye únicamente alimentos de tu selección. Se han añadido referencias concretas con SKU y fotografías oficiales de Consum cuando se han podido identificar. Las fichas con macros pendientes muestran el envase real, pero no inventan kcal ni nutrientes: comprueba la etiqueta del producto antes de usar sus valores. Disponibilidad y surtido pueden variar según la zona de compra 46410.</div>
+    <div class="catalog-tools">
+      <input id="catalogSearch" class="foodinput" type="search" placeholder="Buscar ingrediente o marca…">
+      <select id="catalogCategory" class="foodinput" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
+    </div>
+    <div id="catalogGroups" class="catalog-groups"></div>
+  </div>
+  <div class="note"><strong>Sobre los suplementos:</strong> no son imprescindibles; úsalos solo para completar lo que no llegues a cubrir con comida. La proteína en polvo ayuda a llegar a la proteína, mientras que un mass gainer o un batido con avena y leche puede aportar más calorías. La creatina no aporta calorías relevantes. Revisa siempre la etiqueta y consulta con un profesional si tienes alguna condición médica o tomas medicación.</div>
+  </div>
 </section>
 
 <section id="ejercicios" class="section">
-  <div class="sectionhead"><div><div class="eyebrow">PLAN DE ENTRENAMIENTO</div><h2>Entrena con intención.</h2><p>Rutina de lunes a viernes con prioridad en espalda, bíceps y pecho.</p></div><span class="tag">5 días / semana</span></div>
+  <div class="sectionhead"><div><div class="eyebrow">PLAN DE ENTRENAMIENTO</div><h2>Entrena con intención.</h2><p>Rutina de 5 días: bíceps, espalda y antebrazo lunes/jueves; pecho, hombros y tríceps martes/viernes; piernas miércoles.</p></div><span class="tag">5 días / semana</span></div>
   <div class="exercisegrid" id="exerciseGrid"></div>
   <div class="note"><strong>Cómo progresar:</strong> usa un peso que te permita completar las repeticiones con técnica controlada y deja normalmente 1-3 repeticiones en reserva. Cuando completes el rango alto en todas las series, sube ligeramente el peso. Descansa 2-3 minutos en ejercicios compuestos y 1-2 minutos en aislamientos. Calienta antes de las series efectivas. Si eres principiante, empieza con menos series las primeras dos semanas.</div>
 </section>
@@ -592,7 +1056,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
     <aside class="card">
       <h3><i class="fa-solid fa-database" style="color:var(--green)"></i> Datos que compartes</h3>
       <p class="smallmuted">En cada consulta se envía un resumen de estos datos para que no tengas que repetirlos.</p>
-      <div class="statrow" style="grid-template-columns:1fr 1fr"><div class="stat"><small>Peso actual</small><strong id="chatWeight">57,5 kg</strong></div><div class="stat"><small>Objetivo</small><strong id="chatTarget">60 kg</strong></div><div class="stat"><small>Calorías</small><strong id="chatCalories">2500</strong></div><div class="stat"><small>Proteína</small><strong id="chatProtein">104 g</strong></div></div>
+      <div class="statrow" style="grid-template-columns:1fr 1fr"><div class="stat"><small>Peso actual</small><strong id="chatWeight">57,5 kg</strong></div><div class="stat"><small>Objetivo</small><strong id="chatTarget">65,2 kg</strong></div><div class="stat"><small>Calorías</small><strong id="chatCalories">2500</strong></div><div class="stat"><small>Proteína</small><strong id="chatProtein">104 g</strong></div></div>
       <div class="note"><strong>Control de cambios:</strong> el asistente puede proponerte modificar peso objetivo, peso actual o calorías. Los cambios no se aplican hasta que pulses «Aplicar cambio».</div>
       <div class="btnrow"><button class="btn secondary small" id="clearChat" type="button"><i class="fa-solid fa-trash"></i> Borrar conversación</button></div>
     </aside>
@@ -605,20 +1069,68 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='miProgresoFitness_v1';
-const months=['Feb 27','Mar 27','Abr 27','May 27','Jun 27','Jul 27','Ago 27','Sep 27','Oct 27','Nov 27','Dic 27','Ene 28','Feb 28','Mar 28','Abr 28','May 28','Jun 28','Jul 28','Ago 28','Sep 28','Oct 28','Nov 28','Dic 28'];
-const defaults={profile:{name:'Mi perfil',weight:57.5,age:21,height:170,targetWeight:60},weights:months.map((m,i)=>i===0?57.5:''),goal:2500,selected:[],custom:[],dayKey:new Date().toDateString()};
-let state={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};state.profile={...defaults.profile,...(state.profile||{})};state.chatHistory=Array.isArray(state.chatHistory)?state.chatHistory:[];
+const months=['Feb 27','Mar 27','Abr 27','May 27','Jun 27','Jul 27','Ago 27','Sep 27','Oct 27','Nov 27','Dic 27'];
+const defaults={profile:{name:'Mi perfil',weight:57.5,age:21,height:170,targetWeight:65.2},weights:months.map((m,i)=>i===0?57.5:''),goal:2500,macros:{protein:115,fat:70,carbs:350},selected:[],custom:[],foodLibrary:[],dayKey:new Date().toDateString(),mealOverrides:{},deletedMeals:[],dayMenus:null};
+let state={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};state.profile={...defaults.profile,...(state.profile||{})};state.macros={...defaults.macros,...(state.macros||{})};if(state.profile.targetWeight===60)state.profile.targetWeight=65.2;state.chatHistory=Array.isArray(state.chatHistory)?state.chatHistory:[];state.mealOverrides=state.mealOverrides||{};state.deletedMeals=Array.isArray(state.deletedMeals)?state.deletedMeals:[];state.foodLibrary=Array.isArray(state.foodLibrary)?state.foodLibrary:[];
 function save(){localStorage.setItem(STORE,JSON.stringify(state))}
 function toast(msg='Guardado correctamente'){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
 function num(v){return Number(v)||0}
 function fmt(n){return Math.round(n).toLocaleString('es-ES')}
 function initProfile(){let p=state.profile;$('#profileName').value=p.name;$('#profileWeight').value=p.weight;$('#profileAge').value=p.age;$('#profileHeight').value=p.height;$('#profileTargetWeight').value=p.targetWeight;updateStats()}
-function saveProfile(){state.profile={name:$('#profileName').value||'Mi perfil',weight:num($('#profileWeight').value),age:num($('#profileAge').value),height:num($('#profileHeight').value),targetWeight:num($('#profileTargetWeight').value)||60};save();updateStats();updateMacros();toast('Perfil guardado')}
-function updateStats(){$('#statWeight').textContent=String(state.profile.weight).replace('.',',')+' kg';$('#statHeight').textContent=state.profile.height+' cm';$('#statTargetWeight').textContent=(state.profile.targetWeight||60)+' kg';updateChatContext()} 
+function saveProfile(){state.profile={name:$('#profileName').value||'Mi perfil',weight:num($('#profileWeight').value),age:num($('#profileAge').value),height:num($('#profileHeight').value),targetWeight:num($('#profileTargetWeight').value)||65.2};save();updateStats();updateMacros();toast('Perfil guardado')}
+function updateStats(){$('#statWeight').textContent=String(state.profile.weight).replace('.',',')+' kg';$('#statHeight').textContent=state.profile.height+' cm';$('#statTargetWeight').textContent=(state.profile.targetWeight||65.2)+' kg';updateChatContext()} 
 $('#saveProfile').onclick=saveProfile;
-function renderChart(){let vals=state.weights.map((v,i)=>v===''||v==null?null:num(v));let valid=vals.filter(v=>v!==null);let min=Math.min(55,...valid)-.5,max=Math.max(62,...valid)+.5;let w=1050,h=220,left=45,right=20,top=20,bottom=40;let x=i=>left+i*(w-left-right)/(months.length-1),y=v=>top+(max-v)*(h-top-bottom)/(max-min);let grid='';for(let j=0;j<5;j++){let v=min+(max-min)*j/4,yy=y(v);grid+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#2b3b51" stroke-dasharray="4 5"/><text x="5" y="${yy+4}" fill="#91a2b9" font-size="11">${v.toFixed(1)}</text>`}let pts=vals.map((v,i)=>v===null?null:[x(i),y(v)]);let path='';let started=false;pts.forEach(p=>{if(!p){started=false;return}path+=(started?' L':' M')+p[0]+','+p[1];started=true});let dots=pts.map((p,i)=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#9be15d" stroke="#13243a" stroke-width="3"><title>${months[i]}: ${vals[i]} kg</title></circle>`:'').join('');let labels=months.map((m,i)=>`<text x="${x(i)}" y="${h-12}" text-anchor="middle" fill="#91a2b9" font-size="11">${m}</text>`).join('');$('#chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de evolución de peso">${grid}<path d="${path}" fill="none" stroke="#9be15d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}</svg>`;$('#monthInputs').innerHTML=months.map((m,i)=>`<div class="field"><label>${m}</label><input type="number" step=".1" min="30" max="250" data-month="${i}" value="${vals[i]??''}" placeholder="kg"></div>`).join('');$$('[data-month]').forEach(inp=>inp.onchange=()=>{state.weights[+inp.dataset.month]=inp.value===''?'':num(inp.value);if(+inp.dataset.month===0&&inp.value!==''){$('#profileWeight').value=inp.value;state.profile.weight=num(inp.value);updateStats();updateMacros()}save();renderChart()})}
-function updateMacros(){let kcal=num($('#calorieGoal').value)||2500,protein=Math.round(state.profile.weight*1.8),fat=Math.round(kcal*.25/9),carb=Math.max(0,Math.round((kcal-protein*4-fat*9)/4));$('#proteinGoal').textContent=protein+' g';$('#fatGoal').textContent=fat+' g';$('#carbGoal').textContent=carb+' g';$('#goalInline').textContent=fmt(kcal);state.goal=kcal;save();updateTotals();updateChatContext()}
-$('#calorieGoal').value=state.goal;$('#calorieGoal').oninput=updateMacros;
+function renderChart(){
+ const vals=state.weights.map(v=>v===''||v==null?null:num(v));
+ const target=[58.2,58.9,59.6,60.3,61.0,61.7,62.4,63.1,63.8,64.5,65.2];
+ const all=[...vals.filter(v=>v!==null),...target];
+ const min=Math.floor((Math.min(...all)-.7)*2)/2,max=Math.ceil((Math.max(...all)+.7)*2)/2;
+ const w=1050,h=250,left=48,right=20,top=22,bottom=43;
+ const x=i=>left+i*(w-left-right)/(months.length-1),y=v=>top+(max-v)*(h-top-bottom)/(max-min);
+ let grid='';
+ for(let j=0;j<5;j++){let v=min+(max-min)*j/4,yy=y(v);grid+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#443a29" stroke-dasharray="4 5"/><text x="5" y="${yy+4}" fill="#aaa18f" font-size="11">${v.toFixed(1)}</text>`}
+ const makePath=arr=>{let d='',started=false;arr.forEach((v,i)=>{if(v===null||v===undefined){started=false;return}d+=(started?' L':' M')+x(i)+','+y(v);started=true});return d};
+ const actualPath=makePath(vals),targetPath=makePath(months.map((_,i)=>i<target.length?target[i]:null));
+ const actualDots=vals.map((v,i)=>v===null?'':`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="#6bb7ff" stroke="#15120d" stroke-width="3"><title>${months[i]} · Peso registrado: ${v.toFixed(1)} kg</title></circle>`).join('');
+ const targetDots=target.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#e1c477" stroke="#15120d" stroke-width="2"><title>${months[i]} · Objetivo: ${v.toFixed(1)} kg</title></circle>`).join('');
+ const labels=months.map((m,i)=>`<text x="${x(i)}" y="${h-12}" text-anchor="middle" fill="#aaa18f" font-size="11">${m}</text>`).join('');
+ $('#chart').innerHTML=`<div style="display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px 4px;font-size:12px;color:#c8bea8"><span><i style="display:inline-block;width:20px;border-top:3px solid #e1c477;vertical-align:middle;margin-right:6px"></i>Peso objetivo(0,7kg mensuales)</span><span><i style="display:inline-block;width:20px;border-top:3px solid #6bb7ff;vertical-align:middle;margin-right:6px"></i>Mi peso registrado</span></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico comparativo de peso objetivo y peso registrado">${grid}<path d="${targetPath}" fill="none" stroke="#e1c477" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${targetDots}<path d="${actualPath}" fill="none" stroke="#6bb7ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${actualDots}${labels}</svg>`;
+ $('#monthInputs').innerHTML=months.map((m,i)=>`<div class="field"><label>${m} · peso real (kg)</label><input type="number" step=".1" min="30" max="250" data-month="${i}" value="${vals[i]??''}" placeholder="Tu peso"></div>`).join('');
+ $$('[data-month]').forEach(inp=>inp.onchange=()=>{state.weights[+inp.dataset.month]=inp.value===''?'':num(inp.value);if(+inp.dataset.month===0&&inp.value!==''){$('#profileWeight').value=inp.value;state.profile.weight=num(inp.value);updateStats();updateMacros()}save();renderChart()});
+}
+function updateMacros(){
+ let kcal=num($('#calorieGoal').value)||2500;
+ $('#proteinGoal').textContent=state.macros.protein+' g';$('#fatGoal').textContent=state.macros.fat+' g';$('#carbGoal').textContent=state.macros.carbs+' g';
+ $('#goalInline').textContent=fmt(kcal);state.goal=kcal;save();updateTotals();updateChatContext()
+}
+function saveMacros(){
+ $('#proteinGoal').textContent=state.macros.protein+' g';$('#fatGoal').textContent=state.macros.fat+' g';$('#carbGoal').textContent=state.macros.carbs+' g';
+ save();updateChatContext();toast('Objetivos de macros guardados')
+}
+let editingMacroKey=null;
+const macroLabels={protein:'Proteínas',fat:'Grasas',carbs:'Carbohidratos'};
+function openMacroEditor(key){
+ if(!Object.prototype.hasOwnProperty.call(macroLabels,key))return;
+ editingMacroKey=key;
+ $('#macroEditTitle').textContent='Editar objetivo de '+macroLabels[key].toLowerCase();
+ $('#macroEditInput').value=state.macros[key];
+ $('#macroEditPanel').classList.remove('hidden');
+ $('#macroEditInput').focus();
+ $('#macroEditInput').select();
+}
+function closeMacroEditor(){editingMacroKey=null;$('#macroEditPanel').classList.add('hidden');}
+$$('[data-edit-macro]').forEach(btn=>btn.addEventListener('click',()=>openMacroEditor(btn.dataset.editMacro)));
+$('#saveMacroEdit').addEventListener('click',()=>{
+ if(!editingMacroKey)return;
+ const value=Number($('#macroEditInput').value);
+ if(!Number.isFinite(value)||$('#macroEditInput').value.trim()===''||value<0||value>1000){toast('Introduce una cantidad válida entre 0 y 1000 g');$('#macroEditInput').focus();return;}
+ state.macros[editingMacroKey]=Math.round(value);
+ saveMacros();updateMacros();closeMacroEditor();
+});
+$('#cancelMacroEdit').addEventListener('click',closeMacroEditor);
+$('#macroEditInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#saveMacroEdit').click();if(e.key==='Escape')closeMacroEditor()});
+$('#calorieGoal').value=state.goal;
+$('#calorieGoal').oninput=updateMacros;
 const photo={
   shake:'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600&q=80',
   oats:'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=600&q=80',
@@ -638,10 +1150,10 @@ const photo={
 };
 const meals={
 pre:{title:'Preentreno temprano',desc:'Ligero y fácil de digerir. Tómalo según tolerancia; no necesitas entrenar en ayunas.',options:[
-['Batido creatina + plátano','shake', [['creatina',30,120],['Plátano',100,89],['Leche semidesnatada',200,46]],255],
-['Creatina con avena fina','shake',[['creatina',25,120],['Avena',30,370],['Agua',250,0]],141],
-['Batido de leche y cacao','shake',[['creatina',25,120],['Leche',250,46],['Cacao puro',5,228]],247],
-['Creatina + yogur bebible','yogurt',[['creatina',25,120],['Yogur líquido natural',200,65]],250]
+['Batido creatina + plátano','shake', [['creatina',30,0],['Plátano',100,89],['Leche semidesnatada',200,46]],255],
+['Creatina con avena fina','shake',[['creatina',25,0],['Avena',30,370],['Agua',250,0]],141],
+['Batido de leche y cacao','shake',[['creatina',25,0],['Leche',250,46],['Cacao puro',5,228]],247],
+['Creatina + yogur bebible','yogurt',[['creatina',25,0],['Yogur líquido natural',200,65]],250]
 ]},
 desayuno:{title:'Desayuno',desc:'Comida completa para recuperar después del entrenamiento de primera hora.',options:[
 ['Avena con leche y plátano','oats',[['Avena',80,370],['Leche semidesnatada',250,46],['Plátano',120,89],['Crema cacahuete',15,600]],560],
@@ -711,28 +1223,355 @@ cena:{title:'Cena',desc:'Completa proteína y calorías del día con una cena se
 ['Solomillo con pan','beef',[['Solomillo',170,140],['Pan',100,250],['Aceite',10,884]],520],
 ['Quesadilla de ternera','wrap',[['Tortilla trigo',70,310],['Ternera',120,170],['Queso',25,350]],550]
 ]}
+,suplementos:{title:'Suplementos y snacks',desc:'Opciones prácticas para sumar calorías o proteína: barritas, yogures altos en proteína, bebidas lácteas y snacks. Comprueba siempre los valores de la etiqueta.',options:[
+['Barrita proteica (60 g)','shake',[['Barrita proteica',60,360]]],
+['Yogur alto en proteína con granola','yogurt',[['Yogur alto en proteína',200,65],['Granola',35,450]]],
+['Pudding proteico de chocolate','yogurt',[['Pudding proteico',200,80]]],
+['Skyr con miel y nueces','yogurt',[['Skyr natural',170,63],['Miel',15,304],['Nueces',15,654]]],
+['Bebida láctea proteica','shake',[['Bebida láctea proteica',330,60]]],
+['Yogur griego con crema de cacahuete','yogurt',[['Yogur griego',200,120],['Crema de cacahuete',15,600]]],
+['Barrita de cereales y frutos secos','fruit',[['Barrita de cereales y frutos secos',40,450]]],
+['Queso fresco batido con cereales','yogurt',[['Queso fresco batido',200,65],['Cereales',35,370]]],
+['Batido listo para tomar alto en proteína','shake',[['Batido proteico preparado',250,64]]]
+]}
 };
 // Fix simple recipe data typo / calculate kcal from ingredients for display.
 meals.cena.options[4]=['Merluza con boniato','fish',[['Merluza',200,82],['Boniato',250,86],['Aceite',10,884]],500];
-const mealKeys=['pre','desayuno','comida','merienda','cena'];let activeMeal='pre';
+// Cuatro menús completos orientativos, calculados a partir de sus ingredientes.
+let dayMenuPlans=[
+ {name:'Menú 1 · Avena, pollo y salmón',items:[
+  {name:'Preentreno · Plátano y yogur bebible',meal:'pre',img:'yogurt',ings:[['Plátano',100,89],['Yogur líquido natural',200,65]]},
+  {name:'Avena con leche, plátano y crema de cacahuete',meal:'desayuno',img:'oats',ings:[['Avena',80,370],['Leche semidesnatada',250,46],['Plátano',120,89],['Crema de cacahuete',15,600]]},
+  {name:'Pollo con arroz y pan',meal:'comida',img:'chicken',ings:[['Pechuga de pollo',180,120],['Arroz en seco',90,360],['Aceite de oliva',5,884],['Pan',30,250]]},
+  {name:'Yogur griego con avena, miel y almendras',meal:'merienda',img:'yogurt',ings:[['Yogur griego',200,120],['Avena',40,370],['Miel',15,304],['Almendras',15,579]]},
+  {name:'Salmón con patata y pan',meal:'cena',img:'fish',ings:[['Salmón',130,208],['Patata',250,87],['Aceite',5,884],['Pan',30,250]]}
+ ]},
+ {name:'Menú 2 · Tostadas, pasta y ternera',items:[
+  {name:'Preentreno · Tostada con miel y leche',meal:'pre',img:'toast',ings:[['Pan',40,250],['Miel',15,304],['Leche',150,46]]},
+  {name:'Tostadas con huevos, queso, leche y avena',meal:'desayuno',img:'eggs',ings:[['Pan',120,250],['Huevos',2,143],['Queso',20,350],['Leche',200,46],['Avena',60,370],['Miel',20,304]]},
+  {name:'Pasta con pollo y tomate',meal:'comida',img:'pasta',ings:[['Pasta en seco',90,350],['Pollo',160,120],['Tomate triturado',80,30],['Aceite',5,884]]},
+  {name:'Bocadillo de pavo y plátano',meal:'merienda',img:'sandwich',ings:[['Pan',80,250],['Pavo',80,105],['Queso',20,350],['Plátano',120,89]]},
+  {name:'Ternera con arroz',meal:'cena',img:'beef',ings:[['Ternera magra',180,170],['Arroz seco',100,360],['Aceite',5,884]]}
+ ]},
+ {name:'Menú 3 · Tortitas, pavo y lomo',items:[
+  {name:'Preentreno · Plátano y bebida láctea',meal:'pre',img:'shake',ings:[['Plátano',100,89],['Leche semidesnatada',200,46]]},
+  {name:'Tortitas de avena con huevo, miel y pan',meal:'desayuno',img:'pancake',ings:[['Avena',80,370],['Huevos',2,143],['Leche',150,46],['Miel',15,304],['Pan',70,250],['Crema de cacahuete',10,600]]},
+  {name:'Pavo con cuscús y aceite de oliva',meal:'comida',img:'chicken',ings:[['Pavo',180,110],['Cuscús seco',110,376],['Aceite',5,884]]},
+  {name:'Yogur con granola y plátano',meal:'merienda',img:'yogurt',ings:[['Yogur griego',200,120],['Granola',40,370],['Plátano',100,89]]},
+  {name:'Lomo con patata y pan',meal:'cena',img:'potato',ings:[['Lomo de cerdo',180,160],['Patata',300,87],['Pan',50,250],['Aceite',5,884]]}
+ ]},
+ {name:'Menú 4 · Bocadillo, hamburguesa y pasta',items:[
+  {name:'Preentreno · Yogur y miel',meal:'pre',img:'yogurt',ings:[['Yogur natural',125,65],['Miel',15,304]]},
+  {name:'Bocadillo de pavo y queso con naranja',meal:'desayuno',img:'sandwich',ings:[['Pan',100,250],['Pavo',100,105],['Queso',30,350],['Naranja',150,47]]},
+  {name:'Hamburguesa casera con patatas',meal:'comida',img:'beef',ings:[['Carne vacuno 5%',180,170],['Pan hamburguesa',100,270],['Queso',20,350],['Patata',200,87]]},
+  {name:'Batido de leche, avena y crema de cacahuete',meal:'merienda',img:'shake',ings:[['Leche',250,46],['Avena',40,370],['Crema de cacahuete',15,600]]},
+  {name:'Pasta con atún y pan',meal:'cena',img:'pasta',ings:[['Pasta seca',100,350],['Atún al natural escurrido',120,116],['Aceite',5,884],['Pan',50,250]]}
+ ]}
+];
+if(Array.isArray(state.dayMenus)) dayMenuPlans=state.dayMenus;
+else {state.dayMenus=dayMenuPlans;save()}
+let editingMenuIndex=null;let menuEditorChoices=[];
+function menuMealOptions(){
+ const all=[];
+ mealKeys.forEach(key=>{
+  const base=meals[key]; if(!base)return;
+  base.options.forEach((o,i)=>{
+   const id='preset-'+key+'-'+i;
+   if(state.deletedMeals.includes(id))return;
+   const v=state.mealOverrides[id]||{name:o[0],img:o[1],ings:o[2],meal:key};
+   all.push({name:v.name,meal:v.meal||key,img:v.img||o[1],ings:v.ings||o[2]});
+  });
+ });
+ (state.custom||[]).forEach(o=>all.push({name:o.name,meal:o.meal,img:o.img||'chicken',ings:o.ings||[]}));
+ return all;
+}
+function renderDayPlans(){
+ const host=$('#dayPlans');if(!host)return;
+ host.innerHTML=dayMenuPlans.map((plan,i)=>{const total=plan.items.reduce((sum,item)=>sum+calcIngredients(item.ings),0);return `<article class="card dayplan"><span class="tag">MENÚ COMPLETO ${i+1}</span><h3>${plan.name}</h3><div class="dayplan-total">${fmt(total)} kcal</div><div class="dayplan-meals">${plan.items.map(item=>`<div><span>${item.meal==='pre'?'Preentreno':item.meal[0].toUpperCase()+item.meal.slice(1)} · ${item.name}</span><small>${fmt(calcIngredients(item.ings))} kcal</small></div>`).join('')}</div><div class="dayplan-actions"><button class="btn small add-day-plan" data-plan="${i}"><i class="fa-solid fa-plus"></i> Añadir menú a hoy</button><button class="btn secondary small edit-day-plan" data-plan="${i}">Modificar</button><button class="btn secondary small delete-day-plan" data-plan="${i}">Eliminar</button></div></article>`}).join('');
+ host.querySelectorAll('.add-day-plan').forEach(button=>button.onclick=()=>{const plan=dayMenuPlans[Number(button.dataset.plan)];plan.items.forEach(item=>state.selected.push({name:item.name,meal:item.meal,kcal:calcIngredients(item.ings),ings:item.ings}));save();updateTotals();toast('Menú completo añadido al registro diario')});
+ host.querySelectorAll('.edit-day-plan').forEach(button=>button.onclick=()=>loadDayMenu(Number(button.dataset.plan)));
+ host.querySelectorAll('.delete-day-plan').forEach(button=>button.onclick=()=>{const i=Number(button.dataset.plan);if(confirm('¿Eliminar este menú?')){dayMenuPlans.splice(i,1);state.dayMenus=dayMenuPlans;save();renderDayPlans();if(editingMenuIndex===i)resetMenuEditor();toast('Menú eliminado')}});
+}
+function mealLabel(key){return key==='pre'?'Preentreno':key[0].toUpperCase()+key.slice(1)}
+function nutritionPer100(name){
+ const n=(name||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ // Valores orientativos por 100 g/ml. En productos de marca prevalece siempre la etiqueta.
+ if(/creatina/.test(n))return {p:0,c:0,f:0};
+ if(/aceite|mantequilla/.test(n))return {p:0,c:0,f:100};
+ if(/almendra|nuez|cacahuete|frutos secos|crema de cacahuete/.test(n))return {p:20,c:18,f:54};
+ if(/pechuga de pollo|pollo/.test(n))return {p:23,c:0,f:2.5};
+ if(/pavo/.test(n))return {p:22,c:1,f:2};
+ if(/lomo|solomillo de cerdo|solomillo cerdo|cerdo/.test(n))return {p:22,c:0,f:7};
+ if(/ternera|vacuno|carne picada|hamburguesa/.test(n))return {p:21,c:0,f:8};
+ if(/jamon serrano/.test(n))return {p:30,c:0,f:14};
+ if(/jamon cocido|fiambre/.test(n))return {p:18,c:2,f:4};
+ if(/atun/.test(n))return {p:25,c:0,f:1};
+ if(/salmon/.test(n))return {p:20,c:0,f:13};
+ if(/merluza|bacalao|pescado/.test(n))return {p:18,c:0,f:1.5};
+ if(/huevo/.test(n))return {p:13,c:1,f:10};
+ if(/arroz en seco|arroz seco|arroz$/.test(n))return {p:7,c:78,f:1};
+ if(/arroz cocido/.test(n))return {p:2.7,c:28,f:0.3};
+ if(/pasta|lasana/.test(n))return {p:13,c:72,f:2};
+ if(/avena/.test(n))return {p:13,c:60,f:7};
+ if(/pan|bagel|base pizza|pan rallado|cracker|crackers|tortilla trigo|tortitas arroz/.test(n))return {p:9,c:49,f:3.5};
+ if(/patata|boniato/.test(n))return {p:2,c:20,f:0.2};
+ if(/granola/.test(n))return {p:10,c:64,f:15};
+ if(/muesli/.test(n))return {p:10,c:65,f:7};
+ if(/cereal|barrita/.test(n))return /proteica|proteico/.test(n)?{p:30,c:35,f:10}:{p:7,c:78,f:5};
+ if(/leche/.test(n))return {p:3.4,c:4.8,f:1.6};
+ if(/yogur alto en proteina|yogur proteico|yogurt alto en proteina|skyr|pudding proteico|bebida lactea proteica|batido proteico/.test(n))return {p:10,c:5,f:1.5};
+ if(/yogur griego|yogurt griego/.test(n))return {p:7,c:4,f:5};
+ if(/yogur|yogurt/.test(n))return {p:4,c:5,f:3};
+ if(/queso fresco batido|requeson|queso fresco/.test(n))return {p:9,c:4,f:3};
+ if(/parmesano/.test(n))return {p:35,c:4,f:29};
+ if(/mozzarella/.test(n))return {p:22,c:2,f:17};
+ if(/queso/.test(n))return {p:25,c:2,f:25};
+ if(/miel/.test(n))return {p:0,c:82,f:0};
+ if(/azucar/.test(n))return {p:0,c:100,f:0};
+ if(/platano/.test(n))return {p:1.1,c:23,f:0.3};
+ if(/naranja/.test(n))return {p:0.9,c:12,f:0.1};
+ if(/fresa/.test(n))return {p:0.7,c:8,f:0.3};
+ if(/pasas/.test(n))return {p:3,c:79,f:0.5};
+ if(/tomate/.test(n))return {p:1.5,c:4,f:0.2};
+ if(/cacao/.test(n))return {p:20,c:14,f:14};
+ if(/nata ligera/.test(n))return {p:3,c:4,f:10};
+ if(/mayonesa/.test(n))return {p:1,c:1,f:75};
+ if(/crema cacao/.test(n))return {p:5,c:58,f:32};
+ if(/canela/.test(n))return {p:4,c:81,f:1};
+ if(/agua/.test(n))return {p:0,c:0,f:0};
+ return {p:0,c:0,f:0};
+}
+function ingredientMacros(ing){
+ if(Array.isArray(ing)&&ing.length>=6)return {p:num(ing[3]),c:num(ing[4]),f:num(ing[5])};
+ return nutritionPer100(ing?.[0]||'');
+}
+function macroTotalsForItems(items){
+ const total={kcal:0,p:0,c:0,f:0,grams:0};
+ items.forEach(item=>(item.ings||[]).forEach(ing=>{const g=num(ing[1]),k=num(ing[2]),m=ingredientMacros(ing);total.grams+=g;total.kcal+=g*k/100;total.p+=g*m.p/100;total.c+=g*m.c/100;total.f+=g*m.f/100}));
+ return total;
+}
+function renderMenuEditorTotals(){
+ const rows=$$('.menu-row');
+ // Un desplegable vacío tiene value=""; Number("") devuelve 0 y seleccionaba
+ // accidentalmente el primer alimento. Ignoramos expresamente las filas vacías.
+ const items=rows.map(row=>{
+  const value=row.querySelector('.menu-choice')?.value;
+  if(value===undefined||value===null||value.trim()==='')return null;
+  const idx=Number(value);
+  return Number.isInteger(idx)?(menuEditorChoices[idx]||null):null;
+ }).filter(Boolean);
+ const t=macroTotalsForItems(items),host=$('#menuEditorTotals');if(!host)return;
+ host.innerHTML=`<strong>${fmt(t.kcal)} kcal</strong><span>Proteínas: ${Math.round(t.p)} g · Grasas: ${Math.round(t.f)} g · Carbohidratos: ${Math.round(t.c)} g</span><small>Peso total de ingredientes: ${fmt(t.grams)} g · Estimaciones salvo datos copiados de etiqueta</small>`;
+}
+function addMenuRow(item=null, category=null){
+ const row=document.createElement('div');row.className='menu-row';
+ if(!menuEditorChoices.length)menuEditorChoices=menuMealOptions();
+ const slot=item?(item.meal||category||'comida'):(category||'suplementos');
+ if(item&&!menuEditorChoices.some(o=>o.name===item.name&&o.meal===slot))menuEditorChoices.push({...item,meal:slot});
+ const options=menuEditorChoices.map((o,i)=>({...o,index:i})).filter(o=>o.meal===slot);
+ row.dataset.meal=slot;
+ const removable=slot==='suplementos';
+ row.innerHTML=`<span class="menu-slot">${mealLabel(slot)}</span><select class="foodinput menu-choice" aria-label="Comida para ${mealLabel(slot)}"><option value="">${item?'Selecciona una opción…':'Selecciona una comida…'}</option>${options.map(o=>`<option value="${o.index}">${o.name} (${calcIngredients(o.ings)} kcal)</option>`).join('')}</select>${removable?'<button class="btn secondary small remove-menu-row" type="button">Quitar</button>':''}`;
+ $('#menuRows').append(row);
+ if(item){const idx=options.find(o=>o.name===item.name);if(idx)row.querySelector('.menu-choice').value=idx.index;}
+ row.querySelector('.menu-choice').addEventListener('change',renderMenuEditorTotals);
+ const remove=row.querySelector('.remove-menu-row');if(remove)remove.onclick=()=>{row.remove();renderMenuEditorTotals()};renderMenuEditorTotals();
+}
+function resetMenuEditor(){
+ editingMenuIndex=null;menuEditorChoices=menuMealOptions();$('#menuName').value='';$('#menuRows').innerHTML='';
+ $('#menuEditRestriction').classList.add('hidden');$('#addMenuRowLabel').textContent='Añadir suplemento';
+ ['pre','desayuno','comida','merienda','cena'].forEach(slot=>addMenuRow(null,slot));
+ $('#saveDayMenu').textContent='Guardar menú';$('#cancelDayMenu').classList.add('hidden');renderMenuEditorTotals();
+}
+function loadDayMenu(i){editingMenuIndex=i;menuEditorChoices=menuMealOptions();const plan=dayMenuPlans[i];$('#menuName').value=plan.name;$('#menuRows').innerHTML='';
+ const fixed=['pre','desayuno','comida','merienda','cena'];
+ fixed.forEach(slot=>{const item=plan.items.find(x=>x.meal===slot);addMenuRow(item||null,slot)});
+ plan.items.filter(item=>!fixed.includes(item.meal)).forEach(item=>addMenuRow(item,'suplementos'));
+ $('#menuEditRestriction').classList.remove('hidden');$('#addMenuRowLabel').textContent='Añadir suplemento';$('#saveDayMenu').textContent='Guardar cambios';$('#cancelDayMenu').classList.remove('hidden');renderMenuEditorTotals();$('#menuEditor').scrollIntoView({behavior:'smooth',block:'center'})}
+$('#addMenuRow').onclick=()=>addMenuRow(null,'suplementos');$('#cancelDayMenu').onclick=resetMenuEditor;
+$('#saveDayMenu').onclick=()=>{
+ const name=$('#menuName').value.trim(),opts=menuEditorChoices;
+ const items=$$('.menu-row').map(row=>{const choice=row.querySelector('.menu-choice').value;if(choice==='')return null;const o=opts[Number(choice)];if(!o)return null;return {...o,meal:row.dataset.meal}}).filter(Boolean);
+ if(!name||!items.length){toast('Pon un nombre y añade al menos una comida o suplemento');return}
+ const plan={name,items};if(editingMenuIndex===null)dayMenuPlans.push(plan);else dayMenuPlans[editingMenuIndex]=plan;
+ state.dayMenus=dayMenuPlans;save();renderDayPlans();resetMenuEditor();toast('Menú guardado correctamente')
+};
+
+const mealKeys=['pre','desayuno','comida','merienda','cena','suplementos'];let activeMeal='pre';
 function calcIngredients(ings){return Math.round(ings.reduce((s,a)=>s+a[1]*a[2]/100,0))}
 function mealKcal(o){return calcIngredients(Array.isArray(o)?o[2]:o.ings)}
-function renderMeals(){let m=meals[activeMeal];$('#mealTitle').textContent=m.title;$('#mealDescription').textContent=m.desc;let opts=m.options.map((o,i)=>({name:o[0],img:o[1],ings:o[2],custom:false,id:activeMeal+'-'+i}));state.custom.filter(x=>x.meal===activeMeal).forEach((o,i)=>opts.push({...o,custom:true,id:'custom-'+i}));$('#mealCount').textContent=opts.length+' opciones';$('#mealGrid').innerHTML=opts.map(o=>{let kcal=o.custom?o.kcal:mealKcal(o);return `<article class="card meal"><img src="${photo[o.img]||photo.chicken}" alt="${o.name}" loading="lazy"><div class="mealbody"><span class="tag">${o.custom?'MI RECETA':'OPCIÓN'}</span><h3>${o.name}</h3><div class="mealmeta"><span>${fmt(kcal)} kcal</span><span>${o.ings.length} ingredientes</span></div><div class="ingredients">${o.ings.map(x=>`${x[0]} · ${x[1]} g/ml`).join('<br>')}</div><div class="mealactions"><button class="btn small addmeal" data-id="${o.id}"><i class="fa-solid fa-plus"></i> Añadir hoy</button>${o.custom?`<button class="btn secondary small delmeal" data-id="${o.id}">Borrar</button>`:''}</div></div></article>`}).join('');$$('.addmeal').forEach(b=>b.onclick=()=>{let o=opts.find(x=>x.id===b.dataset.id);state.selected.push({name:o.name,kcal:o.custom?o.kcal:mealKcal(o),meal:activeMeal,ings:o.ings});save();updateTotals();toast('Comida añadida al día')});$$('.delmeal').forEach(b=>b.onclick=()=>{let ix=Number(b.dataset.id.split('-')[1]);let customs=state.custom.filter(x=>x.meal===activeMeal);let target=customs[ix];state.custom=state.custom.filter(x=>x!==target);save();renderMeals();toast('Receta eliminada')})}
+let editingMealRef=null;
+function renderMeals(){
+ const m=meals[activeMeal];$('#mealTitle').textContent=m.title;$('#mealDescription').textContent=m.desc;
+ let opts=[];
+ mealKeys.forEach(key=>meals[key].options.forEach((o,i)=>{
+  const id='preset-'+key+'-'+i,override=state.mealOverrides[id];
+  if(state.deletedMeals.includes(id))return;
+  const value=override||{name:o[0],img:o[1],ings:o[2],meal:key};
+  if((value.meal||key)===activeMeal)opts.push({...value,custom:false,id,sourceKey:key,sourceIndex:i});
+ }));
+ (state.custom||[]).forEach((o,i)=>{if(o.meal===activeMeal)opts.push({...o,custom:true,id:'custom-'+i,customIndex:i})});
+ $('#mealCount').textContent=opts.length+' opciones';
+ $('#mealGrid').innerHTML=opts.map(o=>{let kcal=mealKcal(o),mt=macroTotalsForItems([o]);return `<article class="card meal"><img src="${photo[o.img]||photo.chicken}" alt="${o.name}" loading="lazy"><div class="mealbody"><span class="tag">${o.custom?'MI RECETA':'OPCIÓN'}</span><h3>${o.name}</h3><div class="mealmeta"><span>${fmt(kcal)} kcal</span><span>${o.ings.length} ingredientes</span></div><div class="smallmuted">P ${Math.round(mt.p)} g · G ${Math.round(mt.f)} g · C ${Math.round(mt.c)} g</div><div class="ingredients">${o.ings.map(x=>`${x[0]} · ${x[1]} g/ml`).join('<br>')}</div><div class="mealactions"><button class="btn small addmeal" data-id="${o.id}"><i class="fa-solid fa-plus"></i> Añadir hoy</button><button class="btn secondary small editmeal" data-id="${o.id}">Modificar</button><button class="btn secondary small delmeal" data-id="${o.id}">Eliminar</button></div></div></article>`}).join('');
+ $$('.addmeal').forEach(b=>b.onclick=()=>{let o=opts.find(x=>x.id===b.dataset.id);state.selected.push({name:o.name,kcal:mealKcal(o),meal:activeMeal,ings:o.ings});save();updateTotals();toast('Comida añadida al día')});
+ $$('.editmeal').forEach(b=>b.onclick=()=>{const o=opts.find(x=>x.id===b.dataset.id);loadMealEditor(o);});
+ $$('.delmeal').forEach(b=>b.onclick=()=>{const o=opts.find(x=>x.id===b.dataset.id);if(!confirm('¿Eliminar esta comida de las opciones?'))return;if(o.custom){state.custom.splice(o.customIndex,1)}else{state.deletedMeals.push(o.id);delete state.mealOverrides[o.id]}save();renderMeals();toast('Comida eliminada')});
+}
+function loadMealEditor(o){
+ editingMealRef=o.custom?{type:'custom',index:o.customIndex}:{type:'preset',id:o.id};
+ $('#customMealName').value=o.name;$('#customMealCategory').value=o.meal||activeMeal;$('#ingredientRows').innerHTML='';o.ings.forEach(x=>addIngredientRow(x[0],x[1],x[2],x.length>=6?x[3]:null,x.length>=6?x[4]:null,x.length>=6?x[5]:null));
+ $('#saveCustomMeal').textContent='Guardar cambios';$('#cancelMealEdit').classList.remove('hidden');$('#customMealName').scrollIntoView({behavior:'smooth',block:'center'});calcCustom();
+}
+function resetMealEditor(){editingMealRef=null;$('#customMealName').value='';$('#customMealCategory').value='comida';$('#ingredientRows').innerHTML='';$('#saveCustomMeal').textContent='Guardar comida';$('#cancelMealEdit').classList.add('hidden');calcCustom()}
 $$('[data-meal]').forEach(b=>b.onclick=()=>{activeMeal=b.dataset.meal;$$('[data-meal]').forEach(x=>x.classList.toggle('active',x===b));renderMeals()});
-function updateTotals(){let today=state.selected.reduce((s,x)=>s+x.kcal,0);let kcalGoal=num($('#calorieGoal').value)||state.goal||2500;$('#todayCalories').textContent=fmt(today);$('#calorieProgress').style.width=Math.min(100,today/kcalGoal*100)+'%';$('#todayProtein').textContent=Math.round(today*.18/4)+' g';$('#todayFat').textContent=Math.round(today*.25/9)+' g';$('#todayCarbs').textContent=Math.round(today*.57/4)+' g';$('#goalInline').textContent=fmt(kcalGoal);let list=$('#selectedList');if(list)list.innerHTML=state.selected.map((x,i)=>`<span class="selectedchip">${x.name} · ${fmt(x.kcal)} kcal <button data-remove="${i}" aria-label="Quitar">×</button></span>`).join('')}
+function updateTotals(){let today=state.selected.reduce((s,x)=>s+num(x.kcal),0),mt=macroTotalsForItems(state.selected);let kcalGoal=num($('#calorieGoal').value)||state.goal||2500;$('#todayCalories').textContent=fmt(today);$('#calorieProgress').style.width=Math.min(100,today/kcalGoal*100)+'%';$('#todayProtein').textContent=Math.round(mt.p)+' g';$('#todayFat').textContent=Math.round(mt.f)+' g';$('#todayCarbs').textContent=Math.round(mt.c)+' g';$('#goalInline').textContent=fmt(kcalGoal);let list=$('#selectedList');if(list)list.innerHTML=state.selected.map((x,i)=>`<span class="selectedchip">${x.name} · ${fmt(x.kcal)} kcal <button data-remove="${i}" aria-label="Quitar">×</button></span>`).join('')}
 $('#selectedList').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(!b)return;state.selected.splice(+b.dataset.remove,1);save();updateTotals()});
-$('#resetDay').onclick=()=>{if(confirm('¿Reiniciar el registro de comidas de hoy?')){state.selected=[];save();updateTotals();toast('Registro diario reiniciado')}};
-function addIngredientRow(name='',grams='',kcal=''){let d=document.createElement('div');d.className='ingredientrow';d.innerHTML=`<input class="foodinput ingname" placeholder="Ingrediente" value="${name.replace(/"/g,'&quot;')}"><input class="foodinput inggrams" type="number" min="0" placeholder="g/ml" value="${grams}"><input class="foodinput ingkcal" type="number" min="0" placeholder="kcal/100g" value="${kcal}"><button class="btn secondary small removeing" type="button">×</button>`;$('#ingredientRows').append(d);d.querySelectorAll('input').forEach(x=>x.oninput=calcCustom);d.querySelector('.removeing').onclick=()=>{d.remove();calcCustom()}}
-function calcCustom(){let total=0;$$('.ingredientrow').forEach(r=>total+=num(r.querySelector('.inggrams').value)*num(r.querySelector('.ingkcal').value)/100);$('#customTotal').textContent=fmt(total)+' kcal';return Math.round(total)}
-$('#addIngredient').onclick=()=>addIngredientRow();
-addIngredientRow('creatina',30,400);addIngredientRow('Leche',200,46);
-$('#saveCustomMeal').onclick=()=>{let ings=$$('.ingredientrow').map(r=>[r.querySelector('.ingname').value||'Ingrediente',num(r.querySelector('.inggrams').value),num(r.querySelector('.ingkcal').value)]).filter(x=>x[1]>0);if(!$('#customMealName').value.trim()||!ings.length){toast('Añade un nombre e ingredientes');return}let meal=activeMeal;state.custom.push({name:$('#customMealName').value.trim(),meal,ings,kcal:calcIngredients(ings),img:'chicken'});save();$('#customMealName').value='';$('#ingredientRows').innerHTML='';addIngredientRow();renderMeals();toast('Receta guardada en '+meals[meal].title)};
+$('#resetDay').addEventListener('click',()=>$('#resetDayConfirm').classList.remove('hidden'));
+$('#cancelResetDay').addEventListener('click',()=>$('#resetDayConfirm').classList.add('hidden'));
+$('#confirmResetDay').addEventListener('click',()=>{state.selected=[];save();updateTotals();$('#resetDayConfirm').classList.add('hidden');toast('Registro diario reiniciado')});
+function addIngredientRow(name='',grams='',kcal='',protein=null,carbs=null,fat=null){
+ let d=document.createElement('div');d.className='ingredientrow';
+ const guessed=nutritionPer100(name||'');
+ const p=protein===null||protein===''?guessed.p:protein,c=carbs===null||carbs===''?guessed.c:carbs,f=fat===null||fat===''?guessed.f:fat;
+ const safe=String(name).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+ d.innerHTML=`<input class="foodinput ingname" placeholder="Ingrediente" title="Nombre del alimento" value="${safe}"><input class="foodinput inggrams" type="number" min="0" step="0.1" placeholder="g/ml" title="Cantidad en gramos o mililitros" value="${grams}"><input class="foodinput ingkcal" type="number" min="0" step="0.1" placeholder="kcal/100g" title="Calorías por 100 g/ml" value="${kcal}"><input class="foodinput ingprotein" type="number" min="0" step="0.1" placeholder="g/100g" title="Proteínas por 100 g/ml" value="${p}"><input class="foodinput ingcarbs" type="number" min="0" step="0.1" placeholder="g/100g" title="Hidratos por 100 g/ml" value="${c}"><input class="foodinput ingfat" type="number" min="0" step="0.1" placeholder="g/100g" title="Grasas por 100 g/ml" value="${f}"><button class="btn secondary small removeing" type="button" aria-label="Eliminar ingrediente">×</button>`;
+ $('#ingredientRows').append(d);
+ d.querySelectorAll('input').forEach(x=>x.oninput=calcCustom);
+ d.querySelector('.ingname').addEventListener('change',()=>{const nm=d.querySelector('.ingname').value.trim(),saved=state.foodLibrary.find(x=>x.name.toLowerCase()===nm.toLowerCase()),m=saved||nutritionPer100(nm);if(saved){d.querySelector('.ingkcal').value=saved.kcal;d.querySelector('.ingprotein').value=saved.p;d.querySelector('.ingcarbs').value=saved.c;d.querySelector('.ingfat').value=saved.f}else{d.querySelector('.ingprotein').value=m.p;d.querySelector('.ingcarbs').value=m.c;d.querySelector('.ingfat').value=m.f}calcCustom()});
+ d.querySelector('.removeing').onclick=()=>{d.remove();calcCustom()};calcCustom();
+}
+
+function calcCustom(){
+ let total=0,p=0,c=0,f=0;
+ $$('.ingredientrow').forEach(r=>{const g=num(r.querySelector('.inggrams').value);total+=g*num(r.querySelector('.ingkcal').value)/100;p+=g*num(r.querySelector('.ingprotein').value)/100;c+=g*num(r.querySelector('.ingcarbs').value)/100;f+=g*num(r.querySelector('.ingfat').value)/100});
+ $('#customTotal').textContent=fmt(total)+' kcal';const summary=$('#customMacroTotal');if(summary)summary.textContent=`Proteínas: ${Math.round(p)} g · Grasas: ${Math.round(f)} g · Carbohidratos: ${Math.round(c)} g`;
+ return Math.round(total)
+}
+
+const consumCatalog=[{"cat":"Lácteos y proteínas","name":"Yogur griego natural","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Yogur griego azucarado","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Yogures altos en proteína","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Skyr natural","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Skyr de sabores","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Yogur natural","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Yogur de stracciatella","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Yogur de chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Queso mozzarella","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🧀","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Queso rallado","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🧀","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Queso en lonchas","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🧀","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Queso semicurado","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🧀","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Queso curado","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🧀","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Leche semidesnatada","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥛","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Batidos de leche y cacao","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥛","url":"https://tienda.consum.es/es"},{"cat":"Lácteos y proteínas","name":"Bebidas lácteas con proteínas","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥛","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Pechuga de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍗","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Contramuslos de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍗","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Muslos de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍗","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Solomillo de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍗","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Pechuga de pavo fresca","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍗","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Filetes de pavo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍗","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Carne picada de ternera","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥩","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Carne picada mixta","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥩","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Hamburguesas de ternera","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥩","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Hamburguesas de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍗","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Solomillo de cerdo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥩","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Lomo de cerdo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥩","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Chuletas de cerdo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥩","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Ternera para guisar","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥩","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Filetes de ternera","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥩","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Jamón serrano","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥓","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Lomo embuchado","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥩","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Chorizo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥓","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Salchichón","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥓","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Fuet","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥓","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Bacon","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥓","url":"https://tienda.consum.es/es"},{"cat":"Carnes, embutidos y huevos","name":"Huevos tamaño L","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥚","url":"https://tienda.consum.es/es"},{"cat":"Pescados y conservas","name":"Atún al natural","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🐟","url":"https://tienda.consum.es/es"},{"cat":"Pescados y conservas","name":"Atún en aceite de oliva","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🐟","url":"https://tienda.consum.es/es"},{"cat":"Pescados y conservas","name":"Gambas peladas","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍤","url":"https://tienda.consum.es/es"},{"cat":"Pescados y conservas","name":"Sepia","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🦑","url":"https://tienda.consum.es/es"},{"cat":"Pescados y conservas","name":"Calamares","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🦑","url":"https://tienda.consum.es/es"},{"cat":"Pescados y conservas","name":"Pulpo cocido","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🐙","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Arroz Especial Paella D.O. Valencia","brand":"LA FALLERA","g":1000,"kcal":351,"p":6.8,"c":78,"f":1.1,"emoji":"🍚","img":"https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7001746_001.jpg?t=20240316091501","labelImg":"https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7001746_003.jpg?t=20240316091501","pack":"Paquete 1 kg · Código Consum 7001746","verified":true,"url":"https://tienda.consum.es/es/p/arroz-especial-paella-do-valencia-paquete/7001746"},{"cat":"Arroz, pasta y carbohidratos","name":"Arroz largo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍚","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Macarrones","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍝","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Espaguetis","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍝","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Tallarines","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍜","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Harina de avena","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🌾","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Cereales de maíz","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Cereales de chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Pan de molde blanco","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍞","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Pan de hamburguesa","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍞","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Pan de pita","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍞","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Tortillas de trigo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🌯","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Patatas","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥔","url":"https://tienda.consum.es/es"},{"cat":"Arroz, pasta y carbohidratos","name":"Boniato","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍠","url":"https://tienda.consum.es/es"},{"cat":"Frutos secos y grasas saludables","name":"Crema de cacahuete","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥜","url":"https://tienda.consum.es/es"},{"cat":"Frutos secos y grasas saludables","name":"Crema de almendras","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🌰","url":"https://tienda.consum.es/es"},{"cat":"Frutos secos y grasas saludables","name":"Cacahuetes tostados","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥜","url":"https://tienda.consum.es/es"},{"cat":"Frutos secos y grasas saludables","name":"Almendras","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🌰","url":"https://tienda.consum.es/es"},{"cat":"Frutos secos y grasas saludables","name":"Pistachos","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥜","url":"https://tienda.consum.es/es"},{"cat":"Frutos secos y grasas saludables","name":"Aceite de oliva","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🫒","url":"https://tienda.consum.es/es"},{"cat":"Frutos secos y grasas saludables","name":"Aguacate","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥑","url":"https://tienda.consum.es/es"},{"cat":"Frutas","name":"Plátanos","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍌","url":"https://tienda.consum.es/es"},{"cat":"Frutas","name":"Manzanas","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍎","url":"https://tienda.consum.es/es"},{"cat":"Frutas","name":"Peras","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍐","url":"https://tienda.consum.es/es"},{"cat":"Frutas","name":"Naranjas (para exprimir)","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍊","url":"https://tienda.consum.es/es"},{"cat":"Frutas","name":"Mandarinas","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍊","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Galletas María","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍪","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Galletas Digestive","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍪","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Galletas de avena","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍪","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Galletas con chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍪","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Bizcochos","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍰","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Magdalenas","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🧁","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Croissants","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥐","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Donuts","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍩","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Tortitas de arroz","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍚","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Tortitas de maíz","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍘","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Barritas de cereales","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Barritas de avena","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍫","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Barritas proteicas","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍫","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Crepes preparados","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥞","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Cereales rellenos de chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥣","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Mermelada","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍓","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Miel","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍯","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Crema de cacao","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍫","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Cacao soluble","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍫","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Chocolate negro","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍫","url":"https://tienda.consum.es/es"},{"cat":"Desayunos y meriendas","name":"Chocolate con leche","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥛","url":"https://tienda.consum.es/es"},{"cat":"Ingredientes para recetas caseras","name":"Harina de trigo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🌾","url":"https://tienda.consum.es/es"},{"cat":"Ingredientes para recetas caseras","name":"Queso fresco batido","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🧀","url":"https://tienda.consum.es/es"},{"cat":"Ingredientes para recetas caseras","name":"Cacao puro en polvo","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍫","url":"https://tienda.consum.es/es"},{"cat":"Ingredientes para recetas caseras","name":"Levadura química","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🧁","url":"https://tienda.consum.es/es"},{"cat":"Ingredientes para recetas caseras","name":"Canela","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🟤","url":"https://tienda.consum.es/es"},{"cat":"Ingredientes para recetas caseras","name":"Esencia de vainilla","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍦","url":"https://tienda.consum.es/es"},{"cat":"Suplementos seleccionados","name":"Proteína whey","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥤","url":"https://tienda.consum.es/es"},{"cat":"Suplementos seleccionados","name":"Proteína whey sabor chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍫","url":"https://tienda.consum.es/es"},{"cat":"Suplementos seleccionados","name":"Proteína whey sabor vainilla","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🍦","url":"https://tienda.consum.es/es"},{"cat":"Suplementos seleccionados","name":"Proteína whey sabor fresa","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥤","url":"https://tienda.consum.es/es"},{"cat":"Suplementos seleccionados","name":"Creatina monohidrato","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"💪","url":"https://tienda.consum.es/es"},{"cat":"Suplementos seleccionados","name":"Batidos de proteínas preparados","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🥤","url":"https://tienda.consum.es/es"},{"cat":"Suplementos seleccionados","name":"Avena instantánea","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"🌾","url":"https://tienda.consum.es/es"}]
+// Productos adicionales solicitados para completar literalmente la selección del usuario.
+consumCatalog.push(
+ {cat:"Lácteos y proteínas",name:"Yogur griego",brand:"Consultar marcas en Consum",g:null,kcal:0,p:0,c:0,f:0,emoji:"🥣",url:"https://tienda.consum.es/es"},
+ {cat:"Lácteos y proteínas",name:"Leche",brand:"Consultar marcas en Consum",g:null,kcal:0,p:0,c:0,f:0,emoji:"🥛",url:"https://tienda.consum.es/es"},
+ {cat:"Carnes, embutidos y huevos",name:"Huevos",brand:"Consultar marcas en Consum",g:null,kcal:0,p:0,c:0,f:0,emoji:"🥚",url:"https://tienda.consum.es/es"},
+ {cat:"Desayunos y meriendas",name:"Barritas de proteínas",brand:"Consultar marcas en Consum",g:null,kcal:0,p:0,c:0,f:0,emoji:"🍫",url:"https://tienda.consum.es/es"}
+);
+// Variantes concretas encontradas en la tienda online oficial de Consum (zona 46410).
+// Las imágenes usan los SKU oficiales; no se rellenan macros hasta poder leer la etiqueta de esa referencia.
+const consumVerifiedListings=[
+ {cat:'Lácteos y proteínas',name:'Yogur griego natural CONSUM 1 kg',brand:'CONSUM',g:1000,emoji:'🥣',sku:'7463904',pack:'Tarrina 1 kg · SKU 7463904',url:'https://tienda.consum.es/es/p/yogur-griego-natural/7463904',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7463904_001.jpg',labelImg:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7463904_002.jpg'},
+ {cat:'Lácteos y proteínas',name:'Yogur griego natural LA FAGEDA 4 × 125 g',brand:'LA FAGEDA',g:500,emoji:'🥣',sku:'7430544',pack:'Pack 4 × 125 g · SKU 7430544',url:'https://tienda.consum.es/es/p/yogur-griego-natural/7430544',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7430544_001.jpg'},
+ {cat:'Lácteos y proteínas',name:'Yogur griego natural DANONE 4 × 110 g',brand:'DANONE',g:440,emoji:'🥣',sku:'7443963',pack:'Pack 4 × 110 g · SKU 7443963',url:'https://tienda.consum.es/es/p/yogur-griego-natural/7443963',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7443963_001.jpg'},
+ {cat:'Lácteos y proteínas',name:'Yogur griego stracciatella DANONE 4 × 110 g',brand:'DANONE',g:440,emoji:'🥣',sku:'7443968',pack:'Pack 4 × 110 g · SKU 7443968',url:'https://tienda.consum.es/es/p/yogur-griego-stracciatella/7443968',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7443968_001.jpg'},
+ {cat:'Lácteos y proteínas',name:'Leche semidesnatada CONSUM 1,5 L',brand:'CONSUM',g:1500,emoji:'🥛',sku:'7344781',pack:'Botella 1,5 L · SKU 7344781',url:'https://tienda.consum.es/es/p/leche-semidesnatada-botella/7344781',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7344781_001.jpg',labelImg:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7344781_002.jpg'},
+ {cat:'Lácteos y proteínas',name:'Leche semidesnatada ASTURIANA 1 L',brand:'ASTURIANA',g:1000,emoji:'🥛',sku:'735399',pack:'Brik 1 L · SKU 735399',url:'https://tienda.consum.es/es/p/leche-semidesnatada-brik/735399',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/735399_001.jpg'},
+ {cat:'Lácteos y proteínas',name:'Leche semidesnatada PASCUAL 1 L',brand:'PASCUAL',g:1000,emoji:'🥛',sku:'12542',pack:'Brik 1 L · SKU 12542',url:'https://tienda.consum.es/es/p/leche-semidesnatada-brik/12542',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/12542_001.jpg'},
+ {cat:'Arroz, pasta y carbohidratos',name:'Arroz largo CONSUM 1 kg',brand:'CONSUM',g:1000,emoji:'🍚',sku:'7022754',pack:'Paquete 1 kg · SKU 7022754',url:'https://tienda.consum.es/es/p/arroz-largo-1-kg/7022754',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7022754_001.jpg'},
+ {cat:'Arroz, pasta y carbohidratos',name:'Arroz redondo extra CONSUM 1 kg',brand:'CONSUM',g:1000,emoji:'🍚',sku:'7022762',pack:'Paquete 1 kg · SKU 7022762',url:'https://tienda.consum.es/es/p/arroz-redondo-extra-origen-espana-1-kg/7022762',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7022762_001.jpg'},
+ {cat:'Carnes, embutidos y huevos',name:'Pechuga de pavo fileteada CONSUM',brand:'CONSUM',g:null,emoji:'🍗',sku:'5848916',pack:'Producto fresco al peso · SKU 5848916',url:'https://tienda.consum.es/es/p/pechuga-de-pavo-fileteada/5848916',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/5848916_001.jpg'},
+ {cat:'Carnes, embutidos y huevos',name:'Contramuslos de pollo deshuesados CONSUM',brand:'CONSUM',g:null,emoji:'🍗',sku:'5948997',pack:'Bandeja / peso variable · SKU 5948997',url:'https://tienda.consum.es/es/p/contramuslos-de-pollo-deshuesados/5948997',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/5948997_001.jpg'},
+ {cat:'Desayunos y meriendas',name:'Cereales Choco Krispies KELLOGG’S 420 g',brand:'KELLOGG’S',g:420,emoji:'🥣',sku:'7328235',pack:'Caja 420 g · SKU 7328235',url:'https://tienda.consum.es/es/p/cereales-choco-krispies-420-gr/7328235',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7328235_001.jpg'},
+ {cat:'Desayunos y meriendas',name:'Cacao instantáneo COLA CAO 375 g',brand:'COLA CAO',g:375,emoji:'🍫',sku:'3287273',pack:'Paquete 375 g · SKU 3287273',url:'https://tienda.consum.es/es/p/cacao-instantaneo-turbo-375-gr/3287273',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/3287273_001.jpg'},
+ {cat:'Desayunos y meriendas',name:'Galletas Tosta Rica CUÉTARA 760 g',brand:'CUÉTARA',g:760,emoji:'🍪',sku:'7417376',pack:'Paquete 760 g · SKU 7417376',url:'https://tienda.consum.es/es/p/galleta-tosta-rica-760-gr/7417376',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7417376_001.jpg'}
+].map(x=>({...x,kcal:null,p:null,c:null,f:null,verified:false,official:true}));
+consumCatalog.push(...consumVerifiedListings);
+const catalogCategories=[...new Set(consumCatalog.map(x=>x.cat))];
+function renderCatalog(){
+ const host=$('#catalogGroups');if(!host)return;
+ const count=$('#catalogCount');if(count)count.textContent=consumCatalog.length+' referencias';
+ const q=($('#catalogSearch')?.value||'').trim().toLocaleLowerCase('es');
+ const cat=$('#catalogCategory')?.value||'';
+ const list=consumCatalog.filter(x=>(!cat||x.cat===cat)&&(!q||(x.name+' '+x.brand+' '+x.cat).toLocaleLowerCase('es').includes(q)));
+ const groups=catalogCategories.map(c=>({name:c,items:list.filter(x=>x.cat===c)})).filter(g=>g.items.length);
+ host.innerHTML=groups.length?groups.map(g=>`<section><h3 class="catalog-category-title">${g.name}</h3><div class="catalog-grid">${g.items.map(x=>{
+  const idx=consumCatalog.indexOf(x);
+  const photo=x.img?`<a href="${x.url}" target="_blank" rel="noopener"><img src="${x.img}" alt="Envase ${x.name}" loading="lazy"></a>`:`<span class="catalog-emoji">${x.emoji||'🥗'}</span>`;
+  const macros=x.verified?`<div class="catalog-macros"><span><b>${x.kcal}</b> kcal</span><span><b>${x.p} g</b> proteína</span><span><b>${x.c} g</b> hidratos</span><span><b>${x.f} g</b> grasas</span></div>`:`<div class="catalog-macros"><span><b>—</b> kcal</span><span><b>—</b> proteína</span><span><b>—</b> hidratos</span><span><b>—</b> grasas</span></div>`;
+  return `<article class="catalog-item"><div class="catalog-photo">${photo}</div><div class="catalog-body"><div class="catalog-brand">${x.brand||'Producto Consum'}</div><h4>${x.name}</h4><div class="catalog-pack">${x.pack||'Marca, variedad y formato: confirmar en Consum'}</div>${macros}<div class="catalog-status">${x.verified?'Valores por 100 g según la etiqueta fotografiada en Consum.':(x.official?'Producto y envase localizados en la tienda oficial. Macros pendientes de verificar en la etiqueta.':'Referencia de búsqueda: falta confirmar SKU, envase y etiqueta.')}</div><details class="catalog-edit"><summary>Editar valores nutricionales por 100 g/ml</summary><div class="catalog-edit-grid"><label>kcal<input type="number" min="0" step="0.1" class="foodinput cat-kcal" value="${x.kcal||0}"></label><label>Proteínas (g)<input type="number" min="0" step="0.1" class="foodinput cat-p" value="${x.p||0}"></label><label>Hidratos (g)<input type="number" min="0" step="0.1" class="foodinput cat-c" value="${x.c||0}"></label><label>Grasas (g)<input type="number" min="0" step="0.1" class="foodinput cat-f" value="${x.f||0}"></label></div><button class="btn secondary small catalog-save" type="button" data-index="${idx}">Guardar valores del ingrediente</button></details><div class="catalog-actions"><button class="btn small catalog-add" type="button" data-index="${idx}">${x.verified?'Añadir con macros':(x.official?'Añadir producto (macros pendientes)':'Añadir para completar etiqueta')}</button>${x.url?`<a href="${x.url}" target="_blank" rel="noopener">Abrir tienda Consum</a>`:''}${x.labelImg?`<a href="${x.labelImg}" target="_blank" rel="noopener">Ver etiqueta</a>`:''}</div></div></article>`;
+ }).join('')}</div></section>`).join(''):'<p class="smallmuted">No hay ingredientes que coincidan con la búsqueda.</p>';
+}
+function initCatalog(){
+ const select=$('#catalogCategory');if(select)select.innerHTML='<option value="">Todas las categorías</option>'+catalogCategories.map(c=>`<option value="${c}">${c}</option>`).join('');
+ $('#catalogSearch')?.addEventListener('input',renderCatalog);select?.addEventListener('change',renderCatalog);
+ $('#catalogGroups')?.addEventListener('click',e=>{
+  const saveBtn=e.target.closest('.catalog-save');
+  if(saveBtn){const card=saveBtn.closest('.catalog-item'),x=consumCatalog[Number(saveBtn.dataset.index)];if(!x||!card)return;x.kcal=Number(card.querySelector('.cat-kcal').value)||0;x.p=Number(card.querySelector('.cat-p').value)||0;x.c=Number(card.querySelector('.cat-c').value)||0;x.f=Number(card.querySelector('.cat-f').value)||0;x.verified=true;const existing=state.foodLibrary.find(f=>f.name.toLowerCase()===x.name.toLowerCase());const food={name:x.name,kcal:x.kcal,p:x.p,c:x.c,f:x.f,category:x.cat,brand:x.brand,source:x.url||'',estimated:false,needsLabel:false};if(existing)Object.assign(existing,food);else state.foodLibrary.push(food);save();renderSavedFoodOptions();renderCatalog();toast('Valores del ingrediente actualizados');return}
+  const b=e.target.closest('.catalog-add');if(!b)return;
+  const x=consumCatalog[Number(b.dataset.index)];if(!x)return;
+  const existing=state.foodLibrary.find(f=>f.name.toLowerCase()===x.name.toLowerCase());
+  const food={name:x.name,kcal:x.verified?x.kcal:0,p:x.verified?x.p:0,c:x.verified?x.c:0,f:x.verified?x.f:0,category:x.cat,brand:x.brand,source:x.url||'',estimated:false,needsLabel:!x.verified};
+  if(existing)Object.assign(existing,food);else state.foodLibrary.push(food);
+  save();renderSavedFoodOptions();addIngredientRow(food.name,'',0,0,0,0);
+  toast(x.verified?'Producto añadido con valores de etiqueta por 100 g':'Añadido sin macros: completa los datos de la etiqueta para calcularlo bien');
+ });
+ renderCatalog();
+}
+initCatalog();
+function getAvailableSavedFoods(){
+ const byName=new Map();
+ state.foodLibrary.forEach((f,i)=>byName.set(String(f.name||'').toLocaleLowerCase('es'),{f,source:'lib',index:i}));
+ consumCatalog.forEach((x,i)=>{
+  const key=String(x.name||'').toLocaleLowerCase('es');
+  if(!byName.has(key))byName.set(key,{f:{name:x.name,kcal:Number(x.kcal)||0,p:Number(x.p)||0,c:Number(x.c)||0,f:Number(x.f)||0,category:x.cat||'Otros',brand:x.brand||'',source:x.url||'',needsLabel:!x.verified},source:'cat',index:i});
+ });
+ return [...byName.values()];
+}
+function renderSavedFoodOptions(){
+ const catSel=$('#savedFoodCategory'),select=$('#savedFoodSelect');if(!select||!catSel)return;
+ const currentCat=catSel.value,currentFood=select.value,all=getAvailableSavedFoods();
+ const cats=[...new Set(all.map(x=>x.f.category||'Otros'))].sort((a,b)=>a.localeCompare(b,'es'));
+ catSel.innerHTML='<option value="">Todos los tipos</option>'+cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+ if(cats.includes(currentCat))catSel.value=currentCat;
+ const list=all.filter(x=>!catSel.value||(x.f.category||'Otros')===catSel.value);
+ select.innerHTML='<option value="">Selecciona un alimento…</option>'+list.map(({f,source,index})=>`<option value="${source}:${index}">${f.name} · ${fmt(f.kcal)} kcal/100g</option>`).join('');
+ if([...select.options].some(o=>o.value===currentFood))select.value=currentFood;
+}
+$('#savedFoodCategory').addEventListener('change',renderSavedFoodOptions);
+$('#savedFoodSelect').addEventListener('change',()=>{
+ const value=$('#savedFoodSelect').value;if(!value)return;
+ const [source,indexText]=value.split(':'),index=Number(indexText);
+ let f;
+ if(source==='lib')f=state.foodLibrary[index];
+ else if(source==='cat'){
+  const x=consumCatalog[index];if(!x)return;
+  f={name:x.name,kcal:Number(x.kcal)||0,p:Number(x.p)||0,c:Number(x.c)||0,f:Number(x.f)||0,category:x.cat||'Otros',brand:x.brand||'',source:x.url||'',needsLabel:!x.verified};
+  const existing=state.foodLibrary.findIndex(y=>String(y.name).toLocaleLowerCase('es')===String(f.name).toLocaleLowerCase('es'));
+  if(existing>=0){state.foodLibrary[existing]={...state.foodLibrary[existing],...f};f=state.foodLibrary[existing]}
+  else {state.foodLibrary.push(f);f=state.foodLibrary[state.foodLibrary.length-1]}
+  save();renderSavedFoodOptions();
+ }else return;
+ if(!f)return;
+ addIngredientRow(f.name,'',f.kcal,f.p,f.c,f.f);
+ $('#savedFoodSelect').value='';
+});
+renderSavedFoodOptions();
+$('#saveCustomMeal').onclick=()=>{let ings=$$('.ingredientrow').map(r=>[r.querySelector('.ingname').value||'Ingrediente',num(r.querySelector('.inggrams').value),num(r.querySelector('.ingkcal').value),num(r.querySelector('.ingprotein').value),num(r.querySelector('.ingcarbs').value),num(r.querySelector('.ingfat').value)]).filter(x=>x[1]>0);if(!$('#customMealName').value.trim()||!ings.length){toast('Añade un nombre e ingredientes');return}let meal=$('#customMealCategory').value,record={name:$('#customMealName').value.trim(),meal,ings,kcal:calcIngredients(ings),img:'chicken'};const wasEditing=!!editingMealRef;if(editingMealRef){if(editingMealRef.type==='custom'){state.custom[editingMealRef.index]=record}else{state.mealOverrides[editingMealRef.id]=record;state.deletedMeals=state.deletedMeals.filter(x=>x!==editingMealRef.id)}}else state.custom.push(record);save();activeMeal=meal;$$('[data-meal]').forEach(x=>x.classList.toggle('active',x.dataset.meal===meal));resetMealEditor();renderMeals();toast(wasEditing?'Comida modificada':'Comida guardada en '+meals[meal].title)};
+$('#cancelMealEdit').onclick=resetMealEditor;
 const days=[
-{name:'LUNES',focus:'Espalda + bíceps',items:[['Jalón al pecho','3 × 8-12','https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=500&q=80'],['Remo con pecho apoyado','3 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Remo sentado en polea','2 × 10-12','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Pullover en polea','2 × 12-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Curl con barra EZ','3 × 8-12','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Curl martillo','2 × 10-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80']]},
-{name:'MARTES',focus:'Pecho + hombros + tríceps',items:[['Press banca','3 × 6-10','https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=500&q=80'],['Press inclinado con mancuernas','3 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Aperturas en polea','2 × 12-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Press militar','2 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Elevaciones laterales','3 × 12-20','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Tríceps en polea','3 × 10-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80']]},
-{name:'MIÉRCOLES',focus:'Piernas + abdominales',items:[['Sentadilla','3 × 6-10','https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=500&q=80'],['Prensa','3 × 10-12','https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=500&q=80'],['Peso muerto rumano','3 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Curl femoral','3 × 10-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Gemelos','3 × 12-20','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Abdominales','3 series','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80']]},
-{name:'JUEVES',focus:'Espalda + pecho + bíceps',items:[['Dominadas asistidas o libres','3 × 6-10','https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=500&q=80'],['Remo con mancuerna','3 × 8-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Jalón agarre neutro','2 × 10-12','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Press inclinado','3 × 8-12','https://images.unsplash.com/photo-1534368270820-9de3d8053204?w=500&q=80'],['Aperturas en máquina','2 × 12-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Curl predicador','3 × 10-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Curl en polea','2 × 12-15','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80']]},
-{name:'VIERNES',focus:'Hombros + brazos + antebrazo',items:[['Elevaciones laterales','3 × 12-20','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Pájaros / deltoide posterior','3 × 12-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80'],['Curl martillo','3 × 10-12','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Curl inverso con barra EZ','2 × 12-15','https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&q=80'],['Curl de muñeca','2 × 15-20','https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&q=80'],['Extensión de tríceps en polea','3 × 10-15','https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&q=80']]}
+{name:'LUNES',focus:'Bíceps + espalda + antebrazo',groups:[
+ {label:'Bíceps',items:[['Curl con barra EZ','3 × 8-12'],['Curl martillo','2 × 10-12']]},
+ {label:'Espalda',items:[['Jalón al pecho','3 × 6-10'],['Remo con pecho apoyado','3 × 8-12'],['Remo sentado en polea','2 × 10-12']]},
+ {label:'Antebrazo',items:[['Curl inverso con barra EZ','2 × 10-15'],['Curl de muñeca','2 × 12-15']]}
+]},
+{name:'MARTES',focus:'Pecho + hombros + tríceps',groups:[
+ {label:'Pecho',items:[['Press banca','3 × 6-10'],['Press inclinado con mancuernas','3 × 8-12'],['Aperturas en polea','2 × 12-15']]},
+ {label:'Hombros',items:[['Elevaciones laterales','3 × 12-20']]},
+ {label:'Tríceps',items:[['Tríceps en polea','3 × 10-15']]}
+]},
+{name:'MIÉRCOLES',focus:'Piernas + abdominales · único día de piernas',groups:[
+ {label:'Piernas',items:[['Sentadilla','3 × 6-10'],['Prensa','3 × 10-12'],['Peso muerto rumano','3 × 8-12'],['Curl femoral','3 × 10-15'],['Gemelos','3 × 12-20']]},
+ {label:'Abdominales',items:[['Abdominales','3 series']]}
+]},
+{name:'JUEVES',focus:'Bíceps + espalda + antebrazo',groups:[
+ {label:'Bíceps',items:[['Curl predicador','3 × 8-12'],['Curl en polea','2 × 12-15']]},
+ {label:'Espalda',items:[['Dominadas asistidas o libres','3 × 6-10'],['Remo con mancuerna','3 × 8-12'],['Jalón agarre neutro','2 × 10-12']]},
+ {label:'Antebrazo',items:[['Curl de muñeca inverso','2 × 12-15'],['Curl inverso con barra EZ','2 × 10-15']]}
+]},
+{name:'VIERNES',focus:'Pecho + hombros + tríceps',groups:[
+ {label:'Pecho',items:[['Press inclinado','3 × 8-12'],['Aperturas en máquina','2 × 12-15']]},
+ {label:'Hombros',items:[['Press militar','2 × 8-12'],['Elevaciones laterales','2 × 12-20'],['Pájaros / deltoide posterior','2 × 12-15']]},
+ {label:'Tríceps',items:[['Extensión de tríceps en polea','3 × 10-15']]}
+]}
 ];
 function muscleInfo(exercise){
  const n=exercise.toLowerCase();
@@ -882,7 +1721,8 @@ Object.assign(exerciseReferences,{
  'press inclinado':{page:'https://kardiodigital.com/es/exercises/incline-barbell-bench-press/',title:'Press inclinado'},
  'pájaros / deltoide posterior':{page:'https://kardiodigital.com/es/exercises/cable-rear-delt-fly/',title:'Pájaros / deltoide posterior'},
  'curl inverso con barra ez':{page:'https://kardiodigital.com/es/exercises/ez-curl/',title:'Curl inverso con barra EZ'},
- 'curl de muñeca':{page:'https://kardiodigital.com/es/exercises/',title:'Curl de muñeca'}
+ 'curl de muñeca':{page:'https://kardiodigital.com/es/exercises/',title:'Curl de muñeca'},
+ 'curl de muñeca inverso':{page:'https://kardiodigital.com/es/exercises/',title:'Curl de muñeca inverso'}
 });
 
 const noExactReference=new Set([
@@ -905,7 +1745,7 @@ function referenceVisual(ref,name){
  const page=`<a class="kardio-link" href="${pageUrl}" target="_blank" rel="noopener noreferrer">Ver ejercicio en KARDIO ↗</a>`;
  return `<div class="reference-visual">${image}<div class="reference-caption"><small class="image-credit">Demostración visual individual</small>${page}</div></div>`;
 }
-$('#exerciseGrid').innerHTML=days.map(d=>`<article class="card daycard"><div class="dayhead"><div><span class="eyebrow">${d.name}</span><h3>${d.focus}</h3></div><i class="fa-solid fa-dumbbell" style="color:var(--gold)"></i></div>${d.items.map(x=>{const m=muscleInfo(x[0]),v=visualForExercise(x[0]);return `<div class="exercise"><div class="exercise-info"><strong>${x[0]}</strong><span class="sets">${x[1]}</span><span class="exercise-machine">${v.machine}</span></div>${referenceVisual(v,x[0])}<div class="reference-muscles"><div class="muscle-figure">${miniBody(m.view,m.key)}</div><div class="muscle-copy"><strong>${m.label}</strong><small class="secondary-muscles">También trabaja: ${m.secondary}</small></div></div></div>`}).join('')}</article>`).join('');
+$('#exerciseGrid').innerHTML=days.map(d=>`<article class="card daycard"><div class="dayhead"><div><span class="eyebrow">${d.name}</span><h3>${d.focus}</h3></div><i class="fa-solid fa-dumbbell" style="color:var(--gold)"></i></div>${d.groups.map(g=>`<section class="exercise-group"><h4 class="exercise-group-title">${g.label}</h4><div class="exercise-group-grid">${g.items.map(x=>{const m=muscleInfo(x[0]),v=visualForExercise(x[0]);return `<div class="exercise"><div class="exercise-info"><strong>${x[0]}</strong><span class="sets">${x[1]}</span><span class="exercise-machine">${v.machine}</span></div>${referenceVisual(v,x[0])}<div class="reference-muscles"><div class="muscle-figure">${miniBody(m.view,m.key)}</div><div class="muscle-copy"><strong>${m.label}</strong><small class="secondary-muscles">También trabaja: ${m.secondary}</small></div></div></div>`}).join('')}</div></section>`).join('')}</article>`).join('');
 
 // Fuente de imágenes: MarvinNazari/exercise-images (CC0 1.0, uso y redistribución permitidos).
 // Cada ejercicio carga sus propias dos poses; si no existe coincidencia clara, no se reutiliza otra imagen.
@@ -937,7 +1777,8 @@ const exerciseAliases={
  'curl en polea':['cable biceps curl','cable curl','standing biceps cable curl'],
  'pájaros / deltoide posterior':['reverse fly','rear delt fly','bent over reverse fly','reverse flyes','reverse machine flyes','cable rear delt fly','dumbbell lying rear lateral raise'],
  'curl inverso con barra ez':['ez bar reverse curl','reverse ez bar curl','reverse curl','reverse barbell curl','standing dumbbell reverse curl'],
- 'curl de muñeca':['wrist curl','barbell wrist curl','palms up barbell wrist curl over a bench','palms down wrist curl over a bench','palms up dumbbell wrist curl over a bench','palms down dumbbell wrist curl over a bench'],
+ 'curl de muñeca':['wrist curl','barbell wrist curl','palms up barbell wrist curl over a bench','palms up dumbbell wrist curl over a bench'],
+ 'curl de muñeca inverso':['reverse wrist curl','palms down wrist curl over a bench','palms down dumbbell wrist curl over a bench'],
  'extensión de tríceps en polea':['triceps pushdown','cable triceps pushdown','tricep pushdown','cable tricep pushdown','triceps pushdown cable','triceps pushdown straight bar','triceps pushdown with straight bar','cable triceps extension','cable one arm tricep extension','triceps pushdown rope attachment','triceps pushdown - rope attachment','triceps pushdown - v bar attachment','tricep cable pushdown']
 };
 const normExercise=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -977,11 +1818,19 @@ async function loadExerciseIllustrations(){
 }
 loadExerciseIllustrations();
 
+const nutritionSubnav=$('#nutritionSubnav');
+if(nutritionSubnav){
+ nutritionSubnav.querySelectorAll('[data-nutrition-panel]').forEach(button=>button.addEventListener('click',()=>{
+  const target=button.dataset.nutritionPanel;
+  nutritionSubnav.querySelectorAll('[data-nutrition-panel]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});
+  $$('.nutrition-panel').forEach(panel=>{const active=panel.id==='nutritionPanel-'+target;panel.classList.toggle('active',active);panel.hidden=!active});
+ }));
+}
 $$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$$('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
 // Asistente IA: la clave de OpenAI permanece en el servidor, nunca en este HTML.
 const CHAT_API_URL='/api/chat';
-function chatContext(){return {profile:state.profile,calories:num($('#calorieGoal').value)||state.goal,macros:{protein:$('#proteinGoal').textContent,fat:$('#fatGoal').textContent,carbs:$('#carbGoal').textContent},weightHistory:state.weights,mealsToday:state.selected.map(x=>({name:x.name,kcal:x.kcal,meal:x.meal})),customRecipes:state.custom.map(x=>({name:x.name,meal:x.meal,kcal:x.kcal})),routine:'Lunes espalda+bíceps; martes pecho+hombros+tríceps; miércoles piernas+abdominales; jueves espalda+pecho+bíceps; viernes hombros+brazos+antebrazo.'}}
-function updateChatContext(){let c=$('#chatCalories');if(!c)return;let p=state.profile||{};$('#chatWeight').textContent=(p.weight||0)+' kg';$('#chatTarget').textContent=(p.targetWeight||60)+' kg';c.textContent=fmt(num($('#calorieGoal')?.value)||state.goal||2500);$('#chatProtein').textContent=$('#proteinGoal')?.textContent||'—'}
+function chatContext(){return {profile:state.profile,calories:num($('#calorieGoal').value)||state.goal,macros:{protein:$('#proteinGoal').textContent,fat:$('#fatGoal').textContent,carbs:$('#carbGoal').textContent},weightHistory:state.weights,mealsToday:state.selected.map(x=>({name:x.name,kcal:x.kcal,meal:x.meal})),customRecipes:state.custom.map(x=>({name:x.name,meal:x.meal,kcal:x.kcal})),routine:'Lunes y jueves: bíceps, espalda y antebrazo; martes y viernes: pecho, hombros y tríceps; miércoles: piernas y abdominales (único día de piernas). Espalda, pecho y bíceps reciben dos estímulos semanales; antebrazo tiene trabajo directo dos días.'}}
+function updateChatContext(){let c=$('#chatCalories');if(!c)return;let p=state.profile||{};$('#chatWeight').textContent=(p.weight||0)+' kg';$('#chatTarget').textContent=(p.targetWeight||65.2)+' kg';c.textContent=fmt(num($('#calorieGoal')?.value)||state.goal||2500);$('#chatProtein').textContent=$('#proteinGoal')?.textContent||'—'}
 function addChatMessage(role,content,actions=[]){let wrap=document.createElement('div');wrap.className='chatmsg '+(role==='user'?'user':'bot');wrap.textContent=content;$('#chatMessages').append(wrap);actions.forEach(a=>{let box=document.createElement('div');box.className='actionproposal';let label=a.type==='set_calories'?`Cambiar calorías a ${a.value} kcal`:a.type==='set_target_weight'?`Cambiar peso objetivo a ${a.value} kg`:a.type==='set_weight'?`Actualizar peso actual a ${a.value} kg`:'';if(label){box.append(document.createTextNode('Propuesta: '+label));let b=document.createElement('button');b.className='btn small';b.textContent='Aplicar cambio';b.onclick=()=>{if(!confirm('¿Quieres aplicar este cambio a MI PROGRESO?'))return;if(a.type==='set_calories'){$('#calorieGoal').value=a.value;updateMacros()}else if(a.type==='set_target_weight'){$('#profileTargetWeight').value=a.value;saveProfile()}else if(a.type==='set_weight'){$('#profileWeight').value=a.value;saveProfile()}box.innerHTML='Cambio aplicado correctamente.';updateChatContext()};box.append(document.createElement('br'),b);$('#chatMessages').append(box)}});$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight}
 function renderChatHistory(){let el=$('#chatMessages');el.innerHTML='';if(!state.chatHistory.length)addChatMessage('assistant','¡Buenas! Soy tu asistente de MI PROGRESO. Puedo ayudarte a ajustar tus objetivos, calorías, macros y rutina. ¿Qué quieres cambiar?');else state.chatHistory.forEach(m=>addChatMessage(m.role,m.content,m.actions||[]))}
 async function sendChat(text){if(!text.trim())return;let history=state.chatHistory;history.push({role:'user',content:text});addChatMessage('user',text);$('#chatInput').value='';$('#chatSend').disabled=true;$('#chatStatus').textContent='Pensando…';save();try{let r=await fetch(CHAT_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:history.slice(-16),context:chatContext()})});let data=await r.json();if(!r.ok)throw new Error(data.error||'No se pudo conectar');let answer=data.reply||'No he recibido una respuesta.';let actions=Array.isArray(data.actions)?data.actions:[];history.push({role:'assistant',content:answer,actions});addChatMessage('assistant',answer,actions);save();$('#chatStatus').textContent='Conectado · Tus datos siguen guardados en este navegador.'}catch(e){history.pop();addChatMessage('assistant','No he podido conectar con la IA. '+(e.message||'Comprueba que el servidor esté iniciado y que la clave API esté configurada.')+'\n\nSi abriste el HTML haciendo doble clic, inicia el servidor y entra desde http://localhost:3000.');$('#chatStatus').textContent='Sin conexión · revisa el archivo LEEME.'}finally{$('#chatSend').disabled=false}}
@@ -989,6 +1838,6 @@ $('#chatForm').addEventListener('submit',e=>{e.preventDefault();sendChat($('#cha
 $$('[data-prompt]').forEach(b=>b.onclick=()=>sendChat(b.dataset.prompt));
 $('#clearChat').onclick=()=>{if(confirm('¿Borrar toda la conversación guardada?')){state.chatHistory=[];save();renderChatHistory()}};
 renderChatHistory();
-initProfile();renderChart();updateMacros();renderMeals();
+initProfile();renderChart();updateMacros();renderMeals();renderDayPlans();resetMenuEditor();
 </script>
 </body></html>
