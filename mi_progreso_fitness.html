@@ -1644,48 +1644,44 @@ const days=[
 function muscleInfo(exercise){
  const n=exercise.toLowerCase();
  if(/jalón|dominadas/.test(n))return {key:'lats',label:'Dorsales',secondary:'Bíceps · redondo mayor',view:'back'};
- if(/remo/.test(n))return {key:'upperback',label:'Espalda media',secondary:'Dorsales · romboides · bíceps',view:'back'};
+ if(/remo/.test(n))return {key:'upperback',label:'Espalda media (trapecio y romboides)',secondary:'Dorsales · deltoide posterior · bíceps',view:'back'};
  if(/pullover/.test(n))return {key:'lats',label:'Dorsales',secondary:'Redondo mayor · pecho',view:'back'};
- if(/curl con barra|curl martillo|curl predicador|curl en polea/.test(n))return {key:'biceps',label:'Bíceps',secondary:/martillo/.test(n)?'Braquial · braquiorradial':'Braquial',view:'front'};
+ if(/curl de muñeca inverso/.test(n))return {key:'forearms',label:'Extensores del antebrazo',secondary:'Braquiorradial · estabilizadores de muñeca',view:'back'};
+ if(/curl de muñeca/.test(n))return {key:'forearms',label:'Flexores del antebrazo',secondary:'Flexores de los dedos · estabilizadores de muñeca',view:'front'};
+ if(/curl martillo/.test(n))return {key:'forearms',label:'Braquiorradial',secondary:'Braquial · bíceps braquial',view:'front'};
+ if(/curl inverso/.test(n))return {key:'forearms',label:'Braquiorradial y extensores',secondary:'Braquial · bíceps braquial',view:'front'};
+ if(/antebrazo/.test(n))return {key:'forearms',label:'Antebrazos',secondary:'Flexores y extensores de muñeca',view:'front'};
+ if(/curl con barra|curl predicador|curl en polea/.test(n))return {key:'biceps',label:'Bíceps',secondary:'Braquial · braquiorradial',view:'front'};
  if(/press banca|press inclinado|aperturas/.test(n))return {key:'chest',label:'Pectorales',secondary:'Deltoide anterior · tríceps',view:'front'};
  if(/press militar|elevaciones laterales/.test(n))return {key:'shoulders',label:'Deltoides',secondary:/laterales/.test(n)?'Porción lateral':'Deltoide anterior · tríceps',view:'front'};
- if(/tríceps|extension/.test(n))return {key:'triceps',label:'Tríceps',secondary:'Deltoide posterior',view:'back'};
+ if(/tríceps|extension/.test(n))return {key:'triceps',label:'Tríceps',secondary:'Cabezas larga, lateral y medial · ancóneo',view:'back'};
  if(/sentadilla|prensa/.test(n))return {key:'quads',label:'Cuádriceps',secondary:'Glúteos · aductores',view:'front'};
  if(/rumano|curl femoral/.test(n))return {key:'hamstrings',label:'Isquiotibiales',secondary:'Glúteos · erectores espinales',view:'back'};
  if(/gemelos/.test(n))return {key:'calves',label:'Gemelos',secondary:'Sóleo',view:'back'};
  if(/abdominales/.test(n))return {key:'abs',label:'Abdominales',secondary:'Recto abdominal · oblicuos',view:'front'};
  if(/pájaros/.test(n))return {key:'rearDelts',label:'Deltoide posterior',secondary:'Trapecio · romboides',view:'back'};
- if(/inverso|muñeca/.test(n))return {key:'forearms',label:'Antebrazos',secondary:'Braquiorradial · flexores/extensores',view:'front'};
+ if(/hip thrust|puente de gl[uú]teo|patada de gl[uú]teo/.test(n))return {key:'glutes',label:'Glúteos',secondary:'Isquiotibiales · core',view:'back'};
  return {key:'shoulders',label:'Músculos principales',secondary:'Músculos estabilizadores',view:'front'};
 }
 function miniBody(view,key){
- const front=view==='front';
- const overlays={
- chest:front?'<path d="M42 37Q51 29 60 38L58 50Q50 54 44 48Z M60 38Q69 29 78 37L76 48Q69 54 62 50Z"/>':'',
- biceps:front?'<ellipse cx="36" cy="48" rx="5" ry="11"/><ellipse cx="84" cy="48" rx="5" ry="11"/>':'',
- shoulders:'<ellipse cx="38" cy="34" rx="8" ry="7"/><ellipse cx="82" cy="34" rx="8" ry="7"/>',
- triceps:!front?'<ellipse cx="36" cy="47" rx="5" ry="12"/><ellipse cx="84" cy="47" rx="5" ry="12"/>':'',
- lats:!front?'<path d="M45 38L58 43L55 66L43 58Z M75 38L62 43L65 66L77 58Z"/>':'',
- upperback:!front?'<path d="M48 31Q60 26 72 31L69 45L60 51L51 45Z M44 49L54 47L52 64L43 59Z M76 49L66 47L68 64L77 59Z"/>':'',
- quads:front?'<path d="M47 83L58 84L56 111L48 112Z M62 84L73 83L72 112L64 111Z"/>':'',
- hamstrings:!front?'<path d="M47 83L58 84L56 111L48 112Z M62 84L73 83L72 112L64 111Z"/>':'',
- calves:'<ellipse cx="50" cy="124" rx="5" ry="10"/><ellipse cx="70" cy="124" rx="5" ry="10"/>',
- abs:front?'<path d="M55 43L65 43L66 69L54 69Z M53 48L67 48M53 56L67 56M53 64L67 64" stroke="#ff6b67" stroke-width="2" fill="none"/>':'',
- rearDelts:!front?'<ellipse cx="38" cy="35" rx="8" ry="7"/><ellipse cx="82" cy="35" rx="8" ry="7"/>':'',
- forearms:front?'<path d="M31 47L39 48L34 76L28 74Z M81 48L89 47L92 74L86 76Z"/>':''
+ const files={
+  chest:'chest.webp',shoulders:'shoulders.webp',biceps:'biceps.webp',
+  triceps:'triceps.webp',lats:'lats.webp',upperback:'upperback.webp',
+  quads:'quads.webp',hamstrings:'hamstrings.webp',calves:'calves.webp',
+  abs:'abs.webp',rearDelts:'rearDelts.webp',forearms:'forearms.webp',
+  glutes:'glutes.webp'
  };
- return `<svg viewBox="0 0 120 145" class="muscle-svg" role="img" aria-label="${front?'Vista frontal':'Vista posterior'}: músculos resaltados en rojo">
- <g fill="#4a4b4d" stroke="#aaa" stroke-width="1.2" stroke-linejoin="round">
- <circle cx="60" cy="15" r="10"/><path d="M49 27Q60 23 71 27L80 35L76 73L70 82L50 82L44 73L40 35Z"/>
- <path d="M43 32L33 36L25 73L30 76L40 51L48 42Z M77 32L87 36L95 73L90 76L80 51L72 42Z"/>
- <path d="M49 79L71 79L74 113L68 116L63 91L61 116L55 116L52 91L46 116Z"/>
- <path d="M52 113L58 113L56 137L50 137Z M64 113L70 113L72 137L66 137Z"/>
- </g>
- <g fill="#ff514d" stroke="#ff8c82" stroke-width=".8">${overlays[key]||''}</g>
- <path d="M60 28V80" stroke="#d5d5d5" opacity=".16" stroke-dasharray="2 3"/>
- </svg>`;
+ const file=files[key]||files.shoulders;
+ const labels={
+  chest:'pectorales',shoulders:'deltoides',biceps:'bíceps',triceps:'tríceps',
+  lats:'dorsales',upperback:'trapecio y romboides',quads:'cuádriceps',
+  hamstrings:'isquiotibiales',calves:'gemelos',abs:'abdominales',
+  rearDelts:'deltoides posteriores',forearms:'antebrazos',glutes:'glúteos'
+ };
+ const alt=`Ilustración anatómica 3D con ${labels[key]||'músculos principales'} resaltados en rojo`;
+ return `<img src="./assets/muscles/${file}" class="muscle-svg muscle-anatomy-img" alt="${alt}" loading="lazy">`;
 }
-function muscleVisual(info){return `<div class="muscle-visual"><div class="muscle-figure">${miniBody(info.view,info.key)}</div><div class="muscle-copy"><span class="muscle-kicker">MÚSCULO OBJETIVO</span><strong>${info.label}</strong><small>También trabaja: ${info.secondary}</small><span class="muscle-legend"><i></i> Zona principal en rojo</span></div></div>`}
+function muscleVisual(info){return `<div class="muscle-visual"><div class="muscle-figure">${miniBody(info.view,info.key)}</div><div class="muscle-copy"><span class="muscle-kicker">MÚSCULO OBJETIVO</span><strong>${info.label}</strong><small>${info.secondary}</small><span class="muscle-legend"><i></i> Zona principal en rojo</span></div></div>`}
 function equipmentInfo(exercise){
  const n=exercise.toLowerCase();
  if(/jalón|polea/.test(n))return {type:'cable',label:/pullover/.test(n)?'Polea alta':'Máquina de poleas',detail:/pullover/.test(n)?'Barra o cuerda':'Agarre según ejercicio'};
@@ -1813,7 +1809,7 @@ function referenceVisual(ref,name){
  const page=`<a class="kardio-link" href="${pageUrl}" target="_blank" rel="noopener noreferrer">Ver ejercicio en KARDIO ↗</a>`;
  return `<div class="reference-visual">${image}<div class="reference-caption"><small class="image-credit">Demostración visual individual</small>${page}</div></div>`;
 }
-$('#exerciseGrid').innerHTML=days.map((d,i)=>`<article class="card daycard" data-day-card="${i}" ${i===0?'':'hidden'}><div class="day-focus"><span>${d.focus}</span><i class="fa-solid fa-dumbbell" style="color:var(--gold)"></i></div>${d.groups.map(g=>`<section class="exercise-group"><h4 class="exercise-group-title">${g.label}</h4><div class="exercise-group-grid">${g.items.map(x=>{const m=muscleInfo(x[0]),v=visualForExercise(x[0]);return `<div class="exercise"><div class="exercise-machine"><span>${x[0]}</span><span class="sets">${x[1]}</span></div>${referenceVisual(v,x[0])}<div class="reference-muscles"><div class="muscle-figure">${miniBody(m.view,m.key)}</div><div class="muscle-copy"><strong>${m.label}</strong><small class="secondary-muscles">También trabaja: ${m.secondary}</small></div></div></div>`}).join('')}</div></section>`).join('')}</article>`).join('');
+$('#exerciseGrid').innerHTML=days.map((d,i)=>`<article class="card daycard" data-day-card="${i}" ${i===0?'':'hidden'}><div class="day-focus"><span>${d.focus}</span><i class="fa-solid fa-dumbbell" style="color:var(--gold)"></i></div>${d.groups.map(g=>`<section class="exercise-group"><h4 class="exercise-group-title">${g.label}</h4><div class="exercise-group-grid">${g.items.map(x=>{const m=muscleInfo(x[0]),v=visualForExercise(x[0]);return `<div class="exercise"><div class="exercise-machine"><span>${x[0]}</span><span class="sets">${x[1]}</span></div>${referenceVisual(v,x[0])}<div class="reference-muscles"><div class="muscle-figure">${miniBody(m.view,m.key)}</div><div class="muscle-copy"><strong>${m.label}</strong><small class="secondary-muscles">${m.secondary}</small></div></div></div>`}).join('')}</div></section>`).join('')}</article>`).join('');
 const exerciseDayNav=$('#exerciseDayNav');
 exerciseDayNav.innerHTML=days.map((d,i)=>`<button type="button" class="${i===0?'active':''}" data-exercise-day="${i}">${d.name.charAt(0)+d.name.slice(1).toLowerCase()}</button>`).join('');
 exerciseDayNav.addEventListener('click',e=>{const b=e.target.closest('[data-exercise-day]');if(!b)return;const idx=Number(b.dataset.exerciseDay);exerciseDayNav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#exerciseGrid [data-day-card]').forEach((card,i)=>card.hidden=i!==idx);});
@@ -1900,8 +1896,83 @@ if(nutritionSubnav){
 $$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$$('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
 // Asistente IA: la clave de OpenAI permanece en el servidor, nunca en este HTML.
 const CHAT_API_URL='/api/chat';
-function chatContext(){return {profile:state.profile,weightGainGoalPerMonth:1,calories:num($('#calorieGoal').value)||state.goal,macros:{protein:$('#proteinGoal').textContent,fat:$('#fatGoal').textContent,carbs:$('#carbGoal').textContent},weightHistory:state.weights,mealsToday:state.selected.map(x=>({name:x.name,kcal:x.kcal,meal:x.meal})),customRecipes:state.custom.map(x=>({name:x.name,meal:x.meal,kcal:x.kcal})),routine:'Lunes y jueves: bíceps, espalda y antebrazo; martes y viernes: pecho, hombros y tríceps; miércoles: piernas y abdominales (único día de piernas). Espalda, pecho y bíceps reciben dos estímulos semanales; antebrazo tiene trabajo directo dos días.'}}
+function chatContext(){
+ const normalizeName=s=>String(s||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+ const numericOrNull=v=>(v!==null&&v!==''&&v!==undefined&&Number.isFinite(Number(v)))?Number(v):null;
+ const savedFoods=Array.isArray(state.foodLibrary)?state.foodLibrary:[];
+ const foodByName=new Map();
+ // Catálogo completo: se conservan los ceros nutricionales y la calidad real de cada dato.
+ consumCatalog.forEach(x=>foodByName.set(normalizeName(x.name),{
+  name:x.name,category:x.cat||'Otros',brand:x.brand||'',
+  kcalPer100g:numericOrNull(x.kcal),proteinPer100g:numericOrNull(x.p),
+  carbsPer100g:numericOrNull(x.c),fatPer100g:numericOrNull(x.f),
+  estimated:!!x.estimated,verified:!!x.verified,
+  needsLabel:!!x.needsLabel||(!x.verified&&!x.estimated),
+  dataStatus:x.verified?'verificado':(x.estimated?'estimado':'pendiente de comprobar')
+ }));
+ savedFoods.forEach(x=>foodByName.set(normalizeName(x.name),{
+  name:x.name,category:x.category||'Otros',brand:x.brand||'',
+  kcalPer100g:numericOrNull(x.kcal),proteinPer100g:numericOrNull(x.p),
+  carbsPer100g:numericOrNull(x.c),fatPer100g:numericOrNull(x.f),
+  estimated:!!x.estimated,verified:!!x.verified,
+  needsLabel:!!x.needsLabel,
+  dataStatus:x.needsLabel?'pendiente de etiqueta':(x.estimated?'estimado':(x.verified?'verificado':'dato guardado'))
+ }));
+ const allIngredients=[...foodByName.values()];
+ function serializeIngredients(ings){
+  return (Array.isArray(ings)?ings:[]).map(row=>{
+   const name=String(row?.[0]??row?.name??'Ingrediente');
+   const grams=numericOrNull(row?.[1]??row?.grams)??0;
+   const known=foodByName.get(normalizeName(name));
+   const kcal=row?.[2]!==undefined?numericOrNull(row[2]):(known?.kcalPer100g??null);
+   const p=row?.[3]!==undefined?numericOrNull(row[3]):(known?.proteinPer100g??null);
+   const c=row?.[4]!==undefined?numericOrNull(row[4]):(known?.carbsPer100g??null);
+   const f=row?.[5]!==undefined?numericOrNull(row[5]):(known?.fatPer100g??null);
+   return {
+    name,grams,kcalPer100g:kcal,proteinPer100g:p,carbsPer100g:c,fatPer100g:f,
+    nutritionEstimated:!!known?.estimated,verified:!!known?.verified,
+    needsLabel:!!known?.needsLabel,dataStatus:known?.dataStatus||'dato introducido en receta'
+   };
+  });
+ }
+ const recipes=menuMealOptions().map(r=>({
+  name:r.name,meal:r.meal||'',
+  ingredients:serializeIngredients(r.ings||[]),
+  calories:calcIngredients(r.ings||[])
+ }));
+ const dayMenus=(Array.isArray(dayMenuPlans)?dayMenuPlans:[]).map(plan=>({
+  name:plan.name,
+  meals:(plan.items||[]).map(item=>({
+   name:item.name,meal:item.meal,
+   ingredients:serializeIngredients(item.ings||[]),
+   calories:calcIngredients(item.ings||[])
+  }))
+ }));
+ return {
+  profile:state.profile,
+  weightGainGoalPerMonth:1,
+  calories:numericOrNull($('#calorieGoal').value)||state.goal,
+  macros:{protein:$('#proteinGoal').textContent,fat:$('#fatGoal').textContent,carbs:$('#carbGoal').textContent},
+  weightHistory:state.weights,
+  mealsToday:state.selected.map(x=>({
+   name:x.name,kcal:x.kcal,meal:x.meal,
+   ingredients:serializeIngredients(x.ings||[])
+  })),
+  pantry:{count:allIngredients.length,ingredients:allIngredients},
+  savedFoods:savedFoods.map(x=>({
+   name:x.name,category:x.category||'Otros',brand:x.brand||'',
+   kcalPer100g:numericOrNull(x.kcal),proteinPer100g:numericOrNull(x.p),
+   carbsPer100g:numericOrNull(x.c),fatPer100g:numericOrNull(x.f),
+   estimated:!!x.estimated,verified:!!x.verified,needsLabel:!!x.needsLabel,
+   dataStatus:x.needsLabel?'pendiente de etiqueta':(x.estimated?'estimado':(x.verified?'verificado':'dato guardado'))
+  })),
+  recipes,dayMenus,
+  assistantInstructions:'Para recomendar una comida, selecciona alimentos por su nombre exacto de pantry.ingredients o savedFoods. Devuelve los nombres exactos y los gramos en el campo estructurado meal; no inventes alimentos ni valores nutricionales. El servidor calculará automáticamente kcal y macros usando los datos de este contexto. Respeta los ceros como valores válidos. Si un alimento no tiene algún valor nutricional, no lo sustituyas por una estimación inventada: el cálculo marcará ese dato como no disponible. Prioriza los alimentos disponibles en la despensa y adapta la composición a las calorías y macros solicitados.',
+  routine:'Lunes y jueves: bíceps, espalda y antebrazo; martes y viernes: pecho, hombros y tríceps; miércoles: piernas y abdominales (único día de piernas). Espalda, pecho y bíceps reciben dos estímulos semanales; antebrazo tiene trabajo directo dos días.'
+ };
+}
 function updateChatContext(){let c=$('#chatCalories');if(!c)return;let p=state.profile||{};$('#chatWeight').textContent=(p.weight||0)+' kg';$('#chatTarget').textContent=(p.targetWeight||68.5)+' kg';c.textContent=fmt(num($('#calorieGoal')?.value)||state.goal||2500);$('#chatProtein').textContent=$('#proteinGoal')?.textContent||'—'}
+
 function addChatMessage(role,content,actions=[]){let wrap=document.createElement('div');wrap.className='chatmsg '+(role==='user'?'user':'bot');wrap.textContent=content;$('#chatMessages').append(wrap);actions.forEach(a=>{let box=document.createElement('div');box.className='actionproposal';let label=a.type==='set_calories'?`Cambiar calorías a ${a.value} kcal`:a.type==='set_target_weight'?`Cambiar peso objetivo a ${a.value} kg`:a.type==='set_weight'?`Actualizar peso actual a ${a.value} kg`:'';if(label){box.append(document.createTextNode('Propuesta: '+label));let b=document.createElement('button');b.className='btn small';b.textContent='Aplicar cambio';b.onclick=()=>{if(!confirm('¿Quieres aplicar este cambio a MI PROGRESO?'))return;if(a.type==='set_calories'){$('#calorieGoal').value=a.value;updateMacros()}else if(a.type==='set_target_weight'){$('#profileTargetWeight').value=a.value;saveProfile()}else if(a.type==='set_weight'){$('#profileWeight').value=a.value;saveProfile()}box.innerHTML='Cambio aplicado correctamente.';updateChatContext()};box.append(document.createElement('br'),b);$('#chatMessages').append(box)}});$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight}
 function renderChatHistory(){let el=$('#chatMessages');el.innerHTML='';if(!state.chatHistory.length)addChatMessage('assistant','¡Buenas! Soy tu asistente de MI PROGRESO. Puedo ayudarte a ajustar tus objetivos, calorías, macros y rutina. ¿Qué quieres cambiar?');else state.chatHistory.forEach(m=>addChatMessage(m.role,m.content,m.actions||[]))}
 async function sendChat(text){if(!text.trim())return;let history=state.chatHistory;history.push({role:'user',content:text});addChatMessage('user',text);$('#chatInput').value='';$('#chatSend').disabled=true;$('#chatStatus').textContent='Pensando…';save();try{let r=await fetch(CHAT_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:history.slice(-16),context:chatContext()})});let data=await r.json();if(!r.ok)throw new Error(data.error||'No se pudo conectar');let answer=data.reply||'No he recibido una respuesta.';let actions=Array.isArray(data.actions)?data.actions:[];history.push({role:'assistant',content:answer,actions});addChatMessage('assistant',answer,actions);save();$('#chatStatus').textContent='Conectado · Tus datos siguen guardados en este navegador.'}catch(e){history.pop();addChatMessage('assistant','No he podido conectar con la IA. '+(e.message||'Comprueba que el servidor esté iniciado y que la clave API esté configurada.')+'\n\nSi abriste el HTML haciendo doble clic, inicia el servidor y entra desde http://localhost:3000.');$('#chatStatus').textContent='Sin conexión · revisa el archivo LEEME.'}finally{$('#chatSend').disabled=false}}
@@ -1922,4 +1993,120 @@ initProfile();renderChart();updateMacros();renderMeals();renderDayPlans();resetM
 #exerciseGrid .reference-muscles{grid-column:3 !important;grid-row:1 !important;}
 @media(max-width:850px) and (min-width:561px){#exerciseGrid .exercise{grid-template-columns:minmax(110px,145px) minmax(130px,1fr) minmax(125px,145px) !important;grid-template-rows:150px !important;}}
 @media(max-width:560px){#exerciseGrid .exercise{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;grid-template-rows:auto auto !important;}#exerciseGrid .exercise-machine{grid-column:1 !important;grid-row:1 !important;}#exerciseGrid .reference-visual{grid-column:2 !important;grid-row:1 !important;}#exerciseGrid .reference-muscles{grid-column:1 / -1 !important;grid-row:2 !important;}}
+
+/* Ilustraciones anatómicas 3D de alta resolución: sustituyen los antiguos muñecos esquemáticos. */
+#exerciseGrid .reference-muscles{
+  min-height:148px !important;
+  align-items:center !important;
+  gap:7px !important;
+  padding:7px !important;
+}
+#exerciseGrid .reference-muscles .muscle-figure{
+  width:82px !important;
+  min-width:82px !important;
+  height:132px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+  background:radial-gradient(ellipse at 50% 45%,#292723 0%,#11100e 76%) !important;
+  border:1px solid #55442a !important;
+  border-radius:10px !important;
+}
+#exerciseGrid .reference-muscles .muscle-svg.muscle-anatomy-img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  padding:2px !important;
+  border-radius:8px !important;
+}
+#exerciseGrid .reference-muscles .muscle-copy{
+  flex:1 1 0 !important;
+  min-width:0 !important;
+}
+#exerciseGrid .reference-muscles strong{
+  font-size:11px !important;
+  line-height:1.2 !important;
+}
+#exerciseGrid .reference-muscles small{
+  font-size:9px !important;
+  line-height:1.3 !important;
+}
+@media(max-width:850px){
+  #exerciseGrid .reference-muscles .muscle-figure{
+    width:78px !important;min-width:78px !important;height:124px !important;
+  }
+}
+@media(max-width:560px){
+  #exerciseGrid .reference-muscles{
+    min-height:150px !important;
+    justify-content:flex-start !important;
+  }
+  #exerciseGrid .reference-muscles .muscle-figure{
+    width:92px !important;min-width:92px !important;height:138px !important;
+  }
+  #exerciseGrid .reference-muscles .muscle-copy strong{font-size:13px !important;}
+  #exerciseGrid .reference-muscles .muscle-copy small{font-size:10px !important;}
+}
+
+
+/* Ajustes anatómicos: cada imagen corresponde al músculo indicado y conserva su proporción. */
+#exerciseGrid .reference-muscles .muscle-figure{
+  width:88px !important;min-width:88px !important;height:138px !important;
+  overflow:hidden !important;display:flex !important;align-items:center !important;
+  justify-content:center !important;background:#0b0b0b !important;
+}
+#exerciseGrid .reference-muscles .muscle-anatomy-img{
+  display:block !important;width:100% !important;height:100% !important;
+  object-fit:contain !important;object-position:center !important;padding:0 !important;
+}
+@media(max-width:560px){
+ #exerciseGrid .reference-muscles .muscle-figure{width:96px !important;min-width:96px !important;height:145px !important;}
+}
+
+</style>
+
+<style>
+/* Tarjetas de ejercicios: espacio real para que los nombres musculares no se partan ni se recorten. */
+#exerciseGrid .exercise{
+  display:grid !important;
+  grid-template-columns:minmax(135px,.85fr) minmax(145px,.95fr) minmax(210px,1.25fr) !important;
+  grid-template-rows:minmax(145px,auto) !important;
+  gap:10px !important; padding:14px !important; align-items:stretch !important;
+}
+#exerciseGrid .exercise-machine{grid-column:1 !important;grid-row:1 !important;min-width:0 !important;width:100% !important;white-space:normal !important;overflow-wrap:normal !important;word-break:normal !important;}
+#exerciseGrid .reference-visual{grid-column:2 !important;grid-row:1 !important;min-width:0 !important;width:100% !important;}
+#exerciseGrid .reference-muscles{
+  grid-column:3 !important;grid-row:1 !important;min-width:0 !important;width:100% !important;
+  display:flex !important;align-items:center !important;gap:9px !important;padding:9px !important;
+  min-height:145px !important;height:auto !important;overflow:visible !important;
+}
+#exerciseGrid .reference-muscles .muscle-figure{flex:0 0 76px !important;width:76px !important;min-width:76px !important;height:124px !important;}
+#exerciseGrid .reference-muscles .muscle-anatomy-img{width:100% !important;height:100% !important;object-fit:contain !important;}
+#exerciseGrid .reference-muscles .muscle-copy{flex:1 1 0 !important;min-width:0 !important;overflow:visible !important;}
+#exerciseGrid .reference-muscles strong{display:block !important;font-size:12px !important;line-height:1.3 !important;overflow-wrap:break-word !important;word-break:normal !important;hyphens:auto !important;}
+#exerciseGrid .reference-muscles small{display:block !important;font-size:10px !important;line-height:1.4 !important;overflow-wrap:break-word !important;word-break:normal !important;hyphens:auto !important;}
+#exerciseGrid .reference-muscles .muscle-kicker,#exerciseGrid .reference-muscles .muscle-legend{display:none !important;}
+@media(max-width:1050px) and (min-width:851px){
+ #exerciseGrid .exercise{grid-template-columns:minmax(120px,.8fr) minmax(125px,.85fr) minmax(190px,1.2fr) !important;gap:8px !important;padding:11px !important;}
+ #exerciseGrid .reference-muscles .muscle-figure{flex-basis:68px !important;width:68px !important;min-width:68px !important;height:116px !important;}
+}
+@media(max-width:850px) and (min-width:561px){
+ #exerciseGrid .exercise{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;grid-template-rows:auto auto !important;}
+ #exerciseGrid .exercise-machine{grid-column:1 !important;grid-row:1 !important;}
+ #exerciseGrid .reference-visual{grid-column:2 !important;grid-row:1 !important;}
+ #exerciseGrid .reference-muscles{grid-column:1 / -1 !important;grid-row:2 !important;min-height:130px !important;}
+ #exerciseGrid .reference-muscles .muscle-figure{flex-basis:82px !important;width:82px !important;min-width:82px !important;height:118px !important;}
+}
+@media(max-width:560px){
+ #exerciseGrid .exercise{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;grid-template-rows:auto auto !important;gap:8px !important;padding:11px !important;}
+ #exerciseGrid .exercise-machine{grid-column:1 !important;grid-row:1 !important;}
+ #exerciseGrid .reference-visual{grid-column:2 !important;grid-row:1 !important;}
+ #exerciseGrid .reference-muscles{grid-column:1 / -1 !important;grid-row:2 !important;min-height:125px !important;}
+ #exerciseGrid .reference-muscles .muscle-figure{flex-basis:76px !important;width:76px !important;min-width:76px !important;height:110px !important;}
+ #exerciseGrid .reference-muscles strong{font-size:13px !important;}
+ #exerciseGrid .reference-muscles small{font-size:11px !important;}
+}
 </style>
