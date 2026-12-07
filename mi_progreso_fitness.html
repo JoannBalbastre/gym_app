@@ -1017,22 +1017,22 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
   <div class="grid nutritiontop">
     <div class="card">
       <h2><i class="fa-solid fa-bullseye" style="color:var(--green)"></i> Objetivo diario</h2>
-      <div class="field"><label>Calorías objetivo (kcal)</label><input id="calorieGoal" type="number" min="1000" max="6000" step="50" value="2500"></div>
+      <div class="field"><label>Calorías objetivo (kcal)</label><input id="calorieGoal" type="number" min="1000" max="6000" step="50" value="2540"></div>
       <div class="macrogrid macro-goals">
-        <div class="macro"><small>Proteínas objetivo</small><div class="macro-value"><strong id="proteinGoal">115 g</strong><button class="macro-pencil" type="button" data-edit-macro="protein" aria-label="Editar objetivo de proteínas" title="Editar proteínas"><i class="fa-solid fa-pencil"></i></button></div></div>
-        <div class="macro"><small>Grasas objetivo</small><div class="macro-value"><strong id="fatGoal">70 g</strong><button class="macro-pencil" type="button" data-edit-macro="fat" aria-label="Editar objetivo de grasas" title="Editar grasas"><i class="fa-solid fa-pencil"></i></button></div></div>
-        <div class="macro"><small>Carbohidratos objetivo</small><div class="macro-value"><strong id="carbGoal">350 g</strong><button class="macro-pencil" type="button" data-edit-macro="carbs" aria-label="Editar objetivo de carbohidratos" title="Editar carbohidratos"><i class="fa-solid fa-pencil"></i></button></div></div>
+        <div class="macro"><small>Proteínas objetivo</small><div class="macro-value"><strong id="proteinGoal">125 g</strong><button class="macro-pencil" type="button" data-edit-macro="protein" aria-label="Editar objetivo de proteínas" title="Editar proteínas"><i class="fa-solid fa-pencil"></i></button></div></div>
+        <div class="macro"><small>Grasas objetivo</small><div class="macro-value"><strong id="fatGoal">80 g</strong><button class="macro-pencil" type="button" data-edit-macro="fat" aria-label="Editar objetivo de grasas" title="Editar grasas"><i class="fa-solid fa-pencil"></i></button></div></div>
+        <div class="macro"><small>Carbohidratos objetivo</small><div class="macro-value"><strong id="carbGoal">330 g</strong><button class="macro-pencil" type="button" data-edit-macro="carbs" aria-label="Editar objetivo de carbohidratos" title="Editar carbohidratos"><i class="fa-solid fa-pencil"></i></button></div></div>
       </div>
       <div id="macroEditPanel" class="macro-edit-panel hidden" aria-live="polite">
         <div><strong id="macroEditTitle">Editar objetivo</strong><p class="smallmuted" style="margin:4px 0 0">Introduce el nuevo objetivo diario en gramos.</p></div>
         <div class="macro-edit-controls"><input id="macroEditInput" type="number" min="0" max="1000" step="1" class="foodinput" aria-label="Nuevo objetivo en gramos"><span>g</span></div>
         <div class="btnrow" style="margin-top:0"><button class="btn small" type="button" id="saveMacroEdit">Guardar</button><button class="btn secondary small" type="button" id="cancelMacroEdit">Cancelar</button></div>
       </div>
-      <p class="smallmuted"><strong>Ritmo objetivo:</strong> +1 kg al mes (aprox. 250 g por semana). Las 2.500 kcal son un punto de partida; la báscula y el promedio semanal dirán si hay que ajustarlas.</p><p class="smallmuted">Punto de partida: 2.500 kcal · 115 g de proteína · 70 g de grasas · 350 g de carbohidratos. Para ganar cerca de 1 kg al mes, controla el promedio semanal de peso y ajusta las calorías según tu evolución. Puedes modificar cada cantidad y se guardará en este dispositivo.</p>
+      <p class="smallmuted"><strong>Ritmo objetivo:</strong> +1 kg al mes (aprox. 250 g por semana). Las 2.540 kcal son un punto de partida; la báscula y el promedio semanal dirán si hay que ajustarlas.</p><p class="smallmuted">Punto de partida: 2.540 kcal · 125 g de proteína · 80 g de grasas · 330 g de carbohidratos. Para ganar cerca de 1 kg al mes, controla el promedio semanal de peso y ajusta las calorías según tu evolución. Puedes modificar cada cantidad y se guardará en este dispositivo.</p>
     </div>
     <div class="card">
       <h2><i class="fa-solid fa-chart-pie" style="color:var(--green)"></i> Lo que llevas hoy</h2>
-      <div class="caloriebig"><span id="todayCalories">0</span><span style="font-size:16px;color:var(--muted)"> / <span id="goalInline">2500</span> kcal</span></div>
+      <div class="caloriebig"><span id="todayCalories">0</span><span style="font-size:16px;color:var(--muted)"> / <span id="goalInline">2540</span> kcal</span></div>
       <div class="progress"><span id="calorieProgress"></span></div>
       <div class="macrogrid">
         <div class="macro"><small>Proteínas</small><strong id="todayProtein">0 g</strong></div>
@@ -1050,7 +1050,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
     <button type="button" data-nutrition-panel="ingredients" role="tab" aria-selected="false"><i class="fa-solid fa-carrot"></i> Ingredientes</button>
   </div>
   <div class="nutrition-panel active" id="nutritionPanel-menus" role="tabpanel">
-  <div class="sectionhead" style="margin-top:24px"><div><h2>4 menús completos para hoy</h2><p>Cuatro días tipo ya preparados, con comidas sencillas y sin verduras, ajustados aproximadamente al punto de partida de 2.500 kcal. El ritmo buscado es ganar alrededor de 1 kg al mes.</p></div></div>
+  <div class="sectionhead" style="margin-top:24px"><div><h2>4 menús completos para hoy</h2><p>Cuatro días tipo ya preparados, con comidas sencillas y sin verduras, ajustados aproximadamente al punto de partida de 2.540 kcal. El ritmo buscado es ganar alrededor de 1 kg al mes.</p></div></div>
   <div class="dayplans" id="dayPlans"></div>
   <div class="card editor-panel" id="menuEditor">
     <h3><i class="fa-solid fa-list-check" style="color:var(--green)"></i> Crear o modificar mis menús</h3>
@@ -1124,7 +1124,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
     <aside class="card">
       <h3><i class="fa-solid fa-database" style="color:var(--green)"></i> Datos que compartes</h3>
       <p class="smallmuted">En cada consulta se envía un resumen de estos datos para que no tengas que repetirlos.</p>
-      <div class="statrow" style="grid-template-columns:1fr 1fr"><div class="stat"><small>Peso actual</small><strong id="chatWeight">57,5 kg</strong></div><div class="stat"><small>Objetivo</small><strong id="chatTarget">68,5 kg</strong></div><div class="stat"><small>Calorías</small><strong id="chatCalories">2500</strong></div><div class="stat"><small>Proteína</small><strong id="chatProtein">115 g</strong></div></div>
+      <div class="statrow" style="grid-template-columns:1fr 1fr"><div class="stat"><small>Peso actual</small><strong id="chatWeight">57,5 kg</strong></div><div class="stat"><small>Objetivo</small><strong id="chatTarget">68,5 kg</strong></div><div class="stat"><small>Calorías</small><strong id="chatCalories">2540</strong></div><div class="stat"><small>Proteína</small><strong id="chatProtein">125 g</strong></div></div>
       <div class="note"><strong>Control de cambios:</strong> el asistente puede proponerte modificar peso objetivo, peso actual o calorías. Los cambios no se aplican hasta que pulses «Aplicar cambio».</div>
       <div class="btnrow"><button class="btn secondary small" id="clearChat" type="button"><i class="fa-solid fa-trash"></i> Borrar conversación</button></div>
     </aside>
@@ -1138,8 +1138,8 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='miProgresoFitness_v1';
 const months=['Feb 27','Mar 27','Abr 27','May 27','Jun 27','Jul 27','Ago 27','Sep 27','Oct 27','Nov 27','Dic 27'];
-const defaults={profile:{name:'Mi perfil',weight:57.5,age:21,height:170,targetWeight:68.5},weights:months.map((m,i)=>i===0?57.5:''),goal:2500,macros:{protein:115,fat:70,carbs:350},selected:[],custom:[],foodLibrary:[],dayKey:new Date().toDateString(),mealOverrides:{},deletedMeals:[],dayMenus:null};
-let state={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};state.profile={...defaults.profile,...(state.profile||{})};state.macros={...defaults.macros,...(state.macros||{})};if(state.profile.targetWeight===60||state.profile.targetWeight===65.2)state.profile.targetWeight=68.5;state.chatHistory=Array.isArray(state.chatHistory)?state.chatHistory:[];state.mealOverrides=state.mealOverrides||{};state.deletedMeals=Array.isArray(state.deletedMeals)?state.deletedMeals:[];state.foodLibrary=Array.isArray(state.foodLibrary)?state.foodLibrary:[];
+const defaults={profile:{name:'Mi perfil',weight:57.5,age:21,height:170,targetWeight:68.5},weights:months.map((m,i)=>i===0?57.5:''),goal:2540,macros:{protein:125,fat:80,carbs:330},selected:[],custom:[],foodLibrary:[],dayKey:new Date().toDateString(),mealOverrides:{},deletedMeals:[],dayMenus:null};
+let state={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};state.profile={...defaults.profile,...(state.profile||{})};state.macros={...defaults.macros,...(state.macros||{})};if(state.macros.protein===115&&state.macros.fat===70&&state.macros.carbs===350){state.macros={protein:125,fat:80,carbs:330};}if(state.profile.targetWeight===60||state.profile.targetWeight===65.2)state.profile.targetWeight=68.5;state.chatHistory=Array.isArray(state.chatHistory)?state.chatHistory:[];state.mealOverrides=state.mealOverrides||{};state.deletedMeals=Array.isArray(state.deletedMeals)?state.deletedMeals:[];state.foodLibrary=Array.isArray(state.foodLibrary)?state.foodLibrary:[];
 function save(){localStorage.setItem(STORE,JSON.stringify(state))}
 function toast(msg='Guardado correctamente'){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
 function num(v){return Number(v)||0}
@@ -1167,7 +1167,7 @@ function renderChart(){
  $$('[data-month]').forEach(inp=>inp.onchange=()=>{state.weights[+inp.dataset.month]=inp.value===''?'':num(inp.value);if(+inp.dataset.month===0&&inp.value!==''){$('#profileWeight').value=inp.value;state.profile.weight=num(inp.value);updateStats();updateMacros()}save();renderChart()});
 }
 function updateMacros(){
- let kcal=num($('#calorieGoal').value)||2500;
+ let kcal=num($('#calorieGoal').value)||2540;
  $('#proteinGoal').textContent=state.macros.protein+' g';$('#fatGoal').textContent=state.macros.fat+' g';$('#carbGoal').textContent=state.macros.carbs+' g';
  $('#goalInline').textContent=fmt(kcal);state.goal=kcal;save();updateTotals();updateChatContext()
 }
@@ -1492,7 +1492,7 @@ function loadMealEditor(o){
 }
 function resetMealEditor(){editingMealRef=null;$('#customMealName').value='';$('#customMealCategory').value='comida';$('#ingredientRows').innerHTML='';$('#saveCustomMeal').textContent='Guardar comida';$('#cancelMealEdit').classList.add('hidden');calcCustom()}
 $$('[data-meal]').forEach(b=>b.onclick=()=>{activeMeal=b.dataset.meal;$$('[data-meal]').forEach(x=>x.classList.toggle('active',x===b));renderMeals()});
-function updateTotals(){let today=state.selected.reduce((s,x)=>s+num(x.kcal),0),mt=macroTotalsForItems(state.selected);let kcalGoal=num($('#calorieGoal').value)||state.goal||2500;$('#todayCalories').textContent=fmt(today);$('#calorieProgress').style.width=Math.min(100,today/kcalGoal*100)+'%';$('#todayProtein').textContent=Math.round(mt.p)+' g';$('#todayFat').textContent=Math.round(mt.f)+' g';$('#todayCarbs').textContent=Math.round(mt.c)+' g';$('#goalInline').textContent=fmt(kcalGoal);let list=$('#selectedList');if(list)list.innerHTML=state.selected.map((x,i)=>`<span class="selectedchip">${x.name} · ${fmt(x.kcal)} kcal <button data-remove="${i}" aria-label="Quitar">×</button></span>`).join('')}
+function updateTotals(){let today=state.selected.reduce((s,x)=>s+num(x.kcal),0),mt=macroTotalsForItems(state.selected);let kcalGoal=num($('#calorieGoal').value)||state.goal||2540;$('#todayCalories').textContent=fmt(today);$('#calorieProgress').style.width=Math.min(100,today/kcalGoal*100)+'%';$('#todayProtein').textContent=Math.round(mt.p)+' g';$('#todayFat').textContent=Math.round(mt.f)+' g';$('#todayCarbs').textContent=Math.round(mt.c)+' g';$('#goalInline').textContent=fmt(kcalGoal);let list=$('#selectedList');if(list)list.innerHTML=state.selected.map((x,i)=>`<span class="selectedchip">${x.name} · ${fmt(x.kcal)} kcal <button data-remove="${i}" aria-label="Quitar">×</button></span>`).join('')}
 $('#selectedList').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(!b)return;state.selected.splice(+b.dataset.remove,1);save();updateTotals()});
 $('#resetDay').addEventListener('click',()=>$('#resetDayConfirm').classList.remove('hidden'));
 $('#cancelResetDay').addEventListener('click',()=>$('#resetDayConfirm').classList.add('hidden'));
@@ -1971,7 +1971,7 @@ function chatContext(){
   routine:'Lunes y jueves: bíceps, espalda y antebrazo; martes y viernes: pecho, hombros y tríceps; miércoles: piernas y abdominales (único día de piernas). Espalda, pecho y bíceps reciben dos estímulos semanales; antebrazo tiene trabajo directo dos días.'
  };
 }
-function updateChatContext(){let c=$('#chatCalories');if(!c)return;let p=state.profile||{};$('#chatWeight').textContent=(p.weight||0)+' kg';$('#chatTarget').textContent=(p.targetWeight||68.5)+' kg';c.textContent=fmt(num($('#calorieGoal')?.value)||state.goal||2500);$('#chatProtein').textContent=$('#proteinGoal')?.textContent||'—'}
+function updateChatContext(){let c=$('#chatCalories');if(!c)return;let p=state.profile||{};$('#chatWeight').textContent=(p.weight||0)+' kg';$('#chatTarget').textContent=(p.targetWeight||68.5)+' kg';c.textContent=fmt(num($('#calorieGoal')?.value)||state.goal||2540);$('#chatProtein').textContent=$('#proteinGoal')?.textContent||'—'}
 
 function addChatMessage(role,content,actions=[]){let wrap=document.createElement('div');wrap.className='chatmsg '+(role==='user'?'user':'bot');wrap.textContent=content;$('#chatMessages').append(wrap);actions.forEach(a=>{let box=document.createElement('div');box.className='actionproposal';let label=a.type==='set_calories'?`Cambiar calorías a ${a.value} kcal`:a.type==='set_target_weight'?`Cambiar peso objetivo a ${a.value} kg`:a.type==='set_weight'?`Actualizar peso actual a ${a.value} kg`:'';if(label){box.append(document.createTextNode('Propuesta: '+label));let b=document.createElement('button');b.className='btn small';b.textContent='Aplicar cambio';b.onclick=()=>{if(!confirm('¿Quieres aplicar este cambio a MI PROGRESO?'))return;if(a.type==='set_calories'){$('#calorieGoal').value=a.value;updateMacros()}else if(a.type==='set_target_weight'){$('#profileTargetWeight').value=a.value;saveProfile()}else if(a.type==='set_weight'){$('#profileWeight').value=a.value;saveProfile()}box.innerHTML='Cambio aplicado correctamente.';updateChatContext()};box.append(document.createElement('br'),b);$('#chatMessages').append(box)}});$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight}
 function renderChatHistory(){let el=$('#chatMessages');el.innerHTML='';if(!state.chatHistory.length)addChatMessage('assistant','¡Buenas! Soy tu asistente de MI PROGRESO. Puedo ayudarte a ajustar tus objetivos, calorías, macros y rutina. ¿Qué quieres cambiar?');else state.chatHistory.forEach(m=>addChatMessage(m.role,m.content,m.actions||[]))}
