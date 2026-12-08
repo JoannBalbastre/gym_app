@@ -837,6 +837,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
 .catalog-actions{display:flex;gap:6px;margin-top:8px}
 .catalog-actions button{flex:1;min-width:0;padding:8px 6px;font-size:10px}
 .catalog-actions a{color:#e7c879;font-size:10px;display:flex;align-items:center;text-decoration:underline}
+.catalog-external-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;padding-top:7px;border-top:1px solid #ffffff12}.catalog-external-links a{color:#e7c879;font-size:10px;text-decoration:underline;text-underline-offset:3px}.catalog-actions .catalog-edit-item{flex:1;min-width:0;padding:8px 6px;font-size:10px}
 @media(max-width:850px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.catalog-tools{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-photo{height:112px}.catalog-body{padding:9px}.catalog-body h4{font-size:11px}}
 
@@ -929,6 +930,14 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
 #exerciseGrid .daycard[hidden]{display:none !important}
 #exerciseGrid .exercise-machine .sets{margin:0 !important}
 @media(max-width:560px){.exercise-daynav{gap:6px}.exercise-daynav button{padding:9px 12px;font-size:12px}}
+
+.catalog-add-panel{margin:14px 0 18px;padding:15px 17px;border:1px solid #806637;border-radius:14px;background:#17130d}
+.catalog-add-panel>summary{cursor:pointer;color:#f1d58d;font-weight:800}
+.catalog-add-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.catalog-add-grid label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:11px;font-weight:700;min-width:0}
+.catalog-add-grid input{min-width:0}
+.catalog-item .catalog-delete{margin-left:auto;border:1px solid #70403b;background:#241311;color:#ffaaa4;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:800}
+@media(max-width:560px){.catalog-add-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1098,6 +1107,23 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
       <input id="catalogSearch" class="foodinput" type="search" placeholder="Buscar ingrediente o marca…">
       <select id="catalogCategory" class="foodinput" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
     </div>
+    <details class="catalog-add-panel">
+      <summary><i class="fa-solid fa-plus-circle"></i> Añadir un ingrediente nuevo</summary>
+      <p class="smallmuted">Puedes añadir el enlace del producto de Consum y el enlace directo de su fotografía. Si dejas los macros vacíos, quedarán pendientes de completar.</p>
+      <div class="catalog-add-grid">
+        <label>Nombre del ingrediente<input id="newIngName" class="foodinput" placeholder="Ej. Pechuga de pollo"></label>
+        <label>Categoría<input id="newIngCategory" class="foodinput" list="ingredientCategories" placeholder="Ej. Carnes, embutidos y huevos"></label>
+        <datalist id="ingredientCategories"></datalist>
+        <label>Marca<input id="newIngBrand" class="foodinput" placeholder="Ej. CONSUM"></label>
+        <label>Enlace de la tienda Consum<input id="newIngUrl" class="foodinput" type="url" placeholder="https://tienda.consum.es/es/p/..."></label>
+        <label>Enlace de la foto del producto<input id="newIngImg" class="foodinput" type="url" placeholder="https://...jpg"></label>
+        <label>kcal / 100 g<input id="newIngKcal" class="foodinput" type="number" min="0" step="0.1" placeholder="Opcional"></label>
+        <label>Proteínas / 100 g<input id="newIngP" class="foodinput" type="number" min="0" step="0.1" placeholder="Opcional"></label>
+        <label>Hidratos / 100 g<input id="newIngC" class="foodinput" type="number" min="0" step="0.1" placeholder="Opcional"></label>
+        <label>Grasas / 100 g<input id="newIngF" class="foodinput" type="number" min="0" step="0.1" placeholder="Opcional"></label>
+      </div>
+      <div class="btnrow"><button class="btn small" id="saveNewIngredient" type="button">Guardar ingrediente</button></div>
+    </details>
     <div id="catalogGroups" class="catalog-groups"></div>
   </div>
   <div class="note"><strong>Sobre los suplementos:</strong> no son imprescindibles; úsalos solo para completar lo que no llegues a cubrir con comida. La proteína en polvo ayuda a llegar a la proteína, mientras que un mass gainer o un batido con avena y leche puede aportar más calorías. La creatina no aporta calorías relevantes. Revisa siempre la etiqueta y consulta con un profesional si tienes alguna condición médica o tomas medicación.</div>
@@ -1139,7 +1165,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='miProgresoFitness_v1';
 const months=['Feb 27','Mar 27','Abr 27','May 27','Jun 27','Jul 27','Ago 27','Sep 27','Oct 27','Nov 27','Dic 27'];
 const defaults={profile:{name:'Mi perfil',weight:57.5,age:21,height:170,targetWeight:68.5},weights:months.map((m,i)=>i===0?57.5:''),goal:2540,macros:{protein:125,fat:80,carbs:330},selected:[],custom:[],foodLibrary:[],dayKey:new Date().toDateString(),mealOverrides:{},deletedMeals:[],dayMenus:null};
-let state={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};state.profile={...defaults.profile,...(state.profile||{})};state.macros={...defaults.macros,...(state.macros||{})};if(state.macros.protein===115&&state.macros.fat===70&&state.macros.carbs===350){state.macros={protein:125,fat:80,carbs:330};}if(state.profile.targetWeight===60||state.profile.targetWeight===65.2)state.profile.targetWeight=68.5;state.chatHistory=Array.isArray(state.chatHistory)?state.chatHistory:[];state.mealOverrides=state.mealOverrides||{};state.deletedMeals=Array.isArray(state.deletedMeals)?state.deletedMeals:[];state.foodLibrary=Array.isArray(state.foodLibrary)?state.foodLibrary:[];
+let state={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};state.profile={...defaults.profile,...(state.profile||{})};state.macros={...defaults.macros,...(state.macros||{})};if(state.macros.protein===115&&state.macros.fat===70&&state.macros.carbs===350){state.macros={protein:125,fat:80,carbs:330};}if(state.profile.targetWeight===60||state.profile.targetWeight===65.2)state.profile.targetWeight=68.5;state.chatHistory=Array.isArray(state.chatHistory)?state.chatHistory:[];state.mealOverrides=state.mealOverrides||{};state.deletedMeals=Array.isArray(state.deletedMeals)?state.deletedMeals:[];state.foodLibrary=Array.isArray(state.foodLibrary)?state.foodLibrary:[];state.catalogOverrides=state.catalogOverrides||{};
 function save(){localStorage.setItem(STORE,JSON.stringify(state))}
 function toast(msg='Guardado correctamente'){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
 function num(v){return Number(v)||0}
@@ -1543,6 +1569,11 @@ const consumVerifiedListings=[
  {cat:'Desayunos y meriendas',name:'Galletas Tosta Rica CUÉTARA 760 g',brand:'CUÉTARA',g:760,emoji:'🍪',sku:'7417376',pack:'Paquete 760 g · SKU 7417376',url:'https://tienda.consum.es/es/p/galleta-tosta-rica-760-gr/7417376',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7417376_001.jpg'}
 ] .map(x=>{const n=x.name.toLowerCase();let v=null;if(n.includes('yogur griego natural'))v=[121,3.6,3.8,10];else if(n.includes('stracciatella'))v=[145,4,17,7];else if(n.includes('leche semidesnatada'))v=[47,3.2,4.8,1.6];else if(n.includes('arroz largo')||n.includes('arroz redondo'))v=[360,7,80,0.7];else if(n.includes('pechuga de pavo'))v=[110,24,0,1.5];else if(n.includes('contramuslos'))v=[145,19,0,8];else if(n.includes('choco krispies'))v=[385,6,80,4];else if(n.includes('cacao instantáneo'))v=[380,5,80,3];else if(n.includes('tosta rica'))v=[450,7,72,15];return {...x,kcal:v?.[0]??0,p:v?.[1]??0,c:v?.[2]??0,f:v?.[3]??0,estimated:!!v,verified:false,official:true}});
 consumCatalog.push(...consumVerifiedListings);
+state.customIngredients=Array.isArray(state.customIngredients)?state.customIngredients:[];
+state.deletedIngredientNames=Array.isArray(state.deletedIngredientNames)?state.deletedIngredientNames:[];
+consumCatalog.push(...state.customIngredients);
+consumCatalog.forEach(x=>Object.assign(x,state.catalogOverrides[String(x.name||'').toLocaleLowerCase('es')]||{}));
+for(let i=consumCatalog.length-1;i>=0;i--){if(state.deletedIngredientNames.includes(consumCatalog[i].name.toLocaleLowerCase('es')))consumCatalog.splice(i,1)}
 const catalogCategories=[...new Set(consumCatalog.map(x=>x.cat))];
 function renderCatalog(){
  const host=$('#catalogGroups');if(!host)return;
@@ -1555,15 +1586,27 @@ function renderCatalog(){
   const idx=consumCatalog.indexOf(x);
   const photo=x.img?`<a href="${x.url}" target="_blank" rel="noopener"><img src="${x.img}" alt="Envase ${x.name}" loading="lazy"></a>`:`<span class="catalog-emoji">${x.emoji||'🥗'}</span>`;
   const macros=(x.verified||x.estimated)?`<div class="catalog-macros"><span><b>${x.kcal}</b> kcal</span><span><b>${x.p} g</b> proteína</span><span><b>${x.c} g</b> hidratos</span><span><b>${x.f} g</b> grasas</span></div>`:`<div class="catalog-macros"><span><b>—</b> kcal</span><span><b>—</b> proteína</span><span><b>—</b> hidratos</span><span><b>—</b> grasas</span></div>`;
-  return `<article class="catalog-item"><div class="catalog-photo">${photo}</div><div class="catalog-body"><div class="catalog-brand">${x.brand||'Producto Consum'}</div><h4>${x.name}</h4><div class="catalog-pack">${x.pack||'Marca, variedad y formato: confirmar en Consum'}</div>${macros}<div class="catalog-status">${x.verified?'Valores por 100 g según etiqueta/ficha del producto.':(x.estimated?'Estimación orientativa por 100 g/ml; puede variar según marca, receta y preparación.':'Referencia de búsqueda: falta confirmar SKU, envase y etiqueta.')}</div><details class="catalog-edit"><summary>Editar valores nutricionales por 100 g/ml</summary><div class="catalog-edit-grid"><label>kcal<input type="number" min="0" step="0.1" class="foodinput cat-kcal" value="${x.kcal||0}"></label><label>Proteínas (g)<input type="number" min="0" step="0.1" class="foodinput cat-p" value="${x.p||0}"></label><label>Hidratos (g)<input type="number" min="0" step="0.1" class="foodinput cat-c" value="${x.c||0}"></label><label>Grasas (g)<input type="number" min="0" step="0.1" class="foodinput cat-f" value="${x.f||0}"></label></div><button class="btn secondary small catalog-save" type="button" data-index="${idx}">Guardar valores del ingrediente</button></details><div class="catalog-actions"><button class="btn small catalog-add" type="button" data-index="${idx}">${x.verified?'Añadir con macros':(x.estimated?'Añadir con valores estimados':'Añadir para completar etiqueta')}</button>${x.url?`<a href="${x.url}" target="_blank" rel="noopener">Abrir tienda Consum</a>`:''}${x.labelImg?`<a href="${x.labelImg}" target="_blank" rel="noopener">Ver etiqueta</a>`:''}</div></div></article>`;
+  return `<article class="catalog-item"><div class="catalog-photo">${photo}</div><div class="catalog-body"><div class="catalog-brand">${x.brand||'Producto Consum'}</div><h4>${x.name}</h4><div class="catalog-pack">${x.pack||'Marca, variedad y formato: confirmar en Consum'}</div>${macros}<div class="catalog-status">${x.verified?'Valores por 100 g según etiqueta/ficha del producto.':(x.estimated?'Estimación orientativa por 100 g/ml; puede variar según marca, receta y preparación.':'Referencia de búsqueda: falta confirmar SKU, envase y etiqueta.')}</div><div class="catalog-actions"><button class="btn small catalog-add" type="button" data-index="${idx}">${x.verified?'Añadir con macros':(x.estimated?'Añadir con valores estimados':'Añadir para completar etiqueta')}</button><button class="btn secondary small catalog-edit-item" type="button" data-index="${idx}">Editar</button><button class="catalog-delete" type="button" data-index="${idx}">Eliminar</button></div>${(x.url||x.labelImg)?`<div class="catalog-external-links">${x.url?`<a href="${x.url}" target="_blank" rel="noopener">↗ Abrir tienda Consum</a>`:''}${x.labelImg?`<a href="${x.labelImg}" target="_blank" rel="noopener">Ver etiqueta</a>`:''}</div>`:''}</div></article>`;
  }).join('')}</div></section>`).join(''):'<p class="smallmuted">No hay ingredientes que coincidan con la búsqueda.</p>';
 }
+let editingCatalogIndex=null;
 function initCatalog(){
  const select=$('#catalogCategory');if(select)select.innerHTML='<option value="">Todas las categorías</option>'+catalogCategories.map(c=>`<option value="${c}">${c}</option>`).join('');
  $('#catalogSearch')?.addEventListener('input',renderCatalog);select?.addEventListener('change',renderCatalog);
  $('#catalogGroups')?.addEventListener('click',e=>{
-  const saveBtn=e.target.closest('.catalog-save');
-  if(saveBtn){const card=saveBtn.closest('.catalog-item'),x=consumCatalog[Number(saveBtn.dataset.index)];if(!x||!card)return;x.kcal=Number(card.querySelector('.cat-kcal').value)||0;x.p=Number(card.querySelector('.cat-p').value)||0;x.c=Number(card.querySelector('.cat-c').value)||0;x.f=Number(card.querySelector('.cat-f').value)||0;x.verified=true;const existing=state.foodLibrary.find(f=>f.name.toLowerCase()===x.name.toLowerCase());const food={name:x.name,kcal:x.kcal,p:x.p,c:x.c,f:x.f,category:x.cat,brand:x.brand,source:x.url||'',estimated:false,needsLabel:false};if(existing)Object.assign(existing,food);else state.foodLibrary.push(food);save();renderSavedFoodOptions();renderCatalog();toast('Valores del ingrediente actualizados');return}
+  const editBtn=e.target.closest('.catalog-edit-item');
+  if(editBtn){
+   const idx=Number(editBtn.dataset.index),x=consumCatalog[idx];if(!x)return;
+   editingCatalogIndex=idx;
+   const values={newIngName:x.name||'',newIngCategory:x.cat||'',newIngBrand:x.brand||'',newIngUrl:x.url||'',newIngImg:x.img||'',newIngKcal:x.kcal??'',newIngP:x.p??'',newIngC:x.c??'',newIngF:x.f??''};
+   Object.entries(values).forEach(([id,value])=>{const el=$('#'+id);if(el)el.value=value});
+   const panel=$('.catalog-add-panel');if(panel){panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'center'})}
+   const summary=panel?.querySelector('summary');if(summary)summary.innerHTML='<i class="fa-solid fa-pen-to-square"></i> Editando ingrediente';
+   const saveButton=$('#saveNewIngredient');if(saveButton)saveButton.textContent='Guardar cambios';
+   toast('Edita los campos y guarda los cambios');return;
+  }
+  const deleteBtn=e.target.closest('.catalog-delete');
+  if(deleteBtn){const x=consumCatalog[Number(deleteBtn.dataset.index)];if(!x)return;if(!confirm(`¿Eliminar "${x.name}" de tu despensa?`))return;state.deletedIngredientNames.push(x.name.toLocaleLowerCase('es'));state.customIngredients=state.customIngredients.filter(y=>y.name.toLocaleLowerCase('es')!==x.name.toLocaleLowerCase('es'));const i=consumCatalog.indexOf(x);if(i>=0)consumCatalog.splice(i,1);save();renderCatalog();renderSavedFoodOptions();toast('Ingrediente eliminado');return}
   const b=e.target.closest('.catalog-add');if(!b)return;
   const x=consumCatalog[Number(b.dataset.index)];if(!x)return;
   const existing=state.foodLibrary.find(f=>f.name.toLowerCase()===x.name.toLowerCase());
@@ -1572,6 +1615,53 @@ function initCatalog(){
   save();renderSavedFoodOptions();addIngredientRow(food.name,'',0,0,0,0);
   toast(x.verified?'Producto añadido con valores de etiqueta':(x.estimated?'Producto añadido con valores nutricionales estimados':'Añadido sin macros: completa los datos de la etiqueta'));
  });
+ 
+ const saveNew=$('#saveNewIngredient');
+ saveNew?.addEventListener('click',()=>{
+  const name=$('#newIngName').value.trim(),cat=$('#newIngCategory').value.trim()||'Otros',url=$('#newIngUrl').value.trim(),img=$('#newIngImg').value.trim();
+  if(!name){toast('Escribe el nombre del ingrediente');$('#newIngName').focus();return}
+  const validLink=v=>!v||/^https?:\/\//i.test(v);
+  if(!validLink(url)||!validLink(img)){toast('Los enlaces deben empezar por http:// o https://');return}
+  const item={cat,name,brand:$('#newIngBrand').value.trim()||'Personalizado',g:null,kcal:num($('#newIngKcal').value),p:num($('#newIngP').value),c:num($('#newIngC').value),f:num($('#newIngF').value),emoji:'🥗',url:url||'https://tienda.consum.es/es',img,pack:'Ingrediente añadido por ti',estimated:!!($('#newIngKcal').value||$('#newIngP').value||$('#newIngC').value||$('#newIngF').value),verified:false,custom:true};
+  if(editingCatalogIndex!==null){
+   const previous=consumCatalog[editingCatalogIndex];if(!previous){editingCatalogIndex=null;toast('No se ha encontrado el ingrediente');return}
+   const duplicate=consumCatalog.findIndex((x,i)=>i!==editingCatalogIndex&&x.name.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'));
+   if(duplicate>=0){toast('Ya existe otro ingrediente con ese nombre');return}
+   const oldKey=String(previous.name||'').toLocaleLowerCase('es'),newKey=name.toLocaleLowerCase('es');
+   const updated={...previous,...item,custom:!!previous.custom};
+   consumCatalog[editingCatalogIndex]=updated;
+   if(previous.custom){
+    const ci=state.customIngredients.findIndex(y=>String(y.name||'').toLocaleLowerCase('es')===oldKey);
+    if(ci>=0)state.customIngredients[ci]=updated;
+   }else{
+    delete state.catalogOverrides[oldKey];
+    state.catalogOverrides[newKey]=updated;
+   }
+   state.deletedIngredientNames=state.deletedIngredientNames.filter(n=>n!==oldKey&&n!==newKey);
+   const libIndex=state.foodLibrary.findIndex(f=>String(f.name||'').toLocaleLowerCase('es')===oldKey);
+   if(libIndex>=0)Object.assign(state.foodLibrary[libIndex],{name:item.name,category:item.cat,brand:item.brand,kcal:item.kcal,p:item.p,c:item.c,f:item.f,source:item.url||'',estimated:item.estimated,needsLabel:!item.estimated});
+   editingCatalogIndex=null;
+   const panel=$('.catalog-add-panel');if(panel){panel.open=false;const summary=panel.querySelector('summary');if(summary)summary.innerHTML='<i class="fa-solid fa-plus-circle"></i> Añadir un ingrediente nuevo'}
+   if(saveNew)saveNew.textContent='Guardar ingrediente';
+   save();renderSavedFoodOptions();renderCatalog();toast('Ingrediente actualizado correctamente');
+  }else{
+   if(consumCatalog.some(x=>x.name.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'))){toast('Ya existe un ingrediente con ese nombre');return}
+   state.customIngredients.push(item);state.deletedIngredientNames=state.deletedIngredientNames.filter(n=>n!==name.toLocaleLowerCase('es'));consumCatalog.push(item);if(!catalogCategories.includes(cat))catalogCategories.push(cat);
+   save();const dl=$('#ingredientCategories');if(dl)dl.innerHTML=catalogCategories.map(c=>`<option value="${c}">`).join('');
+   renderCatalog();toast('Ingrediente añadido a tu despensa');
+  }
+  ['newIngName','newIngCategory','newIngBrand','newIngUrl','newIngImg','newIngKcal','newIngP','newIngC','newIngF'].forEach(id=>$('#'+id).value='');
+ });
+ const addPanel=$('.catalog-add-panel');
+ addPanel?.addEventListener('toggle',()=>{
+  if(!addPanel.open&&editingCatalogIndex!==null){
+   editingCatalogIndex=null;
+   ['newIngName','newIngCategory','newIngBrand','newIngUrl','newIngImg','newIngKcal','newIngP','newIngC','newIngF'].forEach(id=>$('#'+id).value='');
+   const summary=addPanel.querySelector('summary');if(summary)summary.innerHTML='<i class="fa-solid fa-plus-circle"></i> Añadir un ingrediente nuevo';
+   const saveButton=$('#saveNewIngredient');if(saveButton)saveButton.textContent='Guardar ingrediente';
+  }
+ });
+ const dl=$('#ingredientCategories');if(dl)dl.innerHTML=catalogCategories.map(c=>`<option value="${c}">`).join('');
  renderCatalog();
 }
 initCatalog();
@@ -1809,7 +1899,10 @@ function referenceVisual(ref,name){
  const page=`<a class="kardio-link" href="${pageUrl}" target="_blank" rel="noopener noreferrer">Ver ejercicio en KARDIO ↗</a>`;
  return `<div class="reference-visual">${image}<div class="reference-caption"><small class="image-credit">Demostración visual individual</small>${page}</div></div>`;
 }
-$('#exerciseGrid').innerHTML=days.map((d,i)=>`<article class="card daycard" data-day-card="${i}" ${i===0?'':'hidden'}><div class="day-focus"><span>${d.focus}</span><i class="fa-solid fa-dumbbell" style="color:var(--gold)"></i></div>${d.groups.map(g=>`<section class="exercise-group"><h4 class="exercise-group-title">${g.label}</h4><div class="exercise-group-grid">${g.items.map(x=>{const m=muscleInfo(x[0]),v=visualForExercise(x[0]);return `<div class="exercise"><div class="exercise-machine"><span>${x[0]}</span><span class="sets">${x[1]}</span></div>${referenceVisual(v,x[0])}<div class="reference-muscles"><div class="muscle-figure">${miniBody(m.view,m.key)}</div><div class="muscle-copy"><strong>${m.label}</strong><small class="secondary-muscles">${m.secondary}</small></div></div></div>`}).join('')}</div></section>`).join('')}</article>`).join('');
+state.exerciseLoads=state.exerciseLoads||{};
+$('#exerciseGrid').innerHTML=days.map((d,i)=>`<article class="card daycard" data-day-card="${i}" ${i===0?'':'hidden'}><div class="day-focus"><span>${d.focus}</span><i class="fa-solid fa-dumbbell" style="color:var(--gold)"></i></div>${d.groups.map(g=>`<section class="exercise-group"><h4 class="exercise-group-title">${g.label}</h4><div class="exercise-group-grid">${g.items.map(x=>{const m=muscleInfo(x[0]),v=visualForExercise(x[0]),loadKey=i+'-'+x[0],load=state.exerciseLoads[loadKey]??'';return `<div class="exercise"><div class="exercise-load-column"><div class="exercise-machine"><span>${x[0]}</span><span class="sets">${x[1]}</span></div><label class="exercise-load-box"><span class="exercise-load-input-wrap"><input class="exercise-load-input" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0" value="${load}" data-load-key="${loadKey}" aria-label="Kilogramos utilizados en ${x[0]}"><b>kg</b></span></label></div>${referenceVisual(v,x[0])}<div class="reference-muscles"><div class="muscle-figure">${miniBody(m.view,m.key)}</div><div class="muscle-copy"><strong>${m.label}</strong><small class="secondary-muscles">${m.secondary}</small></div></div></div>`}).join('')}</div></section>`).join('')}</article>`).join('');
+$('#exerciseGrid').addEventListener('change',e=>{const input=e.target.closest('.exercise-load-input');if(!input)return;state.exerciseLoads[input.dataset.loadKey]=input.value;save();toast('Peso guardado')});
+$('#exerciseGrid').addEventListener('input',e=>{const input=e.target.closest('.exercise-load-input');if(!input)return;state.exerciseLoads[input.dataset.loadKey]=input.value;save()});
 const exerciseDayNav=$('#exerciseDayNav');
 exerciseDayNav.innerHTML=days.map((d,i)=>`<button type="button" class="${i===0?'active':''}" data-exercise-day="${i}">${d.name.charAt(0)+d.name.slice(1).toLowerCase()}</button>`).join('');
 exerciseDayNav.addEventListener('click',e=>{const b=e.target.closest('[data-exercise-day]');if(!b)return;const idx=Number(b.dataset.exerciseDay);exerciseDayNav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#exerciseGrid [data-day-card]').forEach((card,i)=>card.hidden=i!==idx);});
@@ -2109,4 +2202,14 @@ initProfile();renderChart();updateMacros();renderMeals();renderDayPlans();resetM
  #exerciseGrid .reference-muscles strong{font-size:13px !important;}
  #exerciseGrid .reference-muscles small{font-size:11px !important;}
 }
+
+.exercise-load-column{display:flex;flex-direction:column;gap:8px;min-width:0;align-self:stretch}
+.exercise-load-column .exercise-machine{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+.exercise-load-box{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 9px;border:1px solid #594522;border-radius:10px;background:linear-gradient(145deg,#17130d,#0c0b09);color:#e7c879;font-size:10px;font-weight:800;min-width:0}
+.exercise-load-box>span:first-child{display:flex;align-items:center;gap:5px;line-height:1.2}
+.exercise-load-input-wrap{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.exercise-load-input{width:58px;min-width:0;padding:7px 5px;text-align:center;border:1px solid #806637;border-radius:7px;background:#080706;color:#fff0bd;font:800 13px Manrope;outline:none}
+.exercise-load-input:focus{border-color:#f0d58f;box-shadow:0 0 0 2px #d7b46a22}
+.exercise-load-input::placeholder{color:#8f8061}
+.exercise-load-input-wrap b{font-size:10px;color:#c5ad78}
 </style>
