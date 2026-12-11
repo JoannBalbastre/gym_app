@@ -29,10 +29,10 @@ function send(res, status, data, type='application/json; charset=utf-8') {
   res.writeHead(status, {'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options':'nosniff'});
   res.end(type.startsWith('application/json') ? JSON.stringify(data) : data);
 }
-function readBody(req) {
+function readBody(req, maxBytes=500_000) {
   return new Promise((resolve, reject) => {
     let raw='';
-    req.on('data', chunk => { raw += chunk; if (raw.length > 500_000) { reject(new Error('La petición supera el tamaño permitido (500 KB).')); req.destroy(); } });
+    req.on('data', chunk => { raw += chunk; if (raw.length > maxBytes) { reject(new Error(`La petición supera el tamaño permitido (${Math.round(maxBytes/1_000_000)} MB).`)); req.destroy(); } });
     req.on('end', () => { try { resolve(JSON.parse(raw || '{}')); } catch { reject(new Error('JSON no válido.')); } });
     req.on('error', reject);
   });
@@ -53,6 +53,69 @@ function findRequestedCalories(message) {
   const value = Number(last[1].replace(',', '.'));
   return Number.isFinite(value) && value >= 100 && value <= 3000 ? value : null;
 }
+
+function nutritionFromOff(product) {
+  const n = product?.nutriments || {};
+  const pick = (...keys) => {
+    for (const key of keys) {
+      const value = n[key];
+      if (value !== undefined && value !== null && value !== '' && Number.isFinite(Number(value))) return Number(value);
+    }
+    return null;
+  };
+  const kcalDirect = pick('energy-kcal_100g');
+  const energyKj = pick('energy-kj_100g');
+  const kcal = kcalDirect !== null ? kcalDirect : (energyKj !== null ? energyKj / 4.184 : null);
+  const protein = pick('proteins_100g');
+  const carbs = pick('carbohydrates_100g');
+  const fat = pick('fat_100g');
+  if ([kcal, protein, carbs, fat].some(v => v === null)) return null;
+  if (kcal < 0 || kcal > 950 || protein < 0 || protein > 100 || carbs < 0 || carbs > 100 || fat < 0 || fat > 100) return null;
+  return {kcal, protein, carbs, fat};
+}
+function normalizeText(value) {
+  return String(value || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function scoreOffProduct(product, query, brand) {
+  const name = normalizeText(product?.product_name || product?.product_name_es || '');
+  const q = normalizeText(query);
+  if (!name || !q) return 0;
+  const tokens = q.split(' ').filter(x => x.length > 2);
+  const matched = tokens.filter(t => name.includes(t)).length;
+  let score = tokens.length ? matched / tokens.length : 0;
+  const b = normalizeText(brand);
+  const pb = normalizeText(product?.brands || '');
+  if (b && pb && (pb.includes(b) || b.includes(pb))) score += 0.2;
+  if (name === q) score += 0.4;
+  return score;
+}
+async function openFoodFactsLookup({ean, name, brand}) {
+  const headers = {'Accept':'application/json','User-Agent':'MiProgresoFitness/1.0 (nutrition lookup)'};
+  const fields = 'code,product_name,product_name_es,brands,nutriments,quantity,image_nutrition_url,nutrition_data_per';
+  if (ean && /^\d{8,14}$/.test(String(ean))) {
+    const response = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(ean)}.json?fields=${fields}`, {headers, signal:AbortSignal.timeout(12000)});
+    if (response.ok) {
+      const data = await response.json();
+      const product = data?.product;
+      const nutrition = data?.status === 1 ? nutritionFromOff(product) : null;
+      if (nutrition) return { ...nutrition, source:'Open Food Facts', verified:true, estimated:false, match:'barcode', productName:product.product_name || product.product_name_es || name, brand:product.brands || brand || '', labelImage:product.image_nutrition_url || '' };
+    }
+  }
+  if (!name) return null;
+  const search = new URL('https://world.openfoodfacts.org/api/v2/search');
+  search.searchParams.set('search_terms', name);
+  search.searchParams.set('page_size', '12');
+  search.searchParams.set('fields', fields);
+  const response = await fetch(search, {headers, signal:AbortSignal.timeout(12000)});
+  if (!response.ok) return null;
+  const data = await response.json();
+  const candidates = (data.products || []).map(product => ({product, nutrition:nutritionFromOff(product), score:scoreOffProduct(product,name,brand)})).filter(x=>x.nutrition).sort((a,b)=>b.score-a.score);
+  const best = candidates[0];
+  // Avoid assigning unrelated products based on a weak text match.
+  if (!best || best.score < (normalizeText(name).split(' ').filter(x=>x.length>2).length < 2 ? 0.85 : 0.60)) return null;
+  return { ...best.nutrition, source:'Open Food Facts', verified:true, estimated:false, match:'name', matchScore:best.score, productName:best.product.product_name || best.product.product_name_es || name, brand:best.product.brands || brand || '', labelImage:best.product.image_nutrition_url || '' };
+}
+
 function buildVerifiedMeal(meal, context, message) {
   if (!meal || !Array.isArray(meal.ingredients) || !meal.ingredients.length) return null;
   const foods = [
@@ -126,6 +189,98 @@ function buildVerifiedMeal(meal, context, message) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+
+  // Buscador del catálogo de Consum. La tienda expone este endpoint REST interno
+  // (Aktios); se consulta desde el servidor para evitar CORS en el navegador.
+  if (req.method === 'GET' && url.pathname === '/api/consum/search') {
+    const q = String(url.searchParams.get('q') || '').trim().slice(0, 100);
+    if (!q) return send(res, 200, {products:[], totalCount:0, hasMore:false, offset:0, source:'Consum'});
+    if (q.length === 1) return send(res, 400, {error:'Escribe al menos 2 caracteres para buscar en Consum.'});
+    const offset = Math.max(0, Math.min(100000, Number(url.searchParams.get('offset') || 0) || 0));
+    try {
+      const apiUrl = new URL('https://tienda.consum.es/api/rest/V1.0/catalog/product');
+      if (q) apiUrl.searchParams.set('q', q);
+      apiUrl.searchParams.set('limit', '24');
+      apiUrl.searchParams.set('offset', String(offset));
+      apiUrl.searchParams.set('showRecommendations', 'false');
+      const upstream = await fetch(apiUrl, {
+        headers: {
+          'Accept':'application/json, text/plain, */*',
+          'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36',
+          'Origin':'https://tienda.consum.es',
+          'Referer':'https://tienda.consum.es/es'
+        },
+        signal: AbortSignal.timeout(15000)
+      });
+      const raw = await upstream.text();
+      if (!upstream.ok) return send(res, 502, {error:`Consum ha respondido con el error ${upstream.status}. Prueba de nuevo más tarde.`});
+      let payload;
+      try { payload = JSON.parse(raw); } catch { return send(res, 502, {error:'Consum no ha devuelto una respuesta JSON válida.'}); }
+      const products = (Array.isArray(payload.products) ? payload.products : []).map(p => {
+        const d = p.productData || {};
+        const media = (Array.isArray(p.media) ? p.media : []).filter(m => m && m.url).sort((a,b)=>(a.order||0)-(b.order||0));
+        const code = String(p.code || p.id || '');
+        let productUrl = d.url || '';
+        if (productUrl && !/^https?:\/\//i.test(productUrl)) productUrl = `https://tienda.consum.es/${productUrl.replace(/^\/+/, '')}`;
+        if (!productUrl) productUrl = 'https://tienda.consum.es/es';
+        const prices = p.priceData?.prices || [];
+        const priceEntry = prices.find(x=>x.id==='OFFER_PRICE') || prices.find(x=>x.id==='PRICE');
+        const priceValue = priceEntry?.value || {};
+        return {
+          id:code, name:String(d.name || '').trim(), brand:String(d.brand?.name || '').trim(),
+          description:String(d.description || '').trim(), image:media[0]?.url || d.imageURL || '',
+          url:productUrl, category:String(p.categories?.[0]?.name || 'Productos Consum'),
+          ean:String(p.ean || ''), price:priceValue.centAmount ?? null,
+          pricePerUnit:priceValue.centUnitAmount ?? null, unit:String(p.priceData?.unitPriceUnitType || '')
+        };
+      }).filter(p=>p.name);
+      return send(res, 200, {products, totalCount:Number(payload.totalCount || products.length), hasMore:!!payload.hasMore, offset, source:'Consum'});
+    } catch (err) {
+      const timeout = err.name === 'TimeoutError' || err.name === 'AbortError';
+      return send(res, 502, {error:timeout ? 'Consum está tardando demasiado en responder. Inténtalo de nuevo.' : 'No se ha podido conectar con la tienda de Consum.'});
+    }
+  }
+  // Completa macros desde Open Food Facts: primero EAN exacto y, si falta, búsqueda por nombre/marca.
+  if (req.method === 'GET' && url.pathname === '/api/nutrition/lookup') {
+    const ean = String(url.searchParams.get('ean') || '').trim().slice(0, 20);
+    const name = String(url.searchParams.get('name') || '').trim().slice(0, 140);
+    const brand = String(url.searchParams.get('brand') || '').trim().slice(0, 100);
+    if (!ean && name.length < 2) return send(res, 400, {error:'Indica un código EAN o un nombre de producto.'});
+    try {
+      const result = await openFoodFactsLookup({ean,name,brand});
+      return send(res, 200, result ? {found:true,...result} : {found:false,source:'Open Food Facts',message:'No se han encontrado datos nutricionales suficientemente fiables para este producto.'});
+    } catch (err) {
+      return send(res, 200, {found:false,source:'Open Food Facts',message:'No se ha podido consultar la base nutricional en este momento.'});
+    }
+  }
+  // Extrae los valores por 100 g/ml de una foto de la tabla nutricional subida voluntariamente por el usuario.
+  if (req.method === 'POST' && url.pathname === '/api/nutrition/label') {
+    if (!API_KEY) return send(res, 503, {error:'Para leer etiquetas con IA, configura GEMINI_API_KEY en el servidor.'});
+    try {
+      const body = await readBody(req, 5_500_000);
+      const mimeType = String(body.mimeType || '').toLowerCase();
+      const base64 = String(body.imageBase64 || '').replace(/^data:[^;]+;base64,/,'');
+      if (!['image/jpeg','image/png','image/webp'].includes(mimeType) || !base64 || base64.length > 5_000_000) return send(res,400,{error:'Sube una imagen JPG, PNG o WebP de menos de 3,5 MB.'});
+      const prompt = 'Lee la tabla nutricional de esta fotografía. Devuelve exclusivamente JSON con los campos kcal, protein, carbs y fat, todos como números por 100 g o 100 ml. Usa energía en kcal (convierte kJ si hace falta). protein=proteínas, carbs=hidratos de carbono, fat=grasas. Si la etiqueta solo da valores por porción y no indica el peso de la porción, o un dato no es legible, devuelve null para ese campo. No inventes ni estimes. Si la foto no contiene una tabla nutricional legible, devuelve los cuatro campos null. Incluye unit como "100 g" o "100 ml" según la etiqueta.';
+      let payload = null, lastError = '';
+      for (const model of MODELS) {
+        const apiRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(API_KEY)}`, {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:mimeType,data:base64}}]}],generationConfig:{responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:{kcal:{type:'NUMBER',nullable:true},protein:{type:'NUMBER',nullable:true},carbs:{type:'NUMBER',nullable:true},fat:{type:'NUMBER',nullable:true},unit:{type:'STRING'}},required:['kcal','protein','carbs','fat','unit']},temperature:0,maxOutputTokens:250}})
+        });
+        payload = await apiRes.json().catch(()=>({}));
+        if (apiRes.ok) break;
+        lastError = payload?.error?.message || `Error ${apiRes.status}`;
+        if (![404,429,500,502,503,504].includes(apiRes.status)) return send(res,502,{error:'No se ha podido leer la etiqueta: '+lastError});
+      }
+      const output = payload?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('') || '';
+      let parsed; try { parsed=JSON.parse(output); } catch { parsed=null; }
+      if (!parsed || ['kcal','protein','carbs','fat'].some(k=>parsed[k]===null || !Number.isFinite(Number(parsed[k])))) return send(res,422,{error:'No he podido leer todos los valores. Prueba con una foto más nítida, recta y con la tabla completa.'});
+      const values={kcal:Number(parsed.kcal),protein:Number(parsed.protein),carbs:Number(parsed.carbs),fat:Number(parsed.fat)};
+      if (values.kcal<0||values.kcal>950||['protein','carbs','fat'].some(k=>values[k]<0||values[k]>100)) return send(res,422,{error:'Los valores detectados no parecen válidos. Revisa la fotografía.'});
+      return send(res,200,{found:true,...values,source:'Etiqueta leída con IA',verified:true,estimated:false,unit:parsed.unit||'100 g'});
+    } catch (err) { return send(res,500,{error:err.message||'No se ha podido procesar la fotografía.'}); }
+  }
   if (req.method === 'POST' && url.pathname === '/api/chat') {
     if (!API_KEY) return send(res, 503, {error:'Falta configurar GEMINI_API_KEY en el servidor.'});
     try {

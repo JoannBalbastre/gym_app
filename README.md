@@ -37,6 +37,10 @@ La aplicación está pensada para que puedas consultar tu planificación, regist
 - Seguimiento de proteínas, hidratos de carbono y grasas.
 - Registro y personalización de alimentos.
 - Control de la alimentación en función de tus objetivos.
+- Buscador conectado al catálogo online de Consum: permite buscar productos, consultar sus fotos, marca, categoría, precio y EAN, y añadirlos a tu despensa personal.
+- Carga progresiva de resultados para explorar el catálogo sin importar miles de productos innecesariamente.
+- Al añadir un producto, intenta recuperar los macros por EAN y después por nombre/marca desde Open Food Facts. Si no encuentra una coincidencia fiable, aplica una estimación local solo para alimentos reconocibles; si no, deja los campos pendientes.
+- Puedes subir una foto JPG/PNG/WebP de la tabla nutricional y Gemini extrae kcal, proteínas, hidratos y grasas por 100 g/ml. Los valores quedan editables y se indica su procedencia.
 
 ### 💪 Entrenamientos
 - Rutinas organizadas por días.
@@ -135,6 +139,18 @@ node server.js
 ```
 
 Si cierras CMD, tendrás que volver a configurar la variable de entorno de la clave API.
+
+---
+
+## 🛒 Conexión con el catálogo de Consum
+
+En la pestaña **Alimentación → Ingredientes** encontrarás el bloque **Buscar en todo Consum**. Puedes escribir un alimento (por ejemplo, «yogur griego») o dejar el campo vacío para explorar el catálogo. Usa «Cargar más productos» para avanzar por los resultados y «Añadir a mis ingredientes» para guardar un producto en tu catálogo local.
+
+La conexión se realiza desde `server.js` mediante el endpoint REST que utiliza la propia tienda online de Consum (`/api/rest/V1.0/catalog/product`). No es una API pública oficial documentada por Consum y puede cambiar o limitar el acceso. La disponibilidad, el surtido y los precios pueden variar según la zona. La conexión necesita que arranques la aplicación con `node server.js`; abrir el HTML directamente como archivo no activa el buscador.
+
+Consum no siempre entrega los datos nutricionales como campos estructurados. Al importar un producto, el servidor consulta Open Food Facts usando su EAN y, si no hay coincidencia, intenta una búsqueda prudente por nombre/marca. Si no encuentra datos fiables, aplica una estimación orientativa solo cuando reconoce el tipo de alimento; de lo contrario deja los macros pendientes.
+
+En «Añadir un ingrediente nuevo» puedes pulsar «Buscar macros automáticamente» o subir una foto nítida de la tabla nutricional. La lectura de imágenes usa la clave GEMINI_API_KEY configurada para el asistente y envía la foto a Google Gemini para extraer los valores; no se hace sin que pulses el selector de foto. La etiqueta detectada se marca como leída con IA y puedes revisar o corregir los cuatro campos antes de guardar. La foto frontal del envase no suele bastar: debe verse la tabla nutricional. Open Food Facts es una base colaborativa, así que revisa siempre que la coincidencia sea el producto y formato exactos.
 
 ---
 

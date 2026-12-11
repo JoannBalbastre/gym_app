@@ -30,3 +30,12 @@ MODELOS
 Puedes cambiar el orden usando, por ejemplo:
    set "GEMINI_MODELS=gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-3.8-flash"
 No escribas nunca la clave dentro del HTML ni la compartas.
+
+BUSCADOR DE PRODUCTOS DE CONSUM
+En Alimentación > Ingredientes encontrarás «Buscar en todo Consum». Puedes buscar por nombre o dejar la búsqueda vacía para explorar el catálogo. Usa «Cargar más productos» para avanzar y «Añadir a mis ingredientes» para guardar un producto.
+
+La búsqueda se realiza desde server.js usando el endpoint REST que utiliza la tienda online de Consum. No es una API pública oficial documentada por Consum y puede cambiar o limitar el acceso. Por eso debes abrir la aplicación con node server.js (no haciendo doble clic en el HTML). Los productos importados se guardan en tu catálogo local.
+
+MACROS AUTOMÁTICOS Y ETIQUETAS
+Al añadir un producto, el servidor intenta recuperar kcal, proteínas, hidratos y grasas por EAN en Open Food Facts; si no hay código, prueba una coincidencia prudente por nombre y marca. Si no hay datos fiables, usa una estimación local solo para alimentos reconocibles; en otros casos deja los macros pendientes.
+En «Añadir un ingrediente nuevo» puedes usar «Buscar macros automáticamente» o seleccionar una foto JPG, PNG o WebP de la tabla nutricional. Gemini lee los valores por 100 g/ml y los rellena para que puedas revisarlos. Esta lectura necesita GEMINI_API_KEY configurada y envía la foto a Google Gemini solo cuando tú la seleccionas. La foto debe mostrar la tabla nutricional, no solo el frontal del envase. Open Food Facts es una base colaborativa: comprueba que la coincidencia corresponda al producto y formato exactos.

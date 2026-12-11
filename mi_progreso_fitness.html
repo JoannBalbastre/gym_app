@@ -818,6 +818,20 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
 }
 
 /* Catálogo de ingredientes */
+.consum-live-search{margin:16px 0 20px;padding:15px;border:1px solid #6a542d;border-radius:14px;background:linear-gradient(145deg,#19150e,#100e0b)}
+.consum-live-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#f1d58d;font-weight:800;font-size:13px}
+.consum-live-heading span{font-size:10px;color:#a99e88;font-weight:600}
+.consum-live-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#consumLiveStatus{margin:9px 0}
+#consumLiveResults:empty{display:none}
+.consum-live-result{overflow:hidden;border:1px solid #403522;border-radius:12px;background:#0d0b08;min-width:0}
+.consum-live-result .catalog-photo{height:125px}
+.consum-live-result .catalog-body{padding:10px}
+.consum-live-result h4{font:800 12px Manrope;line-height:1.35;margin:5px 0;color:#f5ecd8}
+.consum-live-result .catalog-pack{font-size:10px;color:#aaa18f;line-height:1.4;min-height:26px}
+.consum-live-result .catalog-actions{margin-top:9px}
+.consum-live-result .catalog-actions button{width:100%}
+@media(max-width:560px){.consum-live-controls{grid-template-columns:1fr}.consum-live-result .catalog-photo{height:105px}}
 .catalog-warning{padding:12px 14px;border:1px solid #70572c;background:#21190e;border-radius:12px;color:#d7c69f;font-size:12px;line-height:1.55;margin:12px 0 16px}
 .catalog-tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(180px,.8fr);gap:9px;margin-bottom:16px}
 .catalog-groups{display:grid;gap:20px}
@@ -938,6 +952,8 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
 .catalog-add-grid input{min-width:0}
 .catalog-item .catalog-delete{margin-left:auto;border:1px solid #70403b;background:#241311;color:#ffaaa4;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:800}
 @media(max-width:560px){.catalog-add-grid{grid-template-columns:1fr}}
+
+.catalog-nutrition-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.catalog-nutrition-tools label{cursor:pointer;margin:0}.catalog-nutrition-tools .smallmuted{flex-basis:100%}.catalog-nutrition-tools input[type=file]{display:none}
 </style>
 </head>
 <body>
@@ -1107,9 +1123,17 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
       <input id="catalogSearch" class="foodinput" type="search" placeholder="Buscar ingrediente o marca…">
       <select id="catalogCategory" class="foodinput" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
     </div>
+    <div class="consum-live-search">
+      <div class="consum-live-heading"><strong><i class="fa-solid fa-store"></i> Buscar en todo Consum</strong><span>Catálogo online</span></div>
+      <div class="consum-live-controls"><input id="consumLiveQuery" class="foodinput" type="search" placeholder="Ej. yogur griego, pechuga de pollo, arroz…"><button id="consumLiveSearchBtn" class="btn small" type="button"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button></div>
+      <p class="smallmuted">Al añadir un producto, la aplicación intentará completar sus macros con el código de barras o el nombre. Si no encuentra una coincidencia fiable, ofrecerá una estimación orientativa cuando sea posible.</p>
+      <div id="consumLiveStatus" class="smallmuted" aria-live="polite"></div>
+      <div id="consumLiveResults" class="catalog-grid"></div>
+      <div class="btnrow"><button id="consumLoadMore" class="btn secondary small hidden" type="button">Cargar más productos</button></div>
+    </div>
     <details class="catalog-add-panel">
       <summary><i class="fa-solid fa-plus-circle"></i> Añadir un ingrediente nuevo</summary>
-      <p class="smallmuted">Puedes añadir el enlace del producto de Consum y el enlace directo de su fotografía. Si dejas los macros vacíos, quedarán pendientes de completar.</p>
+      <p class="smallmuted">Puedes completar los macros automáticamente buscando el producto o subir una foto nítida de su tabla nutricional para leerla. Los datos detectados se pueden revisar y editar antes de guardar.</p>
       <div class="catalog-add-grid">
         <label>Nombre del ingrediente<input id="newIngName" class="foodinput" placeholder="Ej. Pechuga de pollo"></label>
         <label>Categoría<input id="newIngCategory" class="foodinput" list="ingredientCategories" placeholder="Ej. Carnes, embutidos y huevos"></label>
@@ -1122,6 +1146,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#3b2c13 0,transparent 34%),r
         <label>Hidratos / 100 g<input id="newIngC" class="foodinput" type="number" min="0" step="0.1" placeholder="Opcional"></label>
         <label>Grasas / 100 g<input id="newIngF" class="foodinput" type="number" min="0" step="0.1" placeholder="Opcional"></label>
       </div>
+      <div class="catalog-nutrition-tools"><button class="btn secondary small" id="autoFillNewIng" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i> Buscar macros automáticamente</button><label class="btn secondary small" for="nutritionLabelPhoto"><i class="fa-solid fa-camera"></i> Leer foto de etiqueta</label><input id="nutritionLabelPhoto" type="file" accept="image/jpeg,image/png,image/webp" class="hidden"><span id="nutritionLabelStatus" class="smallmuted" aria-live="polite"></span></div>
       <div class="btnrow"><button class="btn small" id="saveNewIngredient" type="button">Guardar ingrediente</button></div>
     </details>
     <div id="catalogGroups" class="catalog-groups"></div>
@@ -1167,6 +1192,8 @@ const months=['Feb 27','Mar 27','Abr 27','May 27','Jun 27','Jul 27','Ago 27','Se
 const defaults={profile:{name:'Mi perfil',weight:57.5,age:21,height:170,targetWeight:68.5},weights:months.map((m,i)=>i===0?57.5:''),goal:2540,macros:{protein:125,fat:80,carbs:330},selected:[],custom:[],foodLibrary:[],dayKey:new Date().toDateString(),mealOverrides:{},deletedMeals:[],dayMenus:null};
 let state={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};state.profile={...defaults.profile,...(state.profile||{})};state.macros={...defaults.macros,...(state.macros||{})};if(state.macros.protein===115&&state.macros.fat===70&&state.macros.carbs===350){state.macros={protein:125,fat:80,carbs:330};}if(state.profile.targetWeight===60||state.profile.targetWeight===65.2)state.profile.targetWeight=68.5;state.chatHistory=Array.isArray(state.chatHistory)?state.chatHistory:[];state.mealOverrides=state.mealOverrides||{};state.deletedMeals=Array.isArray(state.deletedMeals)?state.deletedMeals:[];state.foodLibrary=Array.isArray(state.foodLibrary)?state.foodLibrary:[];state.catalogOverrides=state.catalogOverrides||{};
 function save(){localStorage.setItem(STORE,JSON.stringify(state))}
+// Reinicio único del catálogo de ingredientes para que el usuario lo construya desde cero.
+if(!state.ingredientCatalogResetV1){state.customIngredients=[];state.catalogOverrides={};state.deletedIngredientNames=[];state.foodLibrary=[];state.ingredientCatalogResetV1=true;save()}
 function toast(msg='Guardado correctamente'){let t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
 function num(v){return Number(v)||0}
 function fmt(n){return Math.round(n).toLocaleString('es-ES')}
@@ -1525,7 +1552,8 @@ $('#cancelResetDay').addEventListener('click',()=>$('#resetDayConfirm').classLis
 $('#confirmResetDay').addEventListener('click',()=>{state.selected=[];save();updateTotals();$('#resetDayConfirm').classList.add('hidden');toast('Registro diario reiniciado')});
 function addIngredientRow(name='',grams='',kcal='',protein=null,carbs=null,fat=null){
  let d=document.createElement('div');d.className='ingredientrow';
- const guessed=nutritionPer100(name||'');
+ const savedNutrition=state.foodLibrary.find(x=>String(x.name||'').toLocaleLowerCase('es')===String(name||'').toLocaleLowerCase('es'));
+ const guessed=savedNutrition?.needsLabel?{p:'',c:'',f:''}:nutritionPer100(name||'');
  const p=protein===null||protein===''?guessed.p:protein,c=carbs===null||carbs===''?guessed.c:carbs,f=fat===null||fat===''?guessed.f:fat;
  const safe=String(name).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
  d.innerHTML=`<input class="foodinput ingname" placeholder="Ingrediente" title="Nombre del alimento" value="${safe}"><input class="foodinput inggrams" type="number" min="0" step="0.1" placeholder="g/ml" title="Cantidad en gramos o mililitros" value="${grams}"><input class="foodinput ingkcal" type="number" min="0" step="0.1" placeholder="kcal/100g" title="Calorías por 100 g/ml" value="${kcal}"><input class="foodinput ingprotein" type="number" min="0" step="0.1" placeholder="g/100g" title="Proteínas por 100 g/ml" value="${p}"><input class="foodinput ingcarbs" type="number" min="0" step="0.1" placeholder="g/100g" title="Hidratos por 100 g/ml" value="${c}"><input class="foodinput ingfat" type="number" min="0" step="0.1" placeholder="g/100g" title="Grasas por 100 g/ml" value="${f}"><button class="btn secondary small removeing" type="button" aria-label="Eliminar ingrediente">×</button>`;
@@ -1542,32 +1570,8 @@ function calcCustom(){
  return Math.round(total)
 }
 
-const consumCatalog=[{"cat":"Lácteos y proteínas","name":"Yogur griego natural","brand":"Consultar marcas en Consum","g":null,"kcal":121,"p":3.6,"c":3.8,"f":10,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Yogur griego azucarado","brand":"Consultar marcas en Consum","g":null,"kcal":135,"p":3.2,"c":11.5,"f":8.5,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Yogures altos en proteína","brand":"Consultar marcas en Consum","g":null,"kcal":65,"p":10,"c":5,"f":0.5,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Skyr natural","brand":"Consultar marcas en Consum","g":null,"kcal":63,"p":11,"c":4,"f":0.2,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Skyr de sabores","brand":"Consultar marcas en Consum","g":null,"kcal":75,"p":10,"c":7,"f":0.3,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Yogur natural","brand":"Consultar marcas en Consum","g":null,"kcal":59,"p":3.9,"c":4.9,"f":2.6,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Yogur de stracciatella","brand":"Consultar marcas en Consum","g":null,"kcal":145,"p":4,"c":17,"f":7,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Yogur de chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":120,"p":4,"c":16,"f":4,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Queso mozzarella","brand":"Consultar marcas en Consum","g":null,"kcal":254,"p":18,"c":2.8,"f":19,"emoji":"🧀","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Queso rallado","brand":"Consultar marcas en Consum","g":null,"kcal":350,"p":26,"c":2,"f":27,"emoji":"🧀","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Queso en lonchas","brand":"Consultar marcas en Consum","g":null,"kcal":300,"p":20,"c":3,"f":23,"emoji":"🧀","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Queso semicurado","brand":"Consultar marcas en Consum","g":null,"kcal":380,"p":25,"c":1,"f":31,"emoji":"🧀","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Queso curado","brand":"Consultar marcas en Consum","g":null,"kcal":420,"p":27,"c":0.5,"f":35,"emoji":"🧀","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Leche semidesnatada","brand":"Consultar marcas en Consum","g":null,"kcal":47,"p":3.2,"c":4.8,"f":1.6,"emoji":"🥛","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Batidos de leche y cacao","brand":"Consultar marcas en Consum","g":null,"kcal":75,"p":3.2,"c":10,"f":2.2,"emoji":"🥛","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Lácteos y proteínas","name":"Bebidas lácteas con proteínas","brand":"Consultar marcas en Consum","g":null,"kcal":60,"p":8,"c":5,"f":1,"emoji":"🥛","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Pechuga de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":110,"p":23,"c":0,"f":1.5,"emoji":"🍗","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Contramuslos de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":145,"p":19,"c":0,"f":8,"emoji":"🍗","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Muslos de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":150,"p":18,"c":0,"f":9,"emoji":"🍗","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Solomillo de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":110,"p":23,"c":0,"f":1.5,"emoji":"🍗","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Pechuga de pavo fresca","brand":"Consultar marcas en Consum","g":null,"kcal":110,"p":24,"c":0,"f":1.5,"emoji":"🍗","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Filetes de pavo","brand":"Consultar marcas en Consum","g":null,"kcal":110,"p":24,"c":0,"f":1.5,"emoji":"🍗","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Carne picada de ternera","brand":"Consultar marcas en Consum","g":null,"kcal":176,"p":20,"c":0,"f":10,"emoji":"🥩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Carne picada mixta","brand":"Consultar marcas en Consum","g":null,"kcal":230,"p":18,"c":0,"f":17,"emoji":"🥩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Hamburguesas de ternera","brand":"Consultar marcas en Consum","g":null,"kcal":230,"p":17,"c":1,"f":18,"emoji":"🥩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Hamburguesas de pollo","brand":"Consultar marcas en Consum","g":null,"kcal":170,"p":17,"c":5,"f":9,"emoji":"🍗","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Solomillo de cerdo","brand":"Consultar marcas en Consum","g":null,"kcal":120,"p":22,"c":0,"f":3.5,"emoji":"🥩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Lomo de cerdo","brand":"Consultar marcas en Consum","g":null,"kcal":145,"p":21,"c":0,"f":6,"emoji":"🥩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Chuletas de cerdo","brand":"Consultar marcas en Consum","g":null,"kcal":220,"p":20,"c":0,"f":15,"emoji":"🥩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Ternera para guisar","brand":"Consultar marcas en Consum","g":null,"kcal":170,"p":21,"c":0,"f":9,"emoji":"🥩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Filetes de ternera","brand":"Consultar marcas en Consum","g":null,"kcal":170,"p":21,"c":0,"f":9,"emoji":"🥩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Jamón serrano","brand":"Consultar marcas en Consum","g":null,"kcal":241,"p":31,"c":0.5,"f":13,"emoji":"🥓","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Lomo embuchado","brand":"Consultar marcas en Consum","g":null,"kcal":250,"p":35,"c":0.5,"f":12,"emoji":"🥩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Chorizo","brand":"Consultar marcas en Consum","g":null,"kcal":455,"p":24,"c":2,"f":38,"emoji":"🥓","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Salchichón","brand":"Consultar marcas en Consum","g":null,"kcal":420,"p":24,"c":1,"f":35,"emoji":"🥓","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Fuet","brand":"Consultar marcas en Consum","g":null,"kcal":450,"p":26,"c":1,"f":38,"emoji":"🥓","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Bacon","brand":"Consultar marcas en Consum","g":null,"kcal":400,"p":13,"c":1,"f":38,"emoji":"🥓","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Carnes, embutidos y huevos","name":"Huevos tamaño L","brand":"Consultar marcas en Consum","g":null,"kcal":143,"p":12.6,"c":0.7,"f":9.5,"emoji":"🥚","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Pescados y conservas","name":"Atún al natural","brand":"Consultar marcas en Consum","g":null,"kcal":116,"p":26,"c":0,"f":1,"emoji":"🐟","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Pescados y conservas","name":"Atún en aceite de oliva","brand":"Consultar marcas en Consum","g":null,"kcal":200,"p":25,"c":0,"f":11,"emoji":"🐟","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Pescados y conservas","name":"Gambas peladas","brand":"Consultar marcas en Consum","g":null,"kcal":99,"p":24,"c":0.2,"f":0.3,"emoji":"🍤","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Pescados y conservas","name":"Sepia","brand":"Consultar marcas en Consum","g":null,"kcal":79,"p":16,"c":0.8,"f":1.2,"emoji":"🦑","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Pescados y conservas","name":"Calamares","brand":"Consultar marcas en Consum","g":null,"kcal":92,"p":16,"c":3,"f":1.5,"emoji":"🦑","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Pescados y conservas","name":"Pulpo cocido","brand":"Consultar marcas en Consum","g":null,"kcal":82,"p":15,"c":2.2,"f":1,"emoji":"🐙","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Arroz Especial Paella D.O. Valencia","brand":"LA FALLERA","g":1000,"kcal":351,"p":6.8,"c":78,"f":1.1,"emoji":"🍚","img":"https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7001746_001.jpg?t=20240316091501","labelImg":"https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7001746_003.jpg?t=20240316091501","pack":"Paquete 1 kg · Código Consum 7001746","verified":true,"url":"https://tienda.consum.es/es/p/arroz-especial-paella-do-valencia-paquete/7001746"},{"cat":"Arroz, pasta y carbohidratos","name":"Arroz largo","brand":"Consultar marcas en Consum","g":null,"kcal":360,"p":7,"c":80,"f":0.7,"emoji":"🍚","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Macarrones","brand":"Consultar marcas en Consum","g":null,"kcal":359,"p":13,"c":72,"f":1.5,"emoji":"🍝","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Espaguetis","brand":"Consultar marcas en Consum","g":null,"kcal":359,"p":13,"c":72,"f":1.5,"emoji":"🍝","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Tallarines","brand":"Consultar marcas en Consum","g":null,"kcal":359,"p":13,"c":72,"f":1.5,"emoji":"🍜","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Harina de avena","brand":"Consultar marcas en Consum","g":null,"kcal":389,"p":16.9,"c":66.3,"f":6.9,"emoji":"🌾","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Cereales de maíz","brand":"Consultar marcas en Consum","g":null,"kcal":370,"p":7,"c":84,"f":1,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Cereales de chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":385,"p":6,"c":80,"f":4,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Pan de molde blanco","brand":"Consultar marcas en Consum","g":null,"kcal":265,"p":9,"c":49,"f":3.2,"emoji":"🍞","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Pan de hamburguesa","brand":"Consultar marcas en Consum","g":null,"kcal":280,"p":9,"c":50,"f":5,"emoji":"🍞","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Pan de pita","brand":"Consultar marcas en Consum","g":null,"kcal":275,"p":9,"c":55,"f":1.5,"emoji":"🍞","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Tortillas de trigo","brand":"Consultar marcas en Consum","g":null,"kcal":312,"p":8.3,"c":52.1,"f":7.7,"emoji":"🌯","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Patatas","brand":"Consultar marcas en Consum","g":null,"kcal":77,"p":2,"c":17,"f":0.1,"emoji":"🥔","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Arroz, pasta y carbohidratos","name":"Boniato","brand":"Consultar marcas en Consum","g":null,"kcal":86,"p":1.6,"c":20,"f":0.1,"emoji":"🍠","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutos secos y grasas saludables","name":"Crema de cacahuete","brand":"Consultar marcas en Consum","g":null,"kcal":588,"p":25,"c":20,"f":50,"emoji":"🥜","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutos secos y grasas saludables","name":"Crema de almendras","brand":"Consultar marcas en Consum","g":null,"kcal":614,"p":21,"c":19,"f":56,"emoji":"🌰","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutos secos y grasas saludables","name":"Cacahuetes tostados","brand":"Consultar marcas en Consum","g":null,"kcal":585,"p":25,"c":16,"f":49,"emoji":"🥜","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutos secos y grasas saludables","name":"Almendras","brand":"Consultar marcas en Consum","g":null,"kcal":579,"p":21.2,"c":21.6,"f":49.9,"emoji":"🌰","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutos secos y grasas saludables","name":"Pistachos","brand":"Consultar marcas en Consum","g":null,"kcal":560,"p":20.2,"c":27.2,"f":45.3,"emoji":"🥜","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutos secos y grasas saludables","name":"Aceite de oliva","brand":"Consultar marcas en Consum","g":null,"kcal":884,"p":0,"c":0,"f":100,"emoji":"🫒","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutos secos y grasas saludables","name":"Aguacate","brand":"Consultar marcas en Consum","g":null,"kcal":160,"p":2,"c":8.5,"f":15,"emoji":"🥑","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutas","name":"Plátanos","brand":"Consultar marcas en Consum","g":null,"kcal":89,"p":1.1,"c":22.8,"f":0.3,"emoji":"🍌","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutas","name":"Manzanas","brand":"Consultar marcas en Consum","g":null,"kcal":52,"p":0.3,"c":13.8,"f":0.2,"emoji":"🍎","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutas","name":"Peras","brand":"Consultar marcas en Consum","g":null,"kcal":57,"p":0.4,"c":15.2,"f":0.1,"emoji":"🍐","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutas","name":"Naranjas (para exprimir)","brand":"Consultar marcas en Consum","g":null,"kcal":47,"p":0.9,"c":11.8,"f":0.1,"emoji":"🍊","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Frutas","name":"Mandarinas","brand":"Consultar marcas en Consum","g":null,"kcal":53,"p":0.8,"c":13.3,"f":0.3,"emoji":"🍊","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Galletas María","brand":"Consultar marcas en Consum","g":null,"kcal":430,"p":7,"c":76,"f":11,"emoji":"🍪","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Galletas Digestive","brand":"Consultar marcas en Consum","g":null,"kcal":480,"p":7,"c":63,"f":22,"emoji":"🍪","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Galletas de avena","brand":"Consultar marcas en Consum","g":null,"kcal":460,"p":7,"c":65,"f":19,"emoji":"🍪","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Galletas con chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":490,"p":6,"c":66,"f":23,"emoji":"🍪","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Bizcochos","brand":"Consultar marcas en Consum","g":null,"kcal":390,"p":7,"c":68,"f":9,"emoji":"🍰","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Magdalenas","brand":"Consultar marcas en Consum","g":null,"kcal":430,"p":6,"c":50,"f":23,"emoji":"🧁","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Croissants","brand":"Consultar marcas en Consum","g":null,"kcal":406,"p":8,"c":45,"f":21,"emoji":"🥐","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Donuts","brand":"Consultar marcas en Consum","g":null,"kcal":430,"p":6,"c":50,"f":23,"emoji":"🍩","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Tortitas de arroz","brand":"Consultar marcas en Consum","g":null,"kcal":387,"p":8,"c":81,"f":3,"emoji":"🍚","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Tortitas de maíz","brand":"Consultar marcas en Consum","g":null,"kcal":380,"p":8,"c":79,"f":3,"emoji":"🍘","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Barritas de cereales","brand":"Consultar marcas en Consum","g":null,"kcal":390,"p":6,"c":70,"f":8,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Barritas de avena","brand":"Consultar marcas en Consum","g":null,"kcal":420,"p":8,"c":62,"f":14,"emoji":"🍫","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Barritas proteicas","brand":"Consultar marcas en Consum","g":null,"kcal":360,"p":30,"c":35,"f":10,"emoji":"🍫","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Crepes preparados","brand":"Consultar marcas en Consum","g":null,"kcal":230,"p":7,"c":28,"f":10,"emoji":"🥞","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Cereales rellenos de chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":430,"p":7,"c":75,"f":12,"emoji":"🥣","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Mermelada","brand":"Consultar marcas en Consum","g":null,"kcal":250,"p":0.3,"c":62,"f":0.1,"emoji":"🍓","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Miel","brand":"Consultar marcas en Consum","g":null,"kcal":304,"p":0.3,"c":82,"f":0,"emoji":"🍯","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Crema de cacao","brand":"Consultar marcas en Consum","g":null,"kcal":540,"p":6,"c":58,"f":31,"emoji":"🍫","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Cacao soluble","brand":"Consultar marcas en Consum","g":null,"kcal":380,"p":5,"c":80,"f":3,"emoji":"🍫","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Chocolate negro","brand":"Consultar marcas en Consum","g":null,"kcal":600,"p":8,"c":46,"f":43,"emoji":"🍫","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Desayunos y meriendas","name":"Chocolate con leche","brand":"Consultar marcas en Consum","g":null,"kcal":535,"p":7,"c":58,"f":30,"emoji":"🥛","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Ingredientes para recetas caseras","name":"Harina de trigo","brand":"Consultar marcas en Consum","g":null,"kcal":364,"p":10,"c":76,"f":1,"emoji":"🌾","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Ingredientes para recetas caseras","name":"Queso fresco batido","brand":"Consultar marcas en Consum","g":null,"kcal":46,"p":8,"c":4,"f":0.2,"emoji":"🧀","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Ingredientes para recetas caseras","name":"Cacao puro en polvo","brand":"Consultar marcas en Consum","g":null,"kcal":350,"p":24,"c":14,"f":21,"emoji":"🍫","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Ingredientes para recetas caseras","name":"Levadura química","brand":"Consultar marcas en Consum","g":null,"kcal":53,"p":0,"c":28,"f":0,"emoji":"🧁","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Ingredientes para recetas caseras","name":"Canela","brand":"Consultar marcas en Consum","g":null,"kcal":247,"p":4,"c":81,"f":1.2,"emoji":"🟤","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Ingredientes para recetas caseras","name":"Esencia de vainilla","brand":"Consultar marcas en Consum","g":null,"kcal":288,"p":0,"c":13,"f":0,"emoji":"🍦","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Suplementos seleccionados","name":"Proteína whey","brand":"Consultar marcas en Consum","g":null,"kcal":400,"p":80,"c":7,"f":6,"emoji":"🥤","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Suplementos seleccionados","name":"Proteína whey sabor chocolate","brand":"Consultar marcas en Consum","g":null,"kcal":400,"p":78,"c":9,"f":6,"emoji":"🍫","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Suplementos seleccionados","name":"Proteína whey sabor vainilla","brand":"Consultar marcas en Consum","g":null,"kcal":400,"p":80,"c":7,"f":6,"emoji":"🍦","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Suplementos seleccionados","name":"Proteína whey sabor fresa","brand":"Consultar marcas en Consum","g":null,"kcal":400,"p":78,"c":9,"f":6,"emoji":"🥤","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Suplementos seleccionados","name":"Creatina monohidrato","brand":"Consultar marcas en Consum","g":null,"kcal":0,"p":0,"c":0,"f":0,"emoji":"💪","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Suplementos seleccionados","name":"Batidos de proteínas preparados","brand":"Consultar marcas en Consum","g":null,"kcal":65,"p":10,"c":5,"f":1,"emoji":"🥤","url":"https://tienda.consum.es/es","estimated":true,"verified":false},{"cat":"Suplementos seleccionados","name":"Avena instantánea","brand":"Consultar marcas en Consum","g":null,"kcal":389,"p":16.9,"c":66.3,"f":6.9,"emoji":"🌾","url":"https://tienda.consum.es/es","estimated":true,"verified":false}]
-// Productos adicionales solicitados para completar literalmente la selección del usuario.
-consumCatalog.push(
- {cat:"Lácteos y proteínas",name:"Yogur griego",brand:"Consultar marcas en Consum",g:null,kcal:0,p:0,c:0,f:0,emoji:"🥣",url:"https://tienda.consum.es/es"},
- {cat:"Lácteos y proteínas",name:"Leche",brand:"Consultar marcas en Consum",g:null,kcal:0,p:0,c:0,f:0,emoji:"🥛",url:"https://tienda.consum.es/es"},
- {cat:"Carnes, embutidos y huevos",name:"Huevos",brand:"Consultar marcas en Consum",g:null,kcal:0,p:0,c:0,f:0,emoji:"🥚",url:"https://tienda.consum.es/es"},
- {cat:"Desayunos y meriendas",name:"Barritas de proteínas",brand:"Consultar marcas en Consum",g:null,kcal:0,p:0,c:0,f:0,emoji:"🍫",url:"https://tienda.consum.es/es"}
-);
-// Variantes concretas encontradas en la tienda online oficial de Consum (zona 46410).
-// Las imágenes usan los SKU oficiales; no se rellenan macros hasta poder leer la etiqueta de esa referencia.
-const consumVerifiedListings=[
- {cat:'Lácteos y proteínas',name:'Yogur griego natural CONSUM 1 kg',brand:'CONSUM',g:1000,emoji:'🥣',sku:'7463904',pack:'Tarrina 1 kg · SKU 7463904',url:'https://tienda.consum.es/es/p/yogur-griego-natural/7463904',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7463904_001.jpg',labelImg:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7463904_002.jpg'},
- {cat:'Lácteos y proteínas',name:'Yogur griego natural LA FAGEDA 4 × 125 g',brand:'LA FAGEDA',g:500,emoji:'🥣',sku:'7430544',pack:'Pack 4 × 125 g · SKU 7430544',url:'https://tienda.consum.es/es/p/yogur-griego-natural/7430544',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7430544_001.jpg'},
- {cat:'Lácteos y proteínas',name:'Yogur griego natural DANONE 4 × 110 g',brand:'DANONE',g:440,emoji:'🥣',sku:'7443963',pack:'Pack 4 × 110 g · SKU 7443963',url:'https://tienda.consum.es/es/p/yogur-griego-natural/7443963',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7443963_001.jpg'},
- {cat:'Lácteos y proteínas',name:'Yogur griego stracciatella DANONE 4 × 110 g',brand:'DANONE',g:440,emoji:'🥣',sku:'7443968',pack:'Pack 4 × 110 g · SKU 7443968',url:'https://tienda.consum.es/es/p/yogur-griego-stracciatella/7443968',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7443968_001.jpg'},
- {cat:'Lácteos y proteínas',name:'Leche semidesnatada CONSUM 1,5 L',brand:'CONSUM',g:1500,emoji:'🥛',sku:'7344781',pack:'Botella 1,5 L · SKU 7344781',url:'https://tienda.consum.es/es/p/leche-semidesnatada-botella/7344781',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7344781_001.jpg',labelImg:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7344781_002.jpg'},
- {cat:'Lácteos y proteínas',name:'Leche semidesnatada ASTURIANA 1 L',brand:'ASTURIANA',g:1000,emoji:'🥛',sku:'735399',pack:'Brik 1 L · SKU 735399',url:'https://tienda.consum.es/es/p/leche-semidesnatada-brik/735399',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/735399_001.jpg'},
- {cat:'Lácteos y proteínas',name:'Leche semidesnatada PASCUAL 1 L',brand:'PASCUAL',g:1000,emoji:'🥛',sku:'12542',pack:'Brik 1 L · SKU 12542',url:'https://tienda.consum.es/es/p/leche-semidesnatada-brik/12542',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/12542_001.jpg'},
- {cat:'Arroz, pasta y carbohidratos',name:'Arroz largo CONSUM 1 kg',brand:'CONSUM',g:1000,emoji:'🍚',sku:'7022754',pack:'Paquete 1 kg · SKU 7022754',url:'https://tienda.consum.es/es/p/arroz-largo-1-kg/7022754',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7022754_001.jpg'},
- {cat:'Arroz, pasta y carbohidratos',name:'Arroz redondo extra CONSUM 1 kg',brand:'CONSUM',g:1000,emoji:'🍚',sku:'7022762',pack:'Paquete 1 kg · SKU 7022762',url:'https://tienda.consum.es/es/p/arroz-redondo-extra-origen-espana-1-kg/7022762',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7022762_001.jpg'},
- {cat:'Carnes, embutidos y huevos',name:'Pechuga de pavo fileteada CONSUM',brand:'CONSUM',g:null,emoji:'🍗',sku:'5848916',pack:'Producto fresco al peso · SKU 5848916',url:'https://tienda.consum.es/es/p/pechuga-de-pavo-fileteada/5848916',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/5848916_001.jpg'},
- {cat:'Carnes, embutidos y huevos',name:'Contramuslos de pollo deshuesados CONSUM',brand:'CONSUM',g:null,emoji:'🍗',sku:'5948997',pack:'Bandeja / peso variable · SKU 5948997',url:'https://tienda.consum.es/es/p/contramuslos-de-pollo-deshuesados/5948997',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/5948997_001.jpg'},
- {cat:'Desayunos y meriendas',name:'Cereales Choco Krispies KELLOGG’S 420 g',brand:'KELLOGG’S',g:420,emoji:'🥣',sku:'7328235',pack:'Caja 420 g · SKU 7328235',url:'https://tienda.consum.es/es/p/cereales-choco-krispies-420-gr/7328235',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7328235_001.jpg'},
- {cat:'Desayunos y meriendas',name:'Cacao instantáneo COLA CAO 375 g',brand:'COLA CAO',g:375,emoji:'🍫',sku:'3287273',pack:'Paquete 375 g · SKU 3287273',url:'https://tienda.consum.es/es/p/cacao-instantaneo-turbo-375-gr/3287273',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/3287273_001.jpg'},
- {cat:'Desayunos y meriendas',name:'Galletas Tosta Rica CUÉTARA 760 g',brand:'CUÉTARA',g:760,emoji:'🍪',sku:'7417376',pack:'Paquete 760 g · SKU 7417376',url:'https://tienda.consum.es/es/p/galleta-tosta-rica-760-gr/7417376',img:'https://cdn-consum.aktiosdigitalservices.com/tol/consum/media/product/img/300x300/7417376_001.jpg'}
-] .map(x=>{const n=x.name.toLowerCase();let v=null;if(n.includes('yogur griego natural'))v=[121,3.6,3.8,10];else if(n.includes('stracciatella'))v=[145,4,17,7];else if(n.includes('leche semidesnatada'))v=[47,3.2,4.8,1.6];else if(n.includes('arroz largo')||n.includes('arroz redondo'))v=[360,7,80,0.7];else if(n.includes('pechuga de pavo'))v=[110,24,0,1.5];else if(n.includes('contramuslos'))v=[145,19,0,8];else if(n.includes('choco krispies'))v=[385,6,80,4];else if(n.includes('cacao instantáneo'))v=[380,5,80,3];else if(n.includes('tosta rica'))v=[450,7,72,15];return {...x,kcal:v?.[0]??0,p:v?.[1]??0,c:v?.[2]??0,f:v?.[3]??0,estimated:!!v,verified:false,official:true}});
+const consumCatalog=[];
+const consumVerifiedListings=[];
 consumCatalog.push(...consumVerifiedListings);
 state.customIngredients=Array.isArray(state.customIngredients)?state.customIngredients:[];
 state.deletedIngredientNames=Array.isArray(state.deletedIngredientNames)?state.deletedIngredientNames:[];
@@ -1575,6 +1579,8 @@ consumCatalog.push(...state.customIngredients);
 consumCatalog.forEach(x=>Object.assign(x,state.catalogOverrides[String(x.name||'').toLocaleLowerCase('es')]||{}));
 for(let i=consumCatalog.length-1;i>=0;i--){if(state.deletedIngredientNames.includes(consumCatalog[i].name.toLocaleLowerCase('es')))consumCatalog.splice(i,1)}
 const catalogCategories=[...new Set(consumCatalog.map(x=>x.cat))];
+const escapeCatalogText=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function safeCatalogUrl(value){return /^https:\/\//i.test(String(value||''))?escapeCatalogText(value):''}
 function renderCatalog(){
  const host=$('#catalogGroups');if(!host)return;
  const count=$('#catalogCount');if(count)count.textContent=consumCatalog.length+' referencias';
@@ -1582,14 +1588,60 @@ function renderCatalog(){
  const cat=$('#catalogCategory')?.value||'';
  const list=consumCatalog.filter(x=>(!cat||x.cat===cat)&&(!q||(x.name+' '+x.brand+' '+x.cat).toLocaleLowerCase('es').includes(q)));
  const groups=catalogCategories.map(c=>({name:c,items:list.filter(x=>x.cat===c)})).filter(g=>g.items.length);
- host.innerHTML=groups.length?groups.map(g=>`<section><h3 class="catalog-category-title">${g.name}</h3><div class="catalog-grid">${g.items.map(x=>{
-  const idx=consumCatalog.indexOf(x);
-  const photo=x.img?`<a href="${x.url}" target="_blank" rel="noopener"><img src="${x.img}" alt="Envase ${x.name}" loading="lazy"></a>`:`<span class="catalog-emoji">${x.emoji||'🥗'}</span>`;
-  const macros=(x.verified||x.estimated)?`<div class="catalog-macros"><span><b>${x.kcal}</b> kcal</span><span><b>${x.p} g</b> proteína</span><span><b>${x.c} g</b> hidratos</span><span><b>${x.f} g</b> grasas</span></div>`:`<div class="catalog-macros"><span><b>—</b> kcal</span><span><b>—</b> proteína</span><span><b>—</b> hidratos</span><span><b>—</b> grasas</span></div>`;
-  return `<article class="catalog-item"><div class="catalog-photo">${photo}</div><div class="catalog-body"><div class="catalog-brand">${x.brand||'Producto Consum'}</div><h4>${x.name}</h4><div class="catalog-pack">${x.pack||'Marca, variedad y formato: confirmar en Consum'}</div>${macros}<div class="catalog-status">${x.verified?'Valores por 100 g según etiqueta/ficha del producto.':(x.estimated?'Estimación orientativa por 100 g/ml; puede variar según marca, receta y preparación.':'Referencia de búsqueda: falta confirmar SKU, envase y etiqueta.')}</div><div class="catalog-actions"><button class="btn small catalog-add" type="button" data-index="${idx}">${x.verified?'Añadir con macros':(x.estimated?'Añadir con valores estimados':'Añadir para completar etiqueta')}</button><button class="btn secondary small catalog-edit-item" type="button" data-index="${idx}">Editar</button><button class="catalog-delete" type="button" data-index="${idx}">Eliminar</button></div>${(x.url||x.labelImg)?`<div class="catalog-external-links">${x.url?`<a href="${x.url}" target="_blank" rel="noopener">↗ Abrir tienda Consum</a>`:''}${x.labelImg?`<a href="${x.labelImg}" target="_blank" rel="noopener">Ver etiqueta</a>`:''}</div>`:''}</div></article>`;
+ host.innerHTML=groups.length?groups.map(g=>`<section><h3 class="catalog-category-title">${escapeCatalogText(g.name)}</h3><div class="catalog-grid">${g.items.map(x=>{
+  const idx=consumCatalog.indexOf(x),url=safeCatalogUrl(x.url),img=safeCatalogUrl(x.img),label=safeCatalogUrl(x.labelImg);
+  const photo=img?`<a href="${url||img}" target="_blank" rel="noopener"><img src="${img}" alt="Envase ${escapeCatalogText(x.name)}" loading="lazy"></a>`:`<span class="catalog-emoji">${escapeCatalogText(x.emoji||'🥗')}</span>`;
+  const macros=(x.verified||x.estimated)?`<div class="catalog-macros"><span><b>${escapeCatalogText(x.kcal)}</b> kcal</span><span><b>${escapeCatalogText(x.p)} g</b> proteína</span><span><b>${escapeCatalogText(x.c)} g</b> hidratos</span><span><b>${escapeCatalogText(x.f)} g</b> grasas</span></div>`:`<div class="catalog-macros"><span><b>—</b> kcal</span><span><b>—</b> proteína</span><span><b>—</b> hidratos</span><span><b>—</b> grasas</span></div>`;
+  return `<article class="catalog-item"><div class="catalog-photo">${photo}</div><div class="catalog-body"><div class="catalog-brand">${escapeCatalogText(x.brand||'Producto Consum')}</div><h4>${escapeCatalogText(x.name)}</h4><div class="catalog-pack">${escapeCatalogText(x.pack||'Marca, variedad y formato: confirmar en Consum')}</div>${macros}<div class="catalog-status">${x.verified?`Datos por 100 g/ml · ${escapeCatalogText(x.nutritionSource||'fuente nutricional')}.`:(x.estimated?`Estimación orientativa por 100 g/ml · ${escapeCatalogText(x.nutritionSource||'tipo de alimento')}.`:'Faltan datos nutricionales; puedes completar con una foto de la etiqueta.')}</div><div class="catalog-actions"><button class="btn small catalog-add" type="button" data-index="${idx}">${x.verified?'Añadir con macros':(x.estimated?'Añadir con valores estimados':'Añadir para completar etiqueta')}</button><button class="btn secondary small catalog-edit-item" type="button" data-index="${idx}">Editar</button><button class="catalog-delete" type="button" data-index="${idx}">Eliminar</button></div>${(url||label)?`<div class="catalog-external-links">${url?`<a href="${url}" target="_blank" rel="noopener">↗ Abrir tienda Consum</a>`:''}${label?`<a href="${label}" target="_blank" rel="noopener">Ver etiqueta</a>`:''}</div>`:''}</div></article>`;
  }).join('')}</div></section>`).join(''):'<p class="smallmuted">No hay ingredientes que coincidan con la búsqueda.</p>';
 }
 let editingCatalogIndex=null;
+let manualNutritionSource='';
+function estimateNutritionByName(name){
+ const m=nutritionPer100(name||'');
+ const n=String(name||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const knownZero=/\b(agua|creatina)\b/.test(n);
+ if(!knownZero && !(Number(m.p)||Number(m.c)||Number(m.f))) return null;
+ const p=Number(m.p)||0,c=Number(m.c)||0,f=Number(m.f)||0;
+ return {kcal:Math.round((p*4+c*4+f*9)*10)/10,protein:p,carbs:c,fat:f,source:'Estimación por tipo de alimento',estimated:true,verified:false};
+}
+async function lookupNutrition(name,brand='',ean=''){
+ try{
+  const params=new URLSearchParams({name:String(name||''),brand:String(brand||''),ean:String(ean||'')});
+  const response=await fetch('/api/nutrition/lookup?'+params.toString(),{headers:{'Accept':'application/json'}});
+  const data=await response.json();
+  if(response.ok&&data.found)return data;
+ }catch(error){/* Si la base externa no responde, se prueba una estimación local prudente. */}
+ return estimateNutritionByName(name);
+}
+function applyNutritionToManualForm(data){
+ $('#newIngKcal').value=data.kcal;$('#newIngP').value=data.protein;$('#newIngC').value=data.carbs;$('#newIngF').value=data.fat;
+ manualNutritionSource=data.source||'Etiqueta nutricional';
+ const status=$('#nutritionLabelStatus');if(status)status.textContent=`Valores por ${data.unit||'100 g/ml'} · ${manualNutritionSource}. Revísalos antes de guardar.`;
+}
+$('#autoFillNewIng')?.addEventListener('click',async()=>{
+ const name=$('#newIngName').value.trim(),brand=$('#newIngBrand').value.trim(),status=$('#nutritionLabelStatus'),button=$('#autoFillNewIng');
+ if(name.length<2){toast('Escribe primero el nombre del producto');return}
+ button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Buscando…';if(status)status.textContent='Consultando base nutricional…';
+ const data=await lookupNutrition(name,brand,'');
+ if(data){applyNutritionToManualForm(data);toast(data.verified?'Macros encontrados en la base de productos':'Macros estimados por tipo de alimento')}
+ else if(status)status.textContent='No hay datos fiables. Sube una foto de la tabla nutricional para extraerlos.';
+ button.disabled=false;button.innerHTML='<i class="fa-solid fa-wand-magic-sparkles"></i> Buscar macros automáticamente';
+});
+$('#nutritionLabelPhoto')?.addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ const status=$('#nutritionLabelStatus');
+ if(file.size>3_500_000){if(status)status.textContent='La imagen supera 3,5 MB. Reduce su tamaño y vuelve a intentarlo.';e.target.value='';return}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){if(status)status.textContent='Formato no compatible. Usa JPG, PNG o WebP.';e.target.value='';return}
+ if(status)status.textContent='Leyendo la tabla nutricional de la fotografía…';
+ try{
+  const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+  const response=await fetch('/api/nutrition/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mimeType:file.type,imageBase64:dataUrl})});
+  const result=await response.json();if(!response.ok||!result.found)throw new Error(result.error||'No se ha podido leer la etiqueta.');
+  applyNutritionToManualForm(result);toast('Etiqueta leída. Comprueba los valores antes de guardar.');
+ }catch(error){if(status)status.textContent=error.message||'Error al leer la fotografía.'}
+ finally{e.target.value=''}
+});
 function initCatalog(){
  const select=$('#catalogCategory');if(select)select.innerHTML='<option value="">Todas las categorías</option>'+catalogCategories.map(c=>`<option value="${c}">${c}</option>`).join('');
  $('#catalogSearch')?.addEventListener('input',renderCatalog);select?.addEventListener('change',renderCatalog);
@@ -1599,6 +1651,7 @@ function initCatalog(){
    const idx=Number(editBtn.dataset.index),x=consumCatalog[idx];if(!x)return;
    editingCatalogIndex=idx;
    const values={newIngName:x.name||'',newIngCategory:x.cat||'',newIngBrand:x.brand||'',newIngUrl:x.url||'',newIngImg:x.img||'',newIngKcal:x.kcal??'',newIngP:x.p??'',newIngC:x.c??'',newIngF:x.f??''};
+   manualNutritionSource=x.nutritionSource||'';if($('#nutritionLabelStatus'))$('#nutritionLabelStatus').textContent=manualNutritionSource;
    Object.entries(values).forEach(([id,value])=>{const el=$('#'+id);if(el)el.value=value});
    const panel=$('.catalog-add-panel');if(panel){panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'center'})}
    const summary=panel?.querySelector('summary');if(summary)summary.innerHTML='<i class="fa-solid fa-pen-to-square"></i> Editando ingrediente';
@@ -1610,9 +1663,9 @@ function initCatalog(){
   const b=e.target.closest('.catalog-add');if(!b)return;
   const x=consumCatalog[Number(b.dataset.index)];if(!x)return;
   const existing=state.foodLibrary.find(f=>f.name.toLowerCase()===x.name.toLowerCase());
-  const food={name:x.name,kcal:(x.verified||x.estimated)?x.kcal:0,p:(x.verified||x.estimated)?x.p:0,c:(x.verified||x.estimated)?x.c:0,f:(x.verified||x.estimated)?x.f:0,category:x.cat,brand:x.brand,source:x.url||'',estimated:false,needsLabel:!x.verified&&!x.estimated,estimated:!!x.estimated};
+  const food={name:x.name,kcal:(x.verified||x.estimated)?x.kcal:0,p:(x.verified||x.estimated)?x.p:0,c:(x.verified||x.estimated)?x.c:0,f:(x.verified||x.estimated)?x.f:0,category:x.cat,brand:x.brand,source:x.url||'',nutritionSource:x.nutritionSource||'',verified:!!x.verified,estimated:!!x.estimated,needsLabel:!!x.needsLabel||(!x.verified&&!x.estimated)};
   if(existing)Object.assign(existing,food);else state.foodLibrary.push(food);
-  save();renderSavedFoodOptions();addIngredientRow(food.name,'',0,0,0,0);
+  save();renderSavedFoodOptions();addIngredientRow(food.name,'',food.needsLabel?'':food.kcal,food.needsLabel?'':food.p,food.needsLabel?'':food.c,food.needsLabel?'':food.f);
   toast(x.verified?'Producto añadido con valores de etiqueta':(x.estimated?'Producto añadido con valores nutricionales estimados':'Añadido sin macros: completa los datos de la etiqueta'));
  });
  
@@ -1622,7 +1675,7 @@ function initCatalog(){
   if(!name){toast('Escribe el nombre del ingrediente');$('#newIngName').focus();return}
   const validLink=v=>!v||/^https?:\/\//i.test(v);
   if(!validLink(url)||!validLink(img)){toast('Los enlaces deben empezar por http:// o https://');return}
-  const item={cat,name,brand:$('#newIngBrand').value.trim()||'Personalizado',g:null,kcal:num($('#newIngKcal').value),p:num($('#newIngP').value),c:num($('#newIngC').value),f:num($('#newIngF').value),emoji:'🥗',url:url||'https://tienda.consum.es/es',img,pack:'Ingrediente añadido por ti',estimated:!!($('#newIngKcal').value||$('#newIngP').value||$('#newIngC').value||$('#newIngF').value),verified:false,custom:true};
+  const hasManualMacros=['newIngKcal','newIngP','newIngC','newIngF'].every(id=>$('#'+id).value.trim()!=='');const item={cat,name,brand:$('#newIngBrand').value.trim()||'Personalizado',g:null,kcal:num($('#newIngKcal').value),p:num($('#newIngP').value),c:num($('#newIngC').value),f:num($('#newIngF').value),emoji:'🥗',url:url||'https://tienda.consum.es/es',img,pack:'Ingrediente añadido por ti',estimated:!!hasManualMacros&&!manualNutritionSource,verified:!!manualNutritionSource,needsLabel:!hasManualMacros,nutritionSource:manualNutritionSource||(hasManualMacros?'Valores introducidos manualmente':''),custom:true};
   if(editingCatalogIndex!==null){
    const previous=consumCatalog[editingCatalogIndex];if(!previous){editingCatalogIndex=null;toast('No se ha encontrado el ingrediente');return}
    const duplicate=consumCatalog.findIndex((x,i)=>i!==editingCatalogIndex&&x.name.toLocaleLowerCase('es')===name.toLocaleLowerCase('es'));
@@ -1639,7 +1692,7 @@ function initCatalog(){
    }
    state.deletedIngredientNames=state.deletedIngredientNames.filter(n=>n!==oldKey&&n!==newKey);
    const libIndex=state.foodLibrary.findIndex(f=>String(f.name||'').toLocaleLowerCase('es')===oldKey);
-   if(libIndex>=0)Object.assign(state.foodLibrary[libIndex],{name:item.name,category:item.cat,brand:item.brand,kcal:item.kcal,p:item.p,c:item.c,f:item.f,source:item.url||'',estimated:item.estimated,needsLabel:!item.estimated});
+   if(libIndex>=0)Object.assign(state.foodLibrary[libIndex],{name:item.name,category:item.cat,brand:item.brand,kcal:item.kcal,p:item.p,c:item.c,f:item.f,source:item.url||'',nutritionSource:item.nutritionSource,verified:item.verified,estimated:item.estimated,needsLabel:!hasManualMacros});
    editingCatalogIndex=null;
    const panel=$('.catalog-add-panel');if(panel){panel.open=false;const summary=panel.querySelector('summary');if(summary)summary.innerHTML='<i class="fa-solid fa-plus-circle"></i> Añadir un ingrediente nuevo'}
    if(saveNew)saveNew.textContent='Guardar ingrediente';
@@ -1650,13 +1703,13 @@ function initCatalog(){
    save();const dl=$('#ingredientCategories');if(dl)dl.innerHTML=catalogCategories.map(c=>`<option value="${c}">`).join('');
    renderCatalog();toast('Ingrediente añadido a tu despensa');
   }
-  ['newIngName','newIngCategory','newIngBrand','newIngUrl','newIngImg','newIngKcal','newIngP','newIngC','newIngF'].forEach(id=>$('#'+id).value='');
+  ['newIngName','newIngCategory','newIngBrand','newIngUrl','newIngImg','newIngKcal','newIngP','newIngC','newIngF'].forEach(id=>$('#'+id).value='');manualNutritionSource='';if($('#nutritionLabelStatus'))$('#nutritionLabelStatus').textContent='';
  });
  const addPanel=$('.catalog-add-panel');
  addPanel?.addEventListener('toggle',()=>{
   if(!addPanel.open&&editingCatalogIndex!==null){
    editingCatalogIndex=null;
-   ['newIngName','newIngCategory','newIngBrand','newIngUrl','newIngImg','newIngKcal','newIngP','newIngC','newIngF'].forEach(id=>$('#'+id).value='');
+   ['newIngName','newIngCategory','newIngBrand','newIngUrl','newIngImg','newIngKcal','newIngP','newIngC','newIngF'].forEach(id=>$('#'+id).value='');manualNutritionSource='';if($('#nutritionLabelStatus'))$('#nutritionLabelStatus').textContent='';
    const summary=addPanel.querySelector('summary');if(summary)summary.innerHTML='<i class="fa-solid fa-plus-circle"></i> Añadir un ingrediente nuevo';
    const saveButton=$('#saveNewIngredient');if(saveButton)saveButton.textContent='Guardar ingrediente';
   }
@@ -1665,6 +1718,74 @@ function initCatalog(){
  renderCatalog();
 }
 initCatalog();
+
+// Buscador conectado al catálogo online de Consum mediante el servidor Node.js.
+let consumRemoteResults=[];
+let consumRemoteOffset=0;
+let consumRemoteHasMore=false;
+let consumSearchRequestId=0;
+function clearConsumOnlineSearch(){
+ consumSearchRequestId++;
+ consumRemoteResults=[];consumRemoteOffset=0;consumRemoteHasMore=false;
+ const status=$('#consumLiveStatus'),host=$('#consumLiveResults'),more=$('#consumLoadMore');
+ if(status)status.textContent='Escribe un alimento para buscar en Consum.';
+ if(host)host.innerHTML='';
+ if(more){more.classList.add('hidden');more.disabled=false;more.textContent='Cargar más productos'}
+}
+async function searchConsumOnline(loadMore=false){
+ const input=$('#consumLiveQuery'),button=$('#consumLiveSearchBtn'),status=$('#consumLiveStatus'),host=$('#consumLiveResults'),more=$('#consumLoadMore');
+ const query=(input?.value||'').trim();
+ // Nunca consultar el catálogo completo si el campo está vacío.
+ if(!query){clearConsumOnlineSearch();return}
+ if(query.length<2){if(status)status.textContent='Escribe al menos 2 caracteres para buscar en Consum.';return}
+ const requestId=++consumSearchRequestId;
+ if(button&&!loadMore){button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Buscando…'}
+ if(more&&loadMore){more.disabled=true;more.textContent='Cargando…'}
+ if(status)status.textContent=loadMore?'Cargando más productos…':'Buscando en Consum…';
+ if(!loadMore){consumRemoteResults=[];consumRemoteOffset=0;consumRemoteHasMore=false;if(host)host.innerHTML='';if(more)more.classList.add('hidden')}
+ try{
+  const response=await fetch('/api/consum/search?q='+encodeURIComponent(query)+'&offset='+(loadMore?consumRemoteOffset:0),{headers:{'Accept':'application/json'}});
+  const data=await response.json();
+  // Ignorar respuestas antiguas si el usuario ha borrado o cambiado la búsqueda.
+  if(requestId!==consumSearchRequestId||(input?.value||'').trim()!==query)return;
+  if(!response.ok)throw new Error(data.error||'No se ha podido realizar la búsqueda.');
+  const incoming=Array.isArray(data.products)?data.products:[];
+  consumRemoteResults=loadMore?consumRemoteResults.concat(incoming):incoming;
+  consumRemoteOffset=(Number(data.offset)||0)+incoming.length;
+  consumRemoteHasMore=!!data.hasMore;
+  if(status)status.textContent=consumRemoteResults.length?`${Number(data.totalCount||consumRemoteResults.length).toLocaleString('es-ES')} producto(s) disponibles. Mostrando ${consumRemoteResults.length}.`:'No se han encontrado productos. Prueba con otro término.';
+  if(host)host.innerHTML=consumRemoteResults.map((p,i)=>{
+   const exists=consumCatalog.some(x=>(p.id&&String(x.sku||'')===String(p.id))||x.name.toLocaleLowerCase('es')===p.name.toLocaleLowerCase('es'));
+   const safeUrl=/^https:\/\//i.test(p.url||'')?escapeCatalogText(p.url):'https://tienda.consum.es/es';
+   const safeImage=/^https:\/\//i.test(p.image||'')?escapeCatalogText(p.image):'';
+   const photo=safeImage?`<a href="${safeUrl}" target="_blank" rel="noopener"><img src="${safeImage}" alt="${escapeCatalogText(p.name)}" loading="lazy"></a>`:'<span class="catalog-emoji">🛒</span>';
+   const price=p.price!==null&&p.price!==undefined?`${Number(p.price).toLocaleString('es-ES',{style:'currency',currency:'EUR'})}${p.unit?` / ${escapeCatalogText(p.unit)}`:''}`:'Precio no disponible';
+   return `<article class="consum-live-result"><div class="catalog-photo">${photo}</div><div class="catalog-body"><div class="catalog-brand">${escapeCatalogText(p.brand||'CONSUM')}</div><h4>${escapeCatalogText(p.name)}</h4><div class="catalog-pack">${escapeCatalogText(p.category)} · ${price}${p.ean?` · EAN ${escapeCatalogText(p.ean)}`:''}</div><div class="catalog-actions"><button class="btn small" type="button" data-consum-result="${i}" ${exists?'disabled':''}>${exists?'Ya está en mi catálogo':'Añadir a mis ingredientes'}</button></div><div class="catalog-external-links"><a href="${safeUrl}" target="_blank" rel="noopener">↗ Ver en Consum</a></div></div></article>`;
+  }).join('');
+  if(more)more.classList.toggle('hidden',!consumRemoteHasMore);
+ }catch(error){if(requestId===consumSearchRequestId&&status)status.textContent=error.message||'Error al conectar con Consum.'}
+ finally{if(requestId===consumSearchRequestId){if(button&&!loadMore){button.disabled=false;button.innerHTML='<i class="fa-solid fa-magnifying-glass"></i> Buscar'}if(more&&loadMore){more.disabled=false;more.textContent='Cargar más productos'}}}
+}
+$('#consumLiveSearchBtn')?.addEventListener('click',()=>searchConsumOnline(false));
+$('#consumLoadMore')?.addEventListener('click',()=>searchConsumOnline(true));
+$('#consumLiveQuery')?.addEventListener('input',e=>{if(!e.target.value.trim())clearConsumOnlineSearch()});
+$('#consumLiveQuery')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchConsumOnline(false)}});
+$('#consumLiveResults')?.addEventListener('click',async e=>{
+ const button=e.target.closest('[data-consum-result]');if(!button)return;
+ const p=consumRemoteResults[Number(button.dataset.consumResult)];if(!p)return;
+ const exists=consumCatalog.some(x=>(p.id&&String(x.sku||'')===String(p.id))||x.name.toLocaleLowerCase('es')===p.name.toLocaleLowerCase('es'));
+ if(exists){button.disabled=true;button.textContent='Ya está en mi catálogo';return}
+ button.disabled=true;button.textContent='Buscando macros…';
+ const nutrition=await lookupNutrition(p.name,p.brand,p.ean);
+ const item={cat:p.category||'Productos Consum',name:p.name,brand:p.brand||'CONSUM',g:null,kcal:nutrition?nutrition.kcal:null,p:nutrition?nutrition.protein:null,c:nutrition?nutrition.carbs:null,f:nutrition?nutrition.fat:null,emoji:'🛒',url:p.url||'https://tienda.consum.es/es',img:p.image||'',pack:p.description||`Producto Consum${p.id?` · SKU ${p.id}`:''}${p.ean?` · EAN ${p.ean}`:''}`,sku:p.id||'',ean:p.ean||'',price:p.price,custom:true,verified:!!nutrition?.verified,estimated:!!nutrition?.estimated,needsLabel:!nutrition,nutritionSource:nutrition?.source||''};
+ state.customIngredients=Array.isArray(state.customIngredients)?state.customIngredients:[];
+ state.customIngredients.push(item);state.deletedIngredientNames=state.deletedIngredientNames.filter(n=>n!==item.name.toLocaleLowerCase('es'));
+ consumCatalog.push(item);if(!catalogCategories.includes(item.cat)){catalogCategories.push(item.cat);const select=$('#catalogCategory');if(select)select.insertAdjacentHTML('beforeend',`<option value="${escapeCatalogText(item.cat)}">${escapeCatalogText(item.cat)}</option>`)}
+ save();renderCatalog();renderSavedFoodOptions();button.disabled=true;button.textContent='Añadido';
+ const status=$('#consumLiveStatus');if(status)status.textContent=nutrition?`${item.name} añadido. Macros por 100 g/ml: ${item.kcal} kcal · P ${item.p} g · HC ${item.c} g · G ${item.f} g (${nutrition.source}).`:`${item.name} añadido, pero no hay datos nutricionales fiables. Puedes buscar los macros o subir una foto de la etiqueta desde «Añadir un ingrediente nuevo».`;
+ toast(nutrition?(nutrition.verified?'Producto añadido con datos nutricionales encontrados':'Producto añadido con macros estimados'):'Producto añadido; macros pendientes');
+});
+
 function getAvailableSavedFoods(){
  const byName=new Map();
  state.foodLibrary.forEach((f,i)=>byName.set(String(f.name||'').toLocaleLowerCase('es'),{f,source:'lib',index:i}));
